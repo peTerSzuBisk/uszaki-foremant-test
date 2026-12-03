@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>USZAKI / FOREMANT — Panel Rozliczeń Stomatologicznych (Test)</title>
+  <title>USZAKI / FOREMANT - Panel Rozliczeń Stomatologicznych (Test)</title>
   <style>
     :root[data-theme="marta-blue"] {
       --bg: #eef4fb;
@@ -196,15 +196,16 @@
     }
     .toolbar-left, .toolbar-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
-    .table-wrap { overflow-x: auto; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .table-wide { min-width: 980px; }
     th, td {
       padding: 9px 10px;
       border-bottom: 1px solid var(--border);
       text-align: left;
       vertical-align: middle;
     }
-    th { background: var(--surface-2); font-size: 12px; color: var(--muted); font-weight: 700; }
+    th { background: var(--surface-2); font-size: 12px; color: var(--muted); font-weight: 700; white-space: nowrap; }
     .num { text-align: right; white-space: nowrap; }
 
     tr.row-settled {
@@ -285,7 +286,7 @@
   <div class="wrap">
     <header class="topbar">
       <div class="title-block">
-        <h1>USZAKI / FOREMANT — Panel Rozliczeń Stomatologicznych (Test)</h1>
+        <h1>USZAKI / FOREMANT - Panel Rozliczeń Stomatologicznych (Test)</h1>
         <p>Izolowana baza testowa • Dane fikcyjne • Koszty techniczne odliczane od procedur protetycznych (45%)</p>
       </div>
       <div class="controls-row">
@@ -386,7 +387,7 @@
       </form>
 
       <div class="table-wrap">
-        <table>
+        <table class="table-wide">
           <thead>
             <tr>
               <th><input type="checkbox" id="selectAllRows" onclick="toggleSelectAll(this)" /></th>
@@ -436,7 +437,7 @@
     <section class="panel" id="tab-pacjenci">
       <h2>Kartoteka pacjentów (chronologiczna historia bez nadpisywania)</h2>
       <p class="muted" style="margin-bottom:12px">
-        Każdy pacjent ma PESEL i adres. Kolejne procedury — również kilka tego samego dnia — dopisują się jedna pod drugą chronologicznie. Pozycje rozliczone są podświetlone na zielono.
+        Każdy pacjent ma PESEL i adres. Kolejne procedury, również kilka tego samego dnia, dopisują się jedna pod drugą chronologicznie. Pozycje rozliczone są podświetlone na zielono.
       </p>
       <div id="patientsContainer"></div>
     </section>
@@ -462,7 +463,7 @@
           Rodzaj procedury (stawka)
           <select id="catRate">
             <option value="0.40">Nieprotetyczna (40%)</option>
-            <option value="0.45">Protetyczna (45% — z odliczeniem kosztów tech.)</option>
+            <option value="0.45">Protetyczna (45% - z odliczeniem kosztów tech.)</option>
           </select>
         </label>
         <label>
@@ -605,7 +606,7 @@
   </div>
 
   <script>
-    const TEST_DB_KEY = "uszaki_foremant_isolated_test_v2";
+    const TEST_DB_KEY = "uszaki_foremant_isolated_test_v3";
 
     const DEFAULT_CATALOG = [
       { code: "NP-210", name: "Pakiet higienizacyjny (skaling, piaskowanie, polerowanie, lakierowanie)", rate: 0.40, avgPrice: 430, techCost: 0 },
@@ -625,7 +626,7 @@
     ];
 
     const DEFAULT_TECH_COSTS = [
-      { id: "tc-1", month: "2026-11", desc: "Laboratorium protetyczne — zlecenia zbiorcze (test)", amount: 1200 },
+      { id: "tc-1", month: "2026-11", desc: "Laboratorium protetyczne - zlecenia zbiorcze (test)", amount: 1200 },
       { id: "tc-2", month: "2026-11", desc: "Oprogramowanie i materiały techniczne (test)", amount: 300 }
     ];
 
@@ -704,15 +705,19 @@
       }
     ];
 
+    function cloneData(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
     function createInitialState() {
       return {
         theme: "marta-blue",
         hideSettled: false,
         ryczaltRate: 14,
-        catalog: structuredClone(DEFAULT_CATALOG),
-        intermediaries: structuredClone(DEFAULT_INTERMEDIARIES),
-        techCosts: structuredClone(DEFAULT_TECH_COSTS),
-        entries: structuredClone(DEFAULT_ENTRIES)
+        catalog: cloneData(DEFAULT_CATALOG),
+        intermediaries: cloneData(DEFAULT_INTERMEDIARIES),
+        techCosts: cloneData(DEFAULT_TECH_COSTS),
+        entries: cloneData(DEFAULT_ENTRIES)
       };
     }
 
@@ -720,8 +725,8 @@
       try {
         const raw = localStorage.getItem(TEST_DB_KEY);
         if (!raw) return createInitialState();
-        return { ...createInitialState(), ...JSON.parse(raw) };
-      } catch {
+        return Object.assign(createInitialState(), JSON.parse(raw));
+      } catch (err) {
         return createInitialState();
       }
     }
@@ -789,7 +794,8 @@
       const inter = getIntermediary(entry.intermediaryId);
       if (!inter || inter.id === "int-none") return 0;
       if (inter.type === "fixed") return Number(inter.value || 0);
-      const base = entry.rate === 0.45 ? Math.max(0, Number(entry.amount || 0) - Number(entry.techCost || 0)) : Number(entry.amount || 0);
+      const isPr = Number(entry.rate) === 0.45;
+      const base = isPr ? Math.max(0, Number(entry.amount || 0) - Number(entry.techCost || 0)) : Number(entry.amount || 0);
       return base * (Number(inter.value || 0) / 100);
     }
 
@@ -809,9 +815,9 @@
         .filter((t) => !m || t.month === m)
         .reduce((s, t) => s + Number(t.amount || 0), 0);
 
-      const rev40 = scoped.filter((e) => e.rate === 0.40).reduce((s, e) => s + Number(e.amount || 0), 0);
-      const rev45 = scoped.filter((e) => e.rate === 0.45).reduce((s, e) => s + Number(e.amount || 0), 0);
-      const rowTech45 = scoped.filter((e) => e.rate === 0.45).reduce((s, e) => s + Number(e.techCost || 0), 0);
+      const rev40 = scoped.filter((e) => Number(e.rate) === 0.40).reduce((s, e) => s + Number(e.amount || 0), 0);
+      const rev45 = scoped.filter((e) => Number(e.rate) === 0.45).reduce((s, e) => s + Number(e.amount || 0), 0);
+      const rowTech45 = scoped.filter((e) => Number(e.rate) === 0.45).reduce((s, e) => s + Number(e.techCost || 0), 0);
       const totalTechDeducted45 = rowTech45 + techInMonth;
       const net45Base = Math.max(0, rev45 - totalTechDeducted45);
 
@@ -821,8 +827,8 @@
       const interTotal = scoped.reduce((s, e) => s + calcIntermediaryFee(e), 0);
 
       document.getElementById("kpiStrip").innerHTML = `
-        <div class="kpi kpi-np"><div class="lbl">Do rozliczenia — Nieprotetyczne (40%)</div><div class="val">${fmtPLN(rev40)}</div><div class="muted">Prowizja: ${fmtPLN(comm40)}</div></div>
-        <div class="kpi kpi-pr"><div class="lbl">Do rozliczenia — Protetyczne (45%)</div><div class="val">${fmtPLN(rev45)}</div><div class="muted">Po kosztach tech. (${fmtPLN(totalTechDeducted45)}): ${fmtPLN(net45Base)}</div></div>
+        <div class="kpi kpi-np"><div class="lbl">Do rozliczenia - Nieprotetyczne (40%)</div><div class="val">${fmtPLN(rev40)}</div><div class="muted">Prowizja: ${fmtPLN(comm40)}</div></div>
+        <div class="kpi kpi-pr"><div class="lbl">Do rozliczenia - Protetyczne (45%)</div><div class="val">${fmtPLN(rev45)}</div><div class="muted">Po kosztach tech. (${fmtPLN(totalTechDeducted45)}): ${fmtPLN(net45Base)}</div></div>
         <div class="kpi"><div class="lbl">Prowizja łączna (40% + 45%)</div><div class="val">${fmtPLN(commTotal)}</div><div class="muted">Z pozycji nierozliczonych</div></div>
         <div class="kpi"><div class="lbl">Prowizje pośredników</div><div class="val">${fmtPLN(interTotal)}</div><div class="muted">Tylko przypisani pacjenci</div></div>
       `;
@@ -832,7 +838,7 @@
       const procSel = document.getElementById("mProcSelect");
       const currentProc = procSel.value;
       procSel.innerHTML = state.catalog
-        .map((c, idx) => `<option value="${idx}">${c.code ? c.code + " — " : ""}${c.name} [${getGroupLabel(c.rate)}]</option>`)
+        .map((c, idx) => `<option value="${idx}">${c.code ? c.code + " - " : ""}${c.name} [${getGroupLabel(c.rate)}]</option>`)
         .join("");
       if (currentProc && state.catalog[currentProc]) procSel.value = currentProc;
       syncManualProcDefaults();
@@ -850,7 +856,7 @@
       const item = state.catalog[idx];
       if (!item) return;
       document.getElementById("mAmount").value = item.avgPrice;
-      document.getElementById("mTechCost").value = item.rate === 0.45 ? item.techCost : 0;
+      document.getElementById("mTechCost").value = Number(item.rate) === 0.45 ? item.techCost : 0;
     }
 
     function addManualProcedure(e) {
@@ -896,7 +902,8 @@
       }
 
       tbody.innerHTML = rows.map((e) => {
-        const base = e.settled ? 0 : (e.rate === 0.45 ? Math.max(0, Number(e.amount || 0) - Number(e.techCost || 0)) : Number(e.amount || 0));
+        const isPr = Number(e.rate) === 0.45;
+        const base = e.settled ? 0 : (isPr ? Math.max(0, Number(e.amount || 0) - Number(e.techCost || 0)) : Number(e.amount || 0));
         const comm = e.settled ? 0 : base * Number(e.rate || 0);
         const interFee = calcIntermediaryFee(e);
         const inter = getIntermediary(e.intermediaryId);
@@ -908,12 +915,12 @@
             <td>${escapeHtml(e.date)}</td>
             <td>
               <strong>${escapeHtml(e.patientName)}</strong><br/>
-              <span class="muted">PESEL: ${escapeHtml(e.pesel || "—")} • ${escapeHtml(e.address || "—")}</span>
+              <span class="muted">PESEL: ${escapeHtml(e.pesel || "-")} • ${escapeHtml(e.address || "-")}</span>
             </td>
-            <td><strong>${escapeHtml(e.code || "bez kodu")}</strong> — ${escapeHtml(e.procName)}</td>
+            <td><strong>${escapeHtml(e.code || "bez kodu")}</strong> - ${escapeHtml(e.procName)}</td>
             <td>${renderGroupBadge(e.rate)}</td>
             <td class="num">${fmtPLN(e.amount)}</td>
-            <td class="num">${e.rate === 0.45 ? fmtPLN(e.techCost) : "0,00 zł"}</td>
+            <td class="num">${isPr ? fmtPLN(e.techCost) : "0,00 zł"}</td>
             <td class="num">${e.settled ? "0,00 zł" : fmtPLN(base)}</td>
             <td class="num"><strong>${fmtPLN(comm)}</strong></td>
             <td class="num">${fmtPLN(interFee)}<br/><span class="muted">${escapeHtml(inter.name)}</span></td>
@@ -948,14 +955,14 @@
     }
 
     function settleSingle(id) {
-      state.entries = state.entries.map((e) => e.id === id ? { ...e, settled: true, stage: "Rozliczone", isNew: false } : e);
+      state.entries = state.entries.map((e) => e.id === id ? Object.assign({}, e, { settled: true, stage: "Rozliczone", isNew: false }) : e);
       selectedIds.delete(id);
       saveState();
       renderAll();
     }
 
     function unmarkSettled(id) {
-      state.entries = state.entries.map((e) => e.id === id ? { ...e, settled: false, stage: "Zatwierdzone" } : e);
+      state.entries = state.entries.map((e) => e.id === id ? Object.assign({}, e, { settled: false, stage: "Zatwierdzone" }) : e);
       saveState();
       renderAll();
     }
@@ -963,7 +970,7 @@
     function markSelectedSettled() {
       if (!selectedIds.size) return;
       state.entries = state.entries.map((e) =>
-        selectedIds.has(e.id) ? { ...e, settled: true, stage: "Rozliczone", isNew: false } : e
+        selectedIds.has(e.id) ? Object.assign({}, e, { settled: true, stage: "Rozliczone", isNew: false }) : e
       );
       selectedIds.clear();
       saveState();
@@ -991,8 +998,7 @@
         "2026-11-06;Anna Kowalczyk;88031401234;ul. Kwiatowa 8/4, 64-100 Leszno;Skaling naddziąsłowy (1 łuk);NP-201;220;Zakończona;Wykonana",
         "2026-11-18;Tomasz Zieliński;79092205519;ul. Lipowa 19, 64-100 Leszno;Onlay ceramiczny / porcelanowy;PR-208;2300;Zakończona;Wykonana",
         "2026-11-22;Piotr Zieliński (Test);90051104412;ul. Ogrodowa 15, 64-100 Leszno;Wypełnienie kompozytowe (1 powierzchnia);;330;Zakończona;Wykonana"
-      ].join("
-");
+      ].join("\n");
     }
 
     async function extractRowsFromXlsx(arrayBuffer) {
@@ -1037,10 +1043,13 @@
         const vals = [];
         row.querySelectorAll("c").forEach((c) => {
           const t = c.getAttribute("t");
-          const v = c.querySelector("v")?.textContent || "";
+          const vNode = c.querySelector("v");
+          const v = vNode ? vNode.textContent : "";
           if (t === "s") vals.push(sharedStrings[Number(v)] || "");
-          else if (t === "inlineStr") vals.push(c.querySelector("t")?.textContent || "");
-          else vals.push(v);
+          else if (t === "inlineStr") {
+            const tNode = c.querySelector("t");
+            vals.push(tNode ? tNode.textContent : "");
+          } else vals.push(v);
         });
         if (rIdx === 0 && vals.join(" ").toLowerCase().includes("pacjent")) return;
         if (vals.length >= 3) lines.push(vals.join(";"));
@@ -1055,8 +1064,7 @@
       if (lower.endsWith(".xlsx")) {
         const buf = await file.arrayBuffer();
         const lines = await extractRowsFromXlsx(buf);
-        document.getElementById("importTextArea").value = lines.join("
-");
+        document.getElementById("importTextArea").value = lines.join("\n");
         return;
       }
       const reader = new FileReader();
@@ -1070,8 +1078,7 @@
             if (i === 0 && cells.join(" ").toLowerCase().includes("pacjent")) return;
             if (cells.length >= 5) lines.push(cells.join(";"));
           });
-          document.getElementById("importTextArea").value = lines.join("
-");
+          document.getElementById("importTextArea").value = lines.join("\n");
         } else {
           document.getElementById("importTextArea").value = raw;
         }
@@ -1080,7 +1087,7 @@
     }
 
     function parseDelimeterLine(line) {
-      const sep = line.includes("	") ? "	" : (line.includes(";") ? ";" : ",");
+      const sep = line.includes("\t") ? "\t" : (line.includes(";") ? ";" : ",");
       return line.split(sep).map((s) => s.trim());
     }
 
@@ -1094,9 +1101,7 @@
         if (!existingPatients.has(key)) existingPatients.set(key, e.intermediaryId);
       });
 
-      const lines = text.split(/
-?
-/).map((l) => l.trim()).filter(Boolean);
+      const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
       let added = 0;
 
       lines.forEach((line) => {
@@ -1173,32 +1178,34 @@
                 <span class="tag">Pośrednik: ${escapeHtml(inter.name)}</span>
               </div>
             </div>
-            <table>
-              <thead>
-                <tr>
-                  <th>Data</th>
-                  <th>Kod</th>
-                  <th>Procedura</th>
-                  <th>Rodzaj</th>
-                  <th class="num">Kwota</th>
-                  <th>Status wizyty / procedury</th>
-                  <th>Stan rozliczenia</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${sorted.map((it) => `
-                  <tr class="${it.settled ? "row-settled" : (it.isNew ? "row-new" : "")}">
-                    <td>${escapeHtml(it.date)}</td>
-                    <td>${escapeHtml(it.code || "—")}</td>
-                    <td>${escapeHtml(it.procName)}</td>
-                    <td>${renderGroupBadge(it.rate)}</td>
-                    <td class="num">${fmtPLN(it.amount)}</td>
-                    <td>${escapeHtml(it.visitStatus)} / ${escapeHtml(it.procStatus)}</td>
-                    <td>${it.settled ? `<span class="tag tag-settled">Rozliczona</span>` : `<span class="tag">Do rozliczenia</span>`}</td>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Data</th>
+                    <th>Kod</th>
+                    <th>Procedura</th>
+                    <th>Rodzaj</th>
+                    <th class="num">Kwota</th>
+                    <th>Status wizyty / procedury</th>
+                    <th>Stan rozliczenia</th>
                   </tr>
-                `).join("")}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  ${sorted.map((it) => `
+                    <tr class="${it.settled ? "row-settled" : (it.isNew ? "row-new" : "")}">
+                      <td>${escapeHtml(it.date)}</td>
+                      <td>${escapeHtml(it.code || "-")}</td>
+                      <td>${escapeHtml(it.procName)}</td>
+                      <td>${renderGroupBadge(it.rate)}</td>
+                      <td class="num">${fmtPLN(it.amount)}</td>
+                      <td>${escapeHtml(it.visitStatus)} / ${escapeHtml(it.procStatus)}</td>
+                      <td>${it.settled ? `<span class="tag tag-settled">Rozliczona</span>` : `<span class="tag">Do rozliczenia</span>`}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
           </div>
         `;
       }).join("");
@@ -1208,7 +1215,7 @@
       const tbody = document.getElementById("catalogTableBody");
       tbody.innerHTML = state.catalog.map((c, idx) => `
         <tr>
-          <td><strong>${escapeHtml(c.code || "—")}</strong></td>
+          <td><strong>${escapeHtml(c.code || "-")}</strong></td>
           <td>${escapeHtml(c.name)}</td>
           <td>${renderGroupBadge(c.rate)}</td>
           <td class="num">${fmtPLN(c.avgPrice)}</td>
@@ -1272,17 +1279,16 @@
     function deleteIntermediary(id) {
       if (id === "int-none") return;
       state.intermediaries = state.intermediaries.filter((i) => i.id !== id);
-      state.entries = state.entries.map((e) => e.intermediaryId === id ? { ...e, intermediaryId: "int-none" } : e);
+      state.entries = state.entries.map((e) => e.intermediaryId === id ? Object.assign({}, e, { intermediaryId: "int-none" }) : e);
       saveState();
       renderAll();
     }
 
     function loadSampleTechText() {
       document.getElementById("techImportArea").value = [
-        "2026-11;Frezowanie i ceramika — zlecenie testowe;650",
+        "2026-11;Frezowanie i ceramika - zlecenie testowe;650",
         "2026-11;Materiały eksploatacyjne gabinetu (test);250"
-      ].join("
-");
+      ].join("\n");
     }
 
     async function handleTechImportFile(event) {
@@ -1291,8 +1297,7 @@
       if (file.name.toLowerCase().endsWith(".xlsx")) {
         const buf = await file.arrayBuffer();
         const lines = await extractRowsFromXlsx(buf);
-        document.getElementById("techImportArea").value = lines.join("
-");
+        document.getElementById("techImportArea").value = lines.join("\n");
         return;
       }
       const reader = new FileReader();
@@ -1305,9 +1310,7 @@
     function importTechText() {
       const text = document.getElementById("techImportArea").value.trim();
       if (!text) return;
-      text.split(/
-?
-/).map((l) => l.trim()).filter(Boolean).forEach((line) => {
+      text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).forEach((line) => {
         const cols = parseDelimeterLine(line);
         if (cols.length < 3) return;
         const [month, desc, amtStr] = cols;
@@ -1367,9 +1370,10 @@
       tbody.innerHTML = stages.map((st) => {
         const items = state.entries.filter((e) => e.stage === st);
         const rev = items.reduce((s, e) => s + Number(e.amount || 0), 0);
-        const tech45 = items.filter((e) => e.rate === 0.45 && !e.settled).reduce((s, e) => s + Number(e.techCost || 0), 0);
+        const tech45 = items.filter((e) => Number(e.rate) === 0.45 && !e.settled).reduce((s, e) => s + Number(e.techCost || 0), 0);
         const comm = items.filter((e) => !e.settled).reduce((s, e) => {
-          const base = e.rate === 0.45 ? Math.max(0, Number(e.amount || 0) - Number(e.techCost || 0)) : Number(e.amount || 0);
+          const isPr = Number(e.rate) === 0.45;
+          const base = isPr ? Math.max(0, Number(e.amount || 0) - Number(e.techCost || 0)) : Number(e.amount || 0);
           return s + base * Number(e.rate || 0);
         }, 0);
         const ryczalt = rev * ryRate;
@@ -1393,8 +1397,7 @@
         e.date, e.patientName, e.pesel, e.address, e.code, e.procName,
         getGroupLabel(e.rate), e.amount, e.techCost, e.visitStatus, e.procStatus, e.settled ? "TAK" : "NIE"
       ].map((v) => `"${String(v || "").replace(/"/g, '""')}"`).join(";"));
-      const blob = new Blob(["﻿" + [header.join(";"), ...rows].join("
-")], { type: "text/csv;charset=utf-8;" });
+      const blob = new Blob(["\uFEFF" + [header.join(";"), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
