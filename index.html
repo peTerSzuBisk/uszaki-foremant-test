@@ -21,6 +21,14 @@
       --new-bg: #fef3c7;
       --new-border: #f59e0b;
       --danger: #b91c1c;
+
+      --np-bg: #e0f2fe;
+      --np-text: #0369a1;
+      --np-border: #7dd3fc;
+
+      --pr-bg: #f3e8ff;
+      --pr-text: #6b21a8;
+      --pr-border: #d8b4fe;
     }
 
     :root[data-theme="ania-black"] {
@@ -39,6 +47,14 @@
       --new-bg: #2e240c;
       --new-border: #eab308;
       --danger: #f87171;
+
+      --np-bg: #0c2a3a;
+      --np-text: #7dd3fc;
+      --np-border: #0284c7;
+
+      --pr-bg: #261638;
+      --pr-text: #d8b4fe;
+      --pr-border: #9333ea;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -48,10 +64,10 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
-      padding: 20px;
+      padding: 16px;
     }
 
-    .wrap { max-width: 1360px; margin: 0 auto; }
+    .wrap { max-width: 1380px; margin: 0 auto; }
 
     .topbar {
       display: flex;
@@ -62,11 +78,11 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px 20px;
-      margin-bottom: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
     }
 
-    .title-block h1 { font-size: 20px; font-weight: 700; }
+    .title-block h1 { font-size: 19px; font-weight: 700; }
     .title-block p { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
     .controls-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -99,12 +115,12 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .tab-btn {
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 9px 14px;
+      padding: 9px 13px;
       border-radius: 9px;
       font-size: 13px;
       font-weight: 600;
@@ -118,9 +134,9 @@
 
     .kpis {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .kpi {
       background: var(--surface);
@@ -128,6 +144,8 @@
       border-radius: 10px;
       padding: 14px 16px;
     }
+    .kpi.kpi-np { border-left: 4px solid var(--np-border); }
+    .kpi.kpi-pr { border-left: 4px solid var(--pr-border); }
     .kpi .lbl { font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
     .kpi .val { font-size: 20px; font-weight: 700; margin-top: 4px; }
 
@@ -136,7 +154,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 18px;
+      padding: 16px;
       margin-bottom: 16px;
     }
     .panel.active { display: block; }
@@ -203,12 +221,23 @@
 
     .tag {
       display: inline-block;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
       border: 1px solid var(--border);
       background: var(--surface-2);
+      white-space: nowrap;
+    }
+    .tag-np {
+      background: var(--np-bg);
+      color: var(--np-text);
+      border-color: var(--np-border);
+    }
+    .tag-pr {
+      background: var(--pr-bg);
+      color: var(--pr-text);
+      border-color: var(--pr-border);
     }
     .tag-settled {
       background: var(--settled-bg);
@@ -235,6 +264,21 @@
       gap: 8px;
       margin-bottom: 8px;
     }
+
+    @media (max-width: 720px) {
+      body { padding: 10px; }
+      .topbar { padding: 12px; }
+      .title-block h1 { font-size: 16px; }
+      .controls-row button { flex: 1 1 auto; text-align: center; font-size: 12px; padding: 8px 9px; }
+      .tabs { gap: 6px; }
+      .tab-btn { flex: 1 1 calc(50% - 6px); text-align: center; font-size: 12px; padding: 8px; }
+      .kpis { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .kpi { padding: 10px 12px; }
+      .kpi .val { font-size: 16px; }
+      .grid-form { grid-template-columns: 1fr; }
+      table { font-size: 12px; }
+      th, td { padding: 7px 8px; }
+    }
   </style>
 </head>
 <body>
@@ -242,7 +286,7 @@
     <header class="topbar">
       <div class="title-block">
         <h1>USZAKI / FOREMANT — Panel Rozliczeń Stomatologicznych (Test)</h1>
-        <p>Izolowana baza testowa • Dane fikcyjne • Koszty techniczne odliczane od procedur 45%</p>
+        <p>Izolowana baza testowa • Dane fikcyjne • Koszty techniczne odliczane od procedur protetycznych (45%)</p>
       </div>
       <div class="controls-row">
         <button id="themeToggleBtn" onclick="toggleTheme()">Motyw: Marta (Niebieski)</button>
@@ -258,7 +302,7 @@
       <button class="tab-btn active" data-tab="rozliczenia" onclick="switchTab('rozliczenia')">Rozliczenia</button>
       <button class="tab-btn" data-tab="import" onclick="switchTab('import')">Import CSV / XLSX / HTML</button>
       <button class="tab-btn" data-tab="pacjenci" onclick="switchTab('pacjenci')">Pacjenci (PESEL + Adres)</button>
-      <button class="tab-btn" data-tab="slownik" onclick="switchTab('slownik')">Słownik NP / PR</button>
+      <button class="tab-btn" data-tab="slownik" onclick="switchTab('slownik')">Słownik procedur</button>
       <button class="tab-btn" data-tab="posrednik-koszty" onclick="switchTab('posrednik-koszty')">Pośrednik i Koszty techniczne</button>
       <button class="tab-btn" data-tab="etapy-ryczalt" onclick="switchTab('etapy-ryczalt')">Etapy i Podgląd ryczałtu</button>
     </nav>
@@ -349,7 +393,7 @@
               <th>Data</th>
               <th>Pacjent / PESEL / Adres</th>
               <th>Kod i procedura</th>
-              <th>Typ / Stawka</th>
+              <th>Rodzaj procedury</th>
               <th class="num">Kwota</th>
               <th class="num">Koszt tech.</th>
               <th class="num">Podstawa</th>
@@ -399,9 +443,9 @@
 
     <!-- 4. SŁOWNIK PROCEDUR -->
     <section class="panel" id="tab-slownik">
-      <h2>Słownik procedur (40% nieprotetyczne / 45% protetyczne)</h2>
+      <h2>Słownik procedur (Nieprotetyczne 40% / Protetyczne 45%)</h2>
       <p class="muted" style="margin-bottom:12px">
-        Przy dodawaniu nowej procedury wybierasz jej rodzaj (40% lub 45%). Przy każdej pozycji możesz kliknąć <strong>Edytuj</strong> i zmienić przyporządkowanie 40% / 45%, nazwę, kod lub średnią stałą.
+        Przy dodawaniu nowej procedury wybierasz jej rodzaj (Nieprotetyczna 40% lub Protetyczna 45%). Przy każdej pozycji możesz kliknąć <strong>Edytuj</strong> i zmienić przyporządkowanie stawki, nazwę, kod lub średnią stałą.
       </p>
 
       <form class="grid-form" onsubmit="saveCatalogProcedure(event)">
@@ -440,7 +484,7 @@
             <tr>
               <th>Kod</th>
               <th>Nazwa procedury</th>
-              <th>Rodzaj / Stawka</th>
+              <th>Rodzaj procedury</th>
               <th class="num">Wartość średnia stała</th>
               <th class="num">Koszt tech.</th>
               <th>Akcje</th>
@@ -497,7 +541,7 @@
 
       <h2>Import i lista miesięcznych kosztów technicznych</h2>
       <p class="muted" style="margin-bottom:10px">
-        Koszty techniczne (z osobnego importu CSV/XLSX lub dodane ręcznie) są <strong>odliczane od procedur 45%</strong> w wybranym miesiącu.
+        Koszty techniczne (z osobnego importu CSV/XLSX lub dodane ręcznie) są <strong>odliczane od procedur protetycznych (45%)</strong> w wybranym miesiącu.
       </p>
 
       <div class="toolbar">
@@ -549,7 +593,7 @@
               <th>Etap / Grupa</th>
               <th class="num">Liczba pozycji</th>
               <th class="num">Wartość procedur (PLN)</th>
-              <th class="num">Odliczone koszty tech. od 45%</th>
+              <th class="num">Odliczone koszty tech. od Protetycznych (45%)</th>
               <th class="num">Prowizje łącznie (PLN)</th>
               <th class="num">Orientacyjny ryczałt</th>
             </tr>
@@ -561,7 +605,7 @@
   </div>
 
   <script>
-    const TEST_DB_KEY = "uszaki_foremant_isolated_test_v1";
+    const TEST_DB_KEY = "uszaki_foremant_isolated_test_v2";
 
     const DEFAULT_CATALOG = [
       { code: "NP-210", name: "Pakiet higienizacyjny (skaling, piaskowanie, polerowanie, lakierowanie)", rate: 0.40, avgPrice: 430, techCost: 0 },
@@ -725,6 +769,17 @@
       return Number(n || 0).toLocaleString("pl-PL", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " zł";
     }
 
+    function renderGroupBadge(rate) {
+      if (Number(rate) === 0.45) {
+        return `<span class="tag tag-pr">Protetyczne (45%)</span>`;
+      }
+      return `<span class="tag tag-np">Nieprotetyczne (40%)</span>`;
+    }
+
+    function getGroupLabel(rate) {
+      return Number(rate) === 0.45 ? "Protetyczne (45%)" : "Nieprotetyczne (40%)";
+    }
+
     function getIntermediary(id) {
       return state.intermediaries.find((i) => i.id === id) || { id: "int-none", name: "Brak pośrednika", type: "percent", value: 0 };
     }
@@ -766,8 +821,8 @@
       const interTotal = scoped.reduce((s, e) => s + calcIntermediaryFee(e), 0);
 
       document.getElementById("kpiStrip").innerHTML = `
-        <div class="kpi"><div class="lbl">Do rozliczenia — 40% (NP)</div><div class="val">${fmtPLN(rev40)}</div><div class="muted">Prowizja: ${fmtPLN(comm40)}</div></div>
-        <div class="kpi"><div class="lbl">Do rozliczenia — 45% (PR)</div><div class="val">${fmtPLN(rev45)}</div><div class="muted">Po kosztach tech. (${fmtPLN(totalTechDeducted45)}): ${fmtPLN(net45Base)}</div></div>
+        <div class="kpi kpi-np"><div class="lbl">Do rozliczenia — Nieprotetyczne (40%)</div><div class="val">${fmtPLN(rev40)}</div><div class="muted">Prowizja: ${fmtPLN(comm40)}</div></div>
+        <div class="kpi kpi-pr"><div class="lbl">Do rozliczenia — Protetyczne (45%)</div><div class="val">${fmtPLN(rev45)}</div><div class="muted">Po kosztach tech. (${fmtPLN(totalTechDeducted45)}): ${fmtPLN(net45Base)}</div></div>
         <div class="kpi"><div class="lbl">Prowizja łączna (40% + 45%)</div><div class="val">${fmtPLN(commTotal)}</div><div class="muted">Z pozycji nierozliczonych</div></div>
         <div class="kpi"><div class="lbl">Prowizje pośredników</div><div class="val">${fmtPLN(interTotal)}</div><div class="muted">Tylko przypisani pacjenci</div></div>
       `;
@@ -777,7 +832,7 @@
       const procSel = document.getElementById("mProcSelect");
       const currentProc = procSel.value;
       procSel.innerHTML = state.catalog
-        .map((c, idx) => `<option value="${idx}">${c.code ? c.code + " — " : ""}${c.name} (${Math.round(c.rate * 100)}%)</option>`)
+        .map((c, idx) => `<option value="${idx}">${c.code ? c.code + " — " : ""}${c.name} [${getGroupLabel(c.rate)}]</option>`)
         .join("");
       if (currentProc && state.catalog[currentProc]) procSel.value = currentProc;
       syncManualProcDefaults();
@@ -856,7 +911,7 @@
               <span class="muted">PESEL: ${escapeHtml(e.pesel || "—")} • ${escapeHtml(e.address || "—")}</span>
             </td>
             <td><strong>${escapeHtml(e.code || "bez kodu")}</strong> — ${escapeHtml(e.procName)}</td>
-            <td><span class="tag">${Math.round(e.rate * 100)}%</span></td>
+            <td>${renderGroupBadge(e.rate)}</td>
             <td class="num">${fmtPLN(e.amount)}</td>
             <td class="num">${e.rate === 0.45 ? fmtPLN(e.techCost) : "0,00 zł"}</td>
             <td class="num">${e.settled ? "0,00 zł" : fmtPLN(base)}</td>
@@ -936,7 +991,8 @@
         "2026-11-06;Anna Kowalczyk;88031401234;ul. Kwiatowa 8/4, 64-100 Leszno;Skaling naddziąsłowy (1 łuk);NP-201;220;Zakończona;Wykonana",
         "2026-11-18;Tomasz Zieliński;79092205519;ul. Lipowa 19, 64-100 Leszno;Onlay ceramiczny / porcelanowy;PR-208;2300;Zakończona;Wykonana",
         "2026-11-22;Piotr Zieliński (Test);90051104412;ul. Ogrodowa 15, 64-100 Leszno;Wypełnienie kompozytowe (1 powierzchnia);;330;Zakończona;Wykonana"
-      ].join("\n");
+      ].join("
+");
     }
 
     async function extractRowsFromXlsx(arrayBuffer) {
@@ -999,7 +1055,8 @@
       if (lower.endsWith(".xlsx")) {
         const buf = await file.arrayBuffer();
         const lines = await extractRowsFromXlsx(buf);
-        document.getElementById("importTextArea").value = lines.join("\n");
+        document.getElementById("importTextArea").value = lines.join("
+");
         return;
       }
       const reader = new FileReader();
@@ -1013,7 +1070,8 @@
             if (i === 0 && cells.join(" ").toLowerCase().includes("pacjent")) return;
             if (cells.length >= 5) lines.push(cells.join(";"));
           });
-          document.getElementById("importTextArea").value = lines.join("\n");
+          document.getElementById("importTextArea").value = lines.join("
+");
         } else {
           document.getElementById("importTextArea").value = raw;
         }
@@ -1022,7 +1080,7 @@
     }
 
     function parseDelimeterLine(line) {
-      const sep = line.includes("\t") ? "\t" : (line.includes(";") ? ";" : ",");
+      const sep = line.includes("	") ? "	" : (line.includes(";") ? ";" : ",");
       return line.split(sep).map((s) => s.trim());
     }
 
@@ -1036,7 +1094,9 @@
         if (!existingPatients.has(key)) existingPatients.set(key, e.intermediaryId);
       });
 
-      const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      const lines = text.split(/
+?
+/).map((l) => l.trim()).filter(Boolean);
       let added = 0;
 
       lines.forEach((line) => {
@@ -1119,6 +1179,7 @@
                   <th>Data</th>
                   <th>Kod</th>
                   <th>Procedura</th>
+                  <th>Rodzaj</th>
                   <th class="num">Kwota</th>
                   <th>Status wizyty / procedury</th>
                   <th>Stan rozliczenia</th>
@@ -1130,6 +1191,7 @@
                     <td>${escapeHtml(it.date)}</td>
                     <td>${escapeHtml(it.code || "—")}</td>
                     <td>${escapeHtml(it.procName)}</td>
+                    <td>${renderGroupBadge(it.rate)}</td>
                     <td class="num">${fmtPLN(it.amount)}</td>
                     <td>${escapeHtml(it.visitStatus)} / ${escapeHtml(it.procStatus)}</td>
                     <td>${it.settled ? `<span class="tag tag-settled">Rozliczona</span>` : `<span class="tag">Do rozliczenia</span>`}</td>
@@ -1148,7 +1210,7 @@
         <tr>
           <td><strong>${escapeHtml(c.code || "—")}</strong></td>
           <td>${escapeHtml(c.name)}</td>
-          <td><span class="tag">${c.rate === 0.45 ? "Protetyczna (45%)" : "Nieprotetyczna (40%)"}</span></td>
+          <td>${renderGroupBadge(c.rate)}</td>
           <td class="num">${fmtPLN(c.avgPrice)}</td>
           <td class="num">${fmtPLN(c.techCost)}</td>
           <td><button onclick="editCatalogItem(${idx})">Edytuj</button></td>
@@ -1219,7 +1281,8 @@
       document.getElementById("techImportArea").value = [
         "2026-11;Frezowanie i ceramika — zlecenie testowe;650",
         "2026-11;Materiały eksploatacyjne gabinetu (test);250"
-      ].join("\n");
+      ].join("
+");
     }
 
     async function handleTechImportFile(event) {
@@ -1228,7 +1291,8 @@
       if (file.name.toLowerCase().endsWith(".xlsx")) {
         const buf = await file.arrayBuffer();
         const lines = await extractRowsFromXlsx(buf);
-        document.getElementById("techImportArea").value = lines.join("\n");
+        document.getElementById("techImportArea").value = lines.join("
+");
         return;
       }
       const reader = new FileReader();
@@ -1241,7 +1305,9 @@
     function importTechText() {
       const text = document.getElementById("techImportArea").value.trim();
       if (!text) return;
-      text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).forEach((line) => {
+      text.split(/
+?
+/).map((l) => l.trim()).filter(Boolean).forEach((line) => {
         const cols = parseDelimeterLine(line);
         if (cols.length < 3) return;
         const [month, desc, amtStr] = cols;
@@ -1322,12 +1388,13 @@
     }
 
     function exportReportCsv() {
-      const header = ["Data", "Pacjent", "PESEL", "Adres", "Kod", "Procedura", "Stawka", "Kwota", "Koszt_Tech", "Status_Wizyty", "Status_Procedury", "Rozliczona"];
+      const header = ["Data", "Pacjent", "PESEL", "Adres", "Kod", "Procedura", "Rodzaj", "Kwota", "Koszt_Tech", "Status_Wizyty", "Status_Procedury", "Rozliczona"];
       const rows = getFilteredEntries().map((e) => [
         e.date, e.patientName, e.pesel, e.address, e.code, e.procName,
-        Math.round(e.rate * 100) + "%", e.amount, e.techCost, e.visitStatus, e.procStatus, e.settled ? "TAK" : "NIE"
+        getGroupLabel(e.rate), e.amount, e.techCost, e.visitStatus, e.procStatus, e.settled ? "TAK" : "NIE"
       ].map((v) => `"${String(v || "").replace(/"/g, '""')}"`).join(";"));
-      const blob = new Blob(["\uFEFF" + [header.join(";"), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+      const blob = new Blob(["﻿" + [header.join(";"), ...rows].join("
+")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
