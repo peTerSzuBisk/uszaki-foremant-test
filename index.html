@@ -3,85 +3,91 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>USZAKI v4 - Rozliczenia Stomatologiczne</title>
+  <title>USZAKI - PS FLOW Rozliczenia Stomatologiczne</title>
   <style>
     :root[data-theme="marta-blue"] {
-      --bg: #edf3fb;
-      --bg-grad: radial-gradient(circle at top right, #dbeafe 0%, #edf3fb 45%, #f8fafc 100%);
-      --surface: rgba(255, 255, 255, 0.92);
-      --surface-solid: #ffffff;
+      --bg: #eef4fb;
+      --bg-grad: radial-gradient(circle at top right, #dbeafe 0%, #eef4fb 48%, #f8fafc 100%);
+      --surface: #ffffff;
       --surface-2: #f1f6fd;
+      --surface-3: #e6effb;
       --text: #0f172a;
+      --text-secondary: #334155;
       --muted: #475569;
       --primary: #1d4ed8;
       --primary-hover: #1e40af;
       --primary-soft: #dbeafe;
-      --primary-text-on: #ffffff;
+      --primary-on: #ffffff;
       --border: #cbd5e1;
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
 
-      --hero-bg: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
-      --hero-text: #ffffff;
-      --hero-muted: rgba(255, 255, 255, 0.82);
+      --hero-bg: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      --hero-fg: #ffffff;
+      --hero-sub: #e0e7ff;
+      --hero-pill-bg: rgba(255, 255, 255, 0.18);
+      --hero-pill-border: rgba(255, 255, 255, 0.42);
 
       --np-bg: #e0f2fe;
       --np-text: #0369a1;
-      --np-border: #7dd3fc;
+      --np-border: #38bdf8;
 
       --pr-bg: #f3e8ff;
       --pr-text: #6b21a8;
-      --pr-border: #d8b4fe;
+      --pr-border: #c084fc;
 
       --warn-bg: #fef3c7;
-      --warn-text: #92400e;
+      --warn-text: #78350f;
       --warn-border: #f59e0b;
 
       --err-bg: #fee2e2;
-      --err-text: #991b1b;
-      --err-border: #f87171;
+      --err-text: #7f1d1d;
+      --err-border: #ef4444;
 
       --ok-bg: #dcfce7;
-      --ok-text: #166534;
-      --ok-border: #86efac;
+      --ok-text: #14532d;
+      --ok-border: #22c55e;
     }
 
     :root[data-theme="ania-black"] {
       --bg: #07090d;
-      --bg-grad: radial-gradient(circle at top right, #161d2b 0%, #07090d 55%, #050608 100%);
-      --surface: rgba(18, 22, 30, 0.94);
-      --surface-solid: #12161e;
-      --surface-2: #1a202c;
-      --text: #f1f5f9;
+      --bg-grad: radial-gradient(circle at top right, #172033 0%, #07090d 55%, #050608 100%);
+      --surface: #111622;
+      --surface-2: #182030;
+      --surface-3: #202a3e;
+      --text: #f8fafc;
+      --text-secondary: #e2e8f0;
       --muted: #94a3b8;
-      --primary: #f8fafc;
-      --primary-hover: #e2e8f0;
-      --primary-soft: #242d3d;
-      --primary-text-on: #07090d;
-      --border: #283142;
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: #1e293b;
+      --primary-on: #ffffff;
+      --border: #283449;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
 
-      --hero-bg: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-      --hero-text: #ffffff;
-      --hero-muted: #cbd5e1;
+      --hero-bg: linear-gradient(135deg, #172554 0%, #1e3a8a 100%);
+      --hero-fg: #ffffff;
+      --hero-sub: #dbeafe;
+      --hero-pill-bg: rgba(255, 255, 255, 0.16);
+      --hero-pill-border: rgba(255, 255, 255, 0.36);
 
       --np-bg: #0c2a3a;
       --np-text: #7dd3fc;
       --np-border: #0284c7;
 
       --pr-bg: #261638;
-      --pr-text: #d8b4fe;
-      --pr-border: #9333ea;
+      --pr-text: #e9d5ff;
+      --pr-border: #a855f7;
 
-      --warn-bg: #2e240c;
+      --warn-bg: #2e2208;
       --warn-text: #fde68a;
       --warn-border: #eab308;
 
-      --err-bg: #351418;
-      --err-text: #fca5a5;
+      --err-bg: #381217;
+      --err-text: #fecaca;
       --err-border: #ef4444;
 
-      --ok-bg: #102a1c;
-      --ok-text: #86efac;
+      --ok-bg: #0f2c1c;
+      --ok-text: #bbf7d0;
       --ok-border: #22c55e;
     }
 
@@ -98,31 +104,199 @@
       min-height: 100vh;
     }
 
-    .wrap { max-width: 1240px; margin: 0 auto; }
+    .wrap { max-width: 1280px; margin: 0 auto; }
 
     .card {
       background: var(--surface);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 16px;
       box-shadow: var(--shadow);
+      color: var(--text);
     }
 
+    /* Top Header */
     .topbar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding: 16px 20px;
-      margin-bottom: 14px;
+      gap: 14px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
     }
 
-    .brand h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
-    .brand p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .topbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
 
-    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .period-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 5px 10px;
+      min-height: 40px;
+    }
+    .period-box input[type="month"] {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 2px 4px;
+      min-height: auto;
+      cursor: pointer;
+    }
+
+    .ps-flow-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .ps-flow-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: -0.03em;
+      flex-shrink: 0;
+    }
+    .ps-flow-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .ps-flow-title {
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+    .ps-flow-sub {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* 6-Tab Workflow Navigation */
+    .workflow-nav {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .wf-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      padding: 11px 12px;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      box-shadow: var(--shadow);
+      transition: all 0.15s ease;
+      min-height: 68px;
+    }
+    .wf-tab:hover { border-color: var(--primary); }
+    .wf-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-on);
+    }
+    .wf-tab-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .wf-step-num {
+      font-size: 11px;
+      font-weight: 800;
+      opacity: 0.85;
+    }
+    .wf-tab-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .wf-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border: 1px solid var(--ok-border);
+    }
+    .wf-badge.pending {
+      background: var(--surface-2);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+    .wf-badge.alert-b {
+      background: var(--err-bg);
+      color: var(--err-text);
+      border-color: var(--err-border);
+    }
+    .wf-tab.active .wf-badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* Tab Approval Bar */
+    .tab-approval-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+    }
+    .tab-approval-bar.approved {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+    .tab-approval-bar.blocked {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+    .approval-status-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
 
     button, .file-btn {
       display: inline-flex;
@@ -132,214 +306,68 @@
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      padding: 9px 13px;
+      padding: 8px 13px;
       border-radius: 10px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.15s ease;
       text-decoration: none;
       min-height: 38px;
     }
     button:hover, .file-btn:hover { border-color: var(--primary); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
     button.primary, .file-btn.primary {
       background: var(--primary);
       border-color: var(--primary);
-      color: var(--primary-text-on);
+      color: var(--primary-on);
     }
-    button.primary:hover, .file-btn.primary:hover { background: var(--primary-hover); }
+    button.primary:hover:not(:disabled), .file-btn.primary:hover { background: var(--primary-hover); }
+    button.btn-ok {
+      background: #15803d;
+      border-color: #15803d;
+      color: #ffffff;
+    }
+    :root[data-theme="ania-black"] button.btn-ok {
+      background: #22c55e;
+      border-color: #22c55e;
+      color: #052e16;
+    }
     button.btn-np { background: var(--np-bg); color: var(--np-text); border-color: var(--np-border); }
     button.btn-pr { background: var(--pr-bg); color: var(--pr-text); border-color: var(--pr-border); }
     button.btn-danger { background: var(--err-bg); color: var(--err-text); border-color: var(--err-border); }
     button.btn-sm { padding: 6px 10px; font-size: 12px; min-height: 32px; border-radius: 8px; }
 
     input[type="file"] { display: none; }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .tab-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .tab-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: var(--primary-text-on);
-    }
-
     .panel { display: none; }
     .panel.active { display: block; }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .kpi {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .kpi-hero {
-      background: var(--hero-bg);
-      color: var(--hero-text);
-      border-color: transparent;
-    }
-    .kpi-hero .lbl { color: var(--hero-muted); }
-    .kpi-hero .sub { color: var(--hero-muted); }
-    .kpi-np { border-top: 4px solid var(--np-border); }
-    .kpi-pr { border-top: 4px solid var(--pr-border); }
-    .kpi .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
-    .kpi .val { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
-    .kpi .sub { font-size: 12px; color: var(--muted); }
-    .hero-copy-btn {
-      margin-top: 4px;
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      align-self: flex-start;
-    }
-    .hero-copy-btn:hover { background: rgba(255, 255, 255, 0.28); border-color: #ffffff; }
+    .section-card { padding: 18px; margin-bottom: 14px; }
+    .section-card h2 { font-size: 16px; font-weight: 800; margin-bottom: 6px; color: var(--text); }
+    .section-card h3 { font-size: 14px; font-weight: 800; margin-bottom: 8px; color: var(--text); }
+    .muted { color: var(--muted); font-size: 12.5px; }
 
-    .control-bar {
-      padding: 16px 18px;
-      margin-bottom: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .control-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .period-pill {
+    /* Tags */
+    .tag {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .period-pill input {
-      border: none;
-      background: transparent;
-      color: var(--text);
-      font-weight: 700;
-      font-size: 13px;
-      width: 210px;
-      padding: 2px 4px;
-    }
-
-    .tech-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
-    .segmented {
-      display: inline-flex;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 3px;
-      gap: 3px;
-    }
-    .seg-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      min-height: 32px;
-    }
-    .seg-btn.active {
-      background: var(--primary);
-      color: var(--primary-text-on);
-    }
-    .global-tech-box {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-    .global-tech-box label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-    .global-tech-box input {
-      width: 150px;
-    }
-
-    .banner {
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-      border: 1px solid var(--border);
-    }
-    .banner-warn { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
-    .banner-err { background: var(--err-bg); color: var(--err-text); border-color: var(--err-border); }
-    .banner h3 { font-size: 14px; font-weight: 800; margin-bottom: 6px; }
-    .unknown-item {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 0;
-      border-top: 1px solid rgba(146, 64, 14, 0.2);
-    }
-    .unknown-item:first-of-type { border-top: none; }
-
-    .paste-box {
-      display: none;
-      margin-top: 4px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
-    .paste-box.open { display: block; }
-
-    input[type="text"], input[type="number"], select, textarea {
-      padding: 8px 10px;
-      border-radius: 9px;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      font-size: 14px;
-      min-height: 38px;
+      white-space: nowrap;
     }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-    textarea { width: 100%; min-height: 100px; font-family: monospace; font-size: 12px; }
+    .tag-np { background: var(--np-bg); color: var(--np-text); border-color: var(--np-border); }
+    .tag-pr { background: var(--pr-bg); color: var(--pr-text); border-color: var(--pr-border); }
+    .tag-warn { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+    .tag-err { background: var(--err-bg); color: var(--err-text); border-color: var(--err-border); }
+    .tag-ok { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
 
+    /* Filter & Search */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -348,77 +376,66 @@
       gap: 10px;
       margin-bottom: 12px;
     }
-    .search-input { flex: 1 1 240px; max-width: 400px; }
     .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
     .pill-btn {
-      padding: 6px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 12px;
       min-height: 32px;
       background: var(--surface);
+      color: var(--text);
     }
     .pill-btn.active {
       background: var(--primary);
       border-color: var(--primary);
-      color: var(--primary-text-on);
+      color: var(--primary-on);
     }
 
-    .patients-list { display: flex; flex-direction: column; gap: 12px; }
+    input[type="text"], input[type="number"], select, textarea {
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13.5px;
+      min-height: 38px;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+    textarea { width: 100%; min-height: 110px; font-family: monospace; font-size: 12px; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; color: var(--text); }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th { background: var(--surface-2); font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 800; white-space: nowrap; }
+    .num { text-align: right; white-space: nowrap; }
+    tr.row-unassigned { background: var(--err-bg); color: var(--err-text); }
+    tr.row-unassigned td { border-bottom-color: var(--err-border); }
+
+    /* Patient cards in Tab 3 */
+    .patients-list { display: flex; flex-direction: column; gap: 10px; }
     .p-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px 16px;
       box-shadow: var(--shadow);
+      color: var(--text);
     }
-    .p-card.has-alert { border-color: var(--err-border); box-shadow: inset 4px 0 0 var(--err-border), var(--shadow); }
-    .p-card.has-unknown { border-color: var(--warn-border); box-shadow: inset 4px 0 0 var(--warn-border), var(--shadow); }
-
+    .p-card.has-unassigned { border-color: var(--err-border); box-shadow: inset 4px 0 0 var(--err-border), var(--shadow); }
     .p-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
-    .p-title-area { display: flex; flex-direction: column; gap: 4px; }
-    .p-name { font-size: 16px; font-weight: 800; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .p-meta { font-size: 12px; color: var(--muted); }
-
-    .p-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: flex-end;
-    }
-    .ctrl-group {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .ctrl-group label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-    .inter-row { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
-    .pct-chip {
-      padding: 4px 8px;
-      font-size: 11px;
-      min-height: 30px;
-      border-radius: 7px;
-      font-weight: 700;
-    }
-    .pct-chip.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: var(--primary-text-on);
-    }
-    .num-input-sm { width: 82px; text-align: right; min-height: 34px; padding: 5px 8px; font-weight: 700; }
-    .num-input-md { width: 118px; text-align: right; min-height: 34px; padding: 5px 8px; font-weight: 700; }
-    .note-input-sm { width: 185px; min-height: 34px; padding: 5px 8px; font-size: 12px; }
+    .p-name { font-size: 15px; font-weight: 800; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .inter-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .pct-chip { padding: 4px 8px; font-size: 11.5px; min-height: 30px; border-radius: 7px; font-weight: 700; }
+    .pct-chip.active { background: var(--primary); border-color: var(--primary); color: var(--primary-on); }
+    .num-input-sm { width: 82px; text-align: right; min-height: 32px; padding: 4px 8px; font-weight: 700; }
 
     .p-metrics {
       display: grid;
@@ -428,40 +445,12 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
-      margin-bottom: 10px;
     }
-    .pm-item { display: flex; flex-direction: column; gap: 2px; }
-    .pm-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
-    .pm-val { font-size: 14px; font-weight: 800; }
-    .pm-sub { font-size: 11px; color: var(--muted); }
+    .pm-lbl { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .pm-val { font-size: 14px; font-weight: 800; margin-top: 2px; color: var(--text); }
+    .pm-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    .p-alert-msg {
-      background: var(--err-bg);
-      color: var(--err-text);
-      border: 1px solid var(--err-border);
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    .p-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .proc-list {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .proc-list { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
     .proc-row {
       display: flex;
       flex-wrap: wrap;
@@ -469,34 +458,105 @@
       align-items: center;
       gap: 8px;
       padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    /* Tab 4 Tech matching & global */
+    .segmented {
+      display: inline-flex;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
     }
-    .proc-main { flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px; }
-    .proc-name { font-size: 13px; font-weight: 600; }
-    .proc-nums { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .proc-price { text-align: right; font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .seg-btn { border: none; background: transparent; color: var(--muted); padding: 7px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 700; min-height: 34px; }
+    .seg-btn.active { background: var(--primary); color: var(--primary-on); }
 
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
+    .tech-row-card {
       border: 1px solid var(--border);
       background: var(--surface-2);
-      white-space: nowrap;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
     }
-    .tag-np { background: var(--np-bg); color: var(--np-text); border-color: var(--np-border); }
-    .tag-pr { background: var(--pr-bg); color: var(--pr-text); border-color: var(--pr-border); }
-    .tag-warn { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
-    .tag-err { background: var(--err-bg); color: var(--err-text); border-color: var(--err-border); }
-    .tag-ok { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
+    .tech-row-card.status-err {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+    .tech-row-card.status-ok {
+      border-left: 4px solid var(--ok-border);
+    }
+    .tech-row-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
 
-    .section-card { padding: 18px; margin-bottom: 14px; }
-    .section-card h2 { font-size: 16px; font-weight: 800; margin-bottom: 10px; }
+    /* Tab 5 Control items */
+    .control-issue-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--err-border);
+      background: var(--err-bg);
+      color: var(--err-text);
+      margin-bottom: 10px;
+    }
+    .control-issue-item.warn-item {
+      border-color: var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    /* Tab 6 Summary layout */
+    .summary-top-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .summary-bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .kpi-hero {
+      background: var(--hero-bg);
+      color: var(--hero-fg);
+      border: none;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .kpi-hero .h-lbl { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 800; color: var(--hero-sub); }
+    .kpi-hero .h-val { font-size: 30px; font-weight: 900; color: #ffffff; letter-spacing: -0.02em; }
+    .kpi-hero .h-desc { font-size: 13px; color: var(--hero-sub); }
+    .hero-copy-btn {
+      background: var(--hero-pill-bg);
+      color: #ffffff;
+      border: 1px solid var(--hero-pill-border);
+      align-self: flex-start;
+    }
+    .hero-copy-btn:hover { background: rgba(255, 255, 255, 0.28); border-color: #ffffff; }
+
+    .pool-card-np { border-top: 5px solid var(--np-border); }
+    .pool-card-pr { border-top: 5px solid var(--pr-border); }
+    .big-num { font-size: 24px; font-weight: 900; margin: 6px 0; color: var(--text); }
+
     .grid-form {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -505,12 +565,6 @@
       margin-bottom: 14px;
     }
     .grid-form label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: var(--muted); }
-    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
-    th { background: var(--surface-2); font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 700; white-space: nowrap; }
-    .num { text-align: right; white-space: nowrap; }
-    .muted { color: var(--muted); font-size: 12px; }
 
     .toast {
       position: fixed;
@@ -522,147 +576,192 @@
       border-radius: 10px;
       font-size: 13px;
       font-weight: 700;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
       opacity: 0;
-      transform: translateY(12px);
+      transform: translateY(10px);
       pointer-events: none;
       transition: all 0.2s ease;
       z-index: 999;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    @media (max-width: 960px) {
-      .kpi-grid { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1060px) {
+      .workflow-nav { grid-template-columns: repeat(3, 1fr); }
+      .summary-top-grid, .summary-bottom-grid { grid-template-columns: 1fr; }
       .p-metrics { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 640px) {
       body { padding: 10px; }
-      .topbar { padding: 12px 14px; }
-      .brand h1 { font-size: 17px; }
-      .kpi-grid { grid-template-columns: 1fr; gap: 8px; }
-      .kpi .val { font-size: 21px; }
-      .tab-btn { flex: 1 1 auto; text-align: center; padding: 9px 10px; font-size: 12px; }
-      .top-actions button { flex: 1 1 auto; font-size: 12px; padding: 8px 10px; }
-      .p-head { flex-direction: column; }
-      .p-controls { width: 100%; }
-      .note-input-sm { width: 100%; }
-      .period-pill { width: 100%; }
-      .period-pill input { width: 100%; }
-      .segmented { width: 100%; }
-      .seg-btn { flex: 1 1 50%; text-align: center; }
+      .workflow-nav { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+      .wf-tab { padding: 9px 10px; min-height: 60px; }
+      .kpi-hero .h-val { font-size: 24px; }
+      .p-metrics { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <!-- TOP BAR: po lewej motyw + data (miesiac i rok), po prawej logo PS FLOW -->
     <header class="card topbar">
-      <div class="brand">
-        <h1>USZAKI v4 - Panel Rozliczeń Stomatologicznych</h1>
-        <p>Rozliczenie po pacjencie (FelgDent .xlsx) • Pośrednik (%) przed podziałem • Technika od puli 45%</p>
+      <div class="topbar-left">
+        <button type="button" id="themeBtn" onclick="toggleTheme()"></button>
+        <div class="period-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span style="font-size:12px; font-weight:800; color:var(--muted);">Okres analizy:</span>
+          <input type="month" id="periodMonthInput" value="2026-10" onchange="handlePeriodChange(this.value)" aria-label="Wybierz miesiąc i rok analizy" />
+          <span id="periodLabelBadge" class="tag"></span>
+        </div>
       </div>
-      <div class="top-actions">
-        <button id="themeToggleBtn" onclick="toggleTheme()">Motyw: Marta (Niebieski)</button>
-        <button onclick="exportFullSummaryCsv()">Eksport rozliczenia (CSV)</button>
-        <button onclick="exportTechTableCsv()">Tabela techniczna (CSV)</button>
+
+      <div class="ps-flow-logo" aria-label="PS FLOW">
+        <span class="ps-flow-mark">PS</span>
+        <span class="ps-flow-text">
+          <span class="ps-flow-title">PS FLOW</span>
+          <span class="ps-flow-sub">System Rozliczeń &amp; Kontroli</span>
+        </span>
       </div>
     </header>
 
-    <section class="kpi-grid" id="kpiStrip"></section>
-
-    <nav class="tabs">
-      <button class="tab-btn active" data-tab="miesiac" onclick="switchTab('miesiac')">Rozliczenie miesiąca (Pacjenci)</button>
-      <button class="tab-btn" data-tab="tabela" onclick="switchTab('tabela')">Pełna lista zabiegów</button>
-      <button class="tab-btn" data-tab="slownik" onclick="switchTab('slownik')">Słownik procedur (40% / 45%)</button>
+    <!-- 6 ZAKLADEK PROCESU -->
+    <nav class="workflow-nav" id="workflowNav">
+      <button type="button" class="wf-tab active" data-tab="slownik" onclick="switchTab('slownik')">
+        <span class="wf-step-num">KROK 1</span>
+        <span class="wf-tab-title">Słownik procedur</span>
+        <span class="wf-badge pending" id="badge-slownik">Do zatwierdzenia</span>
+      </button>
+      <button type="button" class="wf-tab" data-tab="import" onclick="switchTab('import')">
+        <span class="wf-step-num">KROK 2</span>
+        <span class="wf-tab-title">Import danych</span>
+        <span class="wf-badge pending" id="badge-import">Do zatwierdzenia</span>
+      </button>
+      <button type="button" class="wf-tab" data-tab="pacjenci" onclick="switchTab('pacjenci')">
+        <span class="wf-step-num">KROK 3</span>
+        <span class="wf-tab-title">Analiza i pośrednik</span>
+        <span class="wf-badge pending" id="badge-pacjenci">Do zatwierdzenia</span>
+      </button>
+      <button type="button" class="wf-tab" data-tab="technika" onclick="switchTab('technika')">
+        <span class="wf-step-num">KROK 4</span>
+        <span class="wf-tab-title">Koszty techniczne</span>
+        <span class="wf-badge pending" id="badge-technika">Do zatwierdzenia</span>
+      </button>
+      <button type="button" class="wf-tab" data-tab="kontrola" onclick="switchTab('kontrola')">
+        <span class="wf-step-num">KROK 5</span>
+        <span class="wf-tab-title">Kontrola</span>
+        <span class="wf-badge pending" id="badge-kontrola">Do zatwierdzenia</span>
+      </button>
+      <button type="button" class="wf-tab" data-tab="analiza" onclick="switchTab('analiza')">
+        <span class="wf-step-num">KROK 6</span>
+        <span class="wf-tab-title">Analiza danych</span>
+        <span class="wf-badge pending" id="badge-analiza">Do zatwierdzenia</span>
+      </button>
     </nav>
 
-    <!-- TAB 1: ROZLICZENIE MIESIĄCA -->
-    <section class="panel active" id="tab-miesiac">
-      <div class="card control-bar">
-        <div class="control-row">
-          <div class="period-pill">
-            <span>Okres:</span>
-            <input type="text" id="periodInput" value="01.10.2026 - 31.10.2026" onchange="updatePeriod(this.value)" />
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <label class="file-btn primary" for="xlsxFileInput">Wgraj plik z FelgDent (.xlsx / .csv)</label>
-            <input type="file" id="xlsxFileInput" accept=".xlsx,.csv,.txt" onchange="handleFileImport(event)" />
-            <button onclick="togglePasteBox()">Wklej z Excela</button>
-            <button onclick="loadDemoMonth()">Dane testowe (14 pacjentów)</button>
-            <button class="btn-danger" onclick="clearMonthData()">Wyczyść miesiąc</button>
-          </div>
-        </div>
-
-        <div class="paste-box" id="pasteBox">
-          <p class="muted" style="margin-bottom:6px">Wklej wiersze prosto z Excela (kolumny: Pacjent, Wykonany element, Kwota). Wiersz nagłówka i puste wiersze zostaną pominięte.</p>
-          <textarea id="pasteArea" placeholder="Pacjent 1&#9;Badanie stomatologiczne (Dental check-up)&#9;250"></textarea>
-          <div style="margin-top:8px; display:flex; gap:8px;">
-            <button class="primary" onclick="importFromPaste()">Wczytaj wklejone wiersze</button>
-            <button onclick="togglePasteBox()">Anuluj</button>
-          </div>
-        </div>
-
-        <div class="tech-bar">
-          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
-            <span class="muted" style="font-weight:700;">Koszty techniczne (odliczane od 45%):</span>
-            <div class="segmented">
-              <button class="seg-btn" id="modePatientBtn" onclick="setTechMode('patient')">Po pacjencie (kontrola)</button>
-              <button class="seg-btn" id="modeGlobalBtn" onclick="setTechMode('global')">Suma globalna (szybki)</button>
-            </div>
-          </div>
-          <div class="global-tech-box" id="globalTechBox" style="display:none;">
-            <label for="globalTechInput">Łączna technika miesiąca (PLN):</label>
-            <input type="number" step="0.01" min="0" id="globalTechInput" onchange="updateGlobalTech(this.value)" />
-          </div>
-          <div id="patientTechHint" class="muted">
-            Wpisuj koszty techniczne przy konkretnych pacjentach poniżej - aplikacja sama zsumuje całość i wyłapie rozbieżności.
-          </div>
-        </div>
+    <!-- BELKA ZATWIERDZANIA AKTYWNEJ ZAKLADKI -->
+    <div class="tab-approval-bar" id="tabApprovalBar">
+      <div class="approval-status-info" id="tabApprovalInfo"></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <button type="button" class="btn-ok" id="approveTabBtn" onclick="approveCurrentTab()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>Zatwierdzam zakładkę</span>
+        </button>
+        <button type="button" class="btn-sm" id="reopenTabBtn" onclick="reopenCurrentTab()" style="display:none;">Cofnij zatwierdzenie</button>
       </div>
+    </div>
 
-      <div id="unknownBanner"></div>
-      <div id="auditBanner"></div>
+    <!-- 1. ZAKLADKA: SLOWNIK PROCEDUR -->
+    <section class="panel active" id="tab-slownik">
+      <div id="newProcBlockingAlert"></div>
 
-      <div class="filter-bar">
-        <input type="text" class="search-input" id="patientSearch" placeholder="Szukaj pacjenta lub nazwy procedury..." oninput="renderPatientsView()" />
-        <div class="filter-pills">
-          <button class="pill-btn active" data-filter="all" onclick="setPatientFilter('all')">Wszyscy</button>
-          <button class="pill-btn" data-filter="inter" onclick="setPatientFilter('inter')">Z pośrednikiem</button>
-          <button class="pill-btn" data-filter="pr" onclick="setPatientFilter('pr')">Z protetyką 45%</button>
-          <button class="pill-btn" data-filter="alert" onclick="setPatientFilter('alert')">Uwagi kontrolne</button>
-          <button class="pill-btn" onclick="toggleExpandAll()" id="expandAllBtn">Rozwiń wszystkich</button>
-        </div>
-      </div>
-
-      <div class="patients-list" id="patientsList"></div>
-    </section>
-
-    <!-- TAB 2: PEŁNA LISTA ZABIEGÓW -->
-    <section class="panel" id="tab-tabela">
       <div class="card section-card">
-        <h2>Dodaj pojedynczy zabieg ręcznie</h2>
-        <form class="grid-form" onsubmit="addManualRow(event)">
-          <label>
-            Pacjent
-            <input type="text" id="manPatient" placeholder="np. Pacjent 15" required />
+        <h2>Dodaj lub edytuj procedurę w słowniku</h2>
+        <p class="muted" style="margin-bottom:12px;">
+          Nowe procedury wykryte w miesięcznym imporcie pojawiają się na czerwono i wymagają ręcznego przypisania do <strong>Protetyczne (45%)</strong> lub <strong>Nieprotetyczne (40%)</strong> przed przejściem dalej.
+        </p>
+        <form class="grid-form" onsubmit="saveCatalogForm(event)">
+          <input type="hidden" id="catEditIndex" value="-1" />
+          <label style="grid-column: span 2;">
+            Nazwa procedury
+            <input type="text" id="catFormName" placeholder="Wpisz lub wklej nazwę procedury" required />
           </label>
           <label>
-            Procedura ze słownika
-            <select id="manProcSelect"></select>
+            Grupa / Stawka
+            <select id="catFormRate">
+              <option value="0.40">Nieprotetyczne (40%)</option>
+              <option value="0.45">Protetyczne (45%)</option>
+            </select>
           </label>
-          <label>
-            Kwota brutto (PLN)
-            <input type="number" step="0.01" min="0" id="manAmount" placeholder="np. 250" required />
-          </label>
-          <div>
-            <button type="submit" class="primary" style="width:100%;">Dodaj pozycję</button>
+          <div style="display:flex; gap:6px;">
+            <button type="submit" class="primary" id="catFormSubmit" style="flex:1;">Zapisz w słowniku</button>
+            <button type="button" onclick="resetCatalogForm()" id="catFormCancel" style="display:none;">Anuluj</button>
           </div>
         </form>
       </div>
 
       <div class="card section-card">
-        <div class="control-row" style="margin-bottom:10px;">
-          <h2 style="margin:0;">Pełna tabela zaimportowanych zabiegów (Audyt)</h2>
-          <input type="text" id="flatSearch" placeholder="Filtruj tabelę..." oninput="renderFlatTable()" style="max-width:280px; width:100%;" />
+        <div class="filter-bar">
+          <div>
+            <h2 style="margin:0;">Słownik procedur (<span id="catalogVisibleCount">0</span>)</h2>
+          </div>
+          <div class="filter-pills">
+            <button type="button" class="pill-btn active" data-cat-filter="all" onclick="setCatFilter('all')">Wszystkie</button>
+            <button type="button" class="pill-btn" data-cat-filter="0.45" onclick="setCatFilter('0.45')">Protetyczne 45%</button>
+            <button type="button" class="pill-btn" data-cat-filter="0.40" onclick="setCatFilter('0.40')">Nieprotetyczne 40%</button>
+          </div>
+        </div>
+        <div style="margin-bottom:10px; display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
+          <input type="text" id="catalogSearchInput" placeholder="Szukaj procedury..." oninput="renderCatalogPanel()" style="max-width:320px; width:100%;" />
+          <button type="button" class="btn-sm" onclick="restoreDefaultCatalog()">Przywróć bazę 21 procedur</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nazwa procedury</th>
+                <th>Grupa</th>
+                <th>Akcje</th>
+              </tr>
+            </thead>
+            <tbody id="catalogRowsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ZAKLADKA: IMPORT DANYCH -->
+    <section class="panel" id="tab-import">
+      <div class="card section-card">
+        <h2>Import danych bezpośrednio z systemu FelgDent (.xlsx / .csv)</h2>
+        <p class="muted" style="margin-bottom:12px;">
+          Wgraj plik Excel z FelgDent (kolumny: <em>Pacjent</em>, <em>Wykonany element</em>, <em>Kwota</em>) lub wklej wiersze bezpośrednio z arkusza. System automatycznie pomija puste linie i wiersz sumy na dole.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <label class="file-btn primary" for="felgdentFileInput">Wgraj plik z FelgDent (.xlsx / .csv)</label>
+          <input type="file" id="felgdentFileInput" accept=".xlsx,.csv,.txt" onchange="handleFelgdentImport(event)" />
+          <button type="button" onclick="toggleImportPaste()">Wklej wiersze z Excela</button>
+          <button type="button" onclick="loadSamplePeriodData()">Wczytaj dane testowe (14 pacjentów)</button>
+          <button type="button" class="btn-danger" onclick="clearCurrentPeriodData()">Wyczyść bieżący miesiąc</button>
+        </div>
+
+        <div id="importPastePanel" style="display:none; margin-bottom:12px;">
+          <textarea id="importPasteText" placeholder="Pacjent 1&#9;Badanie stomatologiczne (Dental check-up)&#9;250"></textarea>
+          <div style="margin-top:8px; display:flex; gap:8px;">
+            <button type="button" class="primary" onclick="applyPastedFelgdentRows()">Zaczytaj wklejone dane</button>
+            <button type="button" onclick="toggleImportPaste()">Zamknij</button>
+          </div>
+        </div>
+
+        <div id="importSummaryBox" class="muted"></div>
+      </div>
+
+      <div class="card section-card">
+        <div class="filter-bar">
+          <h2 style="margin:0;">Podgląd zaimportowanych pozycji (<span id="importRowsCount">0</span>)</h2>
+          <input type="text" id="importFilterInput" placeholder="Filtruj po pacjencie lub zabiegu..." oninput="renderImportPanel()" style="max-width:300px; width:100%;" />
         </div>
         <div class="table-wrap">
           <table>
@@ -672,84 +771,143 @@
                 <th>Pacjent</th>
                 <th>Wykonany element</th>
                 <th>Grupa</th>
-                <th class="num">Kwota z FelgDent</th>
-                <th class="num">Pośrednik</th>
-                <th class="num">Po pośredniku</th>
+                <th class="num">Kwota (PLN)</th>
                 <th>Akcje</th>
               </tr>
             </thead>
-            <tbody id="flatTableBody"></tbody>
+            <tbody id="importRowsBody"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: SŁOWNIK PROCEDUR -->
-    <section class="panel" id="tab-slownik">
-      <div class="card section-card">
-        <h2>Dodaj lub edytuj procedurę w słowniku</h2>
-        <p class="muted" style="margin-bottom:12px;">Słownik zawiera 21 procedur z Waszych plików FelgDent i automatycznie ignoruje wielokrotne spacje oraz drobne literówki (np. „Licowka Ceramicnza”).</p>
-        <form class="grid-form" onsubmit="saveCatalogEntry(event)">
-          <input type="hidden" id="catEditIdx" value="-1" />
-          <label style="grid-column: span 2;">
-            Nazwa procedury (z FelgDent)
-            <input type="text" id="catNameInput" placeholder="Wpisz lub wklej nazwę procedury" required />
-          </label>
-          <label>
-            Grupa / Stawka
-            <select id="catRateInput">
-              <option value="0.40">Nieprotetyczne (40%)</option>
-              <option value="0.45">Protetyczne (45%)</option>
-            </select>
-          </label>
-          <div style="display:flex; gap:6px;">
-            <button type="submit" class="primary" id="catSubmitBtn" style="flex:1;">Dodaj do słownika</button>
-            <button type="button" onclick="cancelCatalogEdit()" id="catCancelBtn" style="display:none;">Anuluj</button>
-          </div>
-        </form>
-      </div>
-
-      <div class="card section-card">
-        <div class="control-row" style="margin-bottom:10px;">
-          <h2 style="margin:0;">Zapisane procedury (<span id="catCount">0</span>)</h2>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <input type="text" id="catSearch" placeholder="Szukaj w słowniku..." oninput="renderCatalog()" style="width:220px;" />
-            <button onclick="resetCatalogDefaults()">Przywróć domyślne 21 procedur</button>
+    <!-- 3. ZAKLADKA: ANALIZA DANYCH I PRZYPISANIE POSREDNIKA -->
+    <section class="panel" id="tab-pacjenci">
+      <div class="card section-card" style="margin-bottom:12px;">
+        <div class="filter-bar" style="margin-bottom:0;">
+          <input type="text" id="patientFilterSearch" placeholder="Szukaj pacjenta lub procedury..." oninput="renderPatientsPanel()" style="max-width:340px; flex:1 1 220px;" />
+          <div class="filter-pills">
+            <button type="button" class="pill-btn active" data-p-filter="all" onclick="setPatientFilterMode('all')">Wszyscy</button>
+            <button type="button" class="pill-btn" data-p-filter="inter" onclick="setPatientFilterMode('inter')">Z pośrednikiem</button>
+            <button type="button" class="pill-btn" data-p-filter="pr" onclick="setPatientFilterMode('pr')">Z protetyką 45%</button>
+            <button type="button" class="pill-btn" onclick="toggleAllPatientCards()">Rozwiń / zwiń zabiegi</button>
           </div>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Nazwa procedury</th>
-                <th>Przypisana stawka</th>
-                <th>Akcje</th>
-              </tr>
-            </thead>
-            <tbody id="catalogTableBody"></tbody>
-          </table>
+      </div>
+      <div class="patients-list" id="patientsCardsContainer"></div>
+    </section>
+
+    <!-- 4. ZAKLADKA: KOSZTY TECHNICZNE -->
+    <section class="panel" id="tab-technika">
+      <div class="card section-card">
+        <div class="filter-bar" style="margin-bottom:8px;">
+          <div>
+            <h2 style="margin:0;">Koszty techniczne (odliczane od protetyki 45%)</h2>
+            <p class="muted">Wybierz tryb: kontrola po pacjencie (z importem z Excela i parowaniem do nazwisk z FelgDenta) albo szybka suma globalna.</p>
+          </div>
+          <div class="segmented">
+            <button type="button" class="seg-btn" id="techModePatientTabBtn" onclick="switchTechMode('patient')">Kontrola po pacjencie</button>
+            <button type="button" class="seg-btn" id="techModeGlobalTabBtn" onclick="switchTechMode('global')">Suma globalna (szybka)</button>
+          </div>
+        </div>
+
+        <div id="techGlobalBox" style="display:none; padding-top:12px; border-top:1px solid var(--border);">
+          <form class="grid-form" style="max-width:520px; margin-bottom:0;" onsubmit="event.preventDefault(); renderAll();">
+            <label>
+              Łączny koszt techniczny w miesiącu (PLN)
+              <input type="number" step="0.01" min="0" id="techGlobalAmountInput" onchange="handleGlobalTechChange(this.value)" />
+            </label>
+            <div>
+              <button type="button" onclick="exportTechCsv()">Eksport tabeli tech. (CSV)</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="techPatientBox" style="padding-top:12px; border-top:1px solid var(--border);">
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <label class="file-btn primary" for="techExcelInput">Import kosztów technicznych z Excela (.xlsx / .csv)</label>
+            <input type="file" id="techExcelInput" accept=".xlsx,.csv,.txt" onchange="handleTechFileImport(event)" />
+            <button type="button" onclick="toggleTechPaste()">Wklej wiersze technika</button>
+            <button type="button" onclick="exportTechCsv()">Eksport tabeli tech. (CSV)</button>
+          </div>
+
+          <div id="techPastePanel" style="display:none; margin-bottom:12px;">
+            <p class="muted" style="margin-bottom:4px;">Wklej wiersze (Pacjent; Opis pracy; Ilość opcjonalnie; Kwota PLN):</p>
+            <textarea id="techPasteText" placeholder="Pacjent 5;Korona / implant;2;2400"></textarea>
+            <div style="margin-top:8px; display:flex; gap:8px;">
+              <button type="button" class="primary" onclick="applyPastedTechRows()">Przyporządkuj wklejone koszty</button>
+              <button type="button" onclick="toggleTechPaste()">Zamknij</button>
+            </div>
+          </div>
+
+          <div id="techItemsContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ZAKLADKA: KONTROLA -->
+    <section class="panel" id="tab-kontrola">
+      <div class="card section-card">
+        <h2>Pełna kontrola spójności danych i rozbieżności</h2>
+        <p class="muted" style="margin-bottom:12px;">
+          Kliknij „Przejdź do pozycji”, aby otworzyć właściwą zakładkę z problemem, poprawić dane lub zatwierdzić wyjątek z komentarzem.
+        </p>
+        <div id="controlIssuesContainer"></div>
+      </div>
+    </section>
+
+    <!-- 6. ZAKLADKA: ANALIZA DANYCH -->
+    <section class="panel" id="tab-analiza">
+      <div class="summary-top-grid" id="summaryTopGrid"></div>
+      <div class="summary-bottom-grid" id="summaryBottomGrid"></div>
+
+      <div class="card section-card" style="margin-top:14px;">
+        <div class="filter-bar" style="margin-bottom:0;">
+          <div>
+            <h2 style="margin:0;">Eksport zestawienia rozliczeniowego</h2>
+            <p class="muted">Pobierz rozliczenie miesiąca do pliku CSV (z separatorem średnika dla Excela).</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="primary" onclick="exportSummaryCsv()">Eksport rozliczenia (CSV)</button>
+            <button type="button" onclick="exportTechCsv()">Eksport tabeli technicznej (CSV)</button>
+          </div>
         </div>
       </div>
     </section>
   </div>
 
-  <div class="toast" id="toastBox"></div>
+  <div class="toast" id="toastEl"></div>
 
   <script>
-    const DB_KEY = "uszaki_v4_patient_billing_state";
+    const STORAGE_KEY = "ps_flow_uszaki_v5_state";
 
     const DEFAULT_CATALOG = [{"name": "Badanie stomatologiczne (Dental check-up)", "rate": 0.4}, {"name": "konsultacja", "rate": 0.4}, {"name": "Zdjęcie panoramiczne (Panoramic X-Ray)", "rate": 0.4}, {"name": "Tomografia Komputerowa (Częściowa) Computer Tomography (Partial)", "rate": 0.4}, {"name": "Tomografia Komputerowa (mała) Computer Tomography (small)", "rate": 0.4}, {"name": "Znieczulenie komputerowe (Computer anaesthesia)", "rate": 0.4}, {"name": "Wypełnienie kompozytowe duże-komputerowe znieczulenie, usuniecie prochnicy,opracowanie ubytku, odtworzenie ksztaltu,koloru i funkcji zęba(Large composite restoration - computer-assisted anesthesia, caries removal, cavity preparation, restoration of the tooth's shape, color, and function.)", "rate": 0.4}, {"name": "Wypełnienie kompozytowe średnie -komputerowe znieczulenie, usuniecie prochnicy,opracowanie ubytku, odtworzenie ksztaltu,koloru i funkcji zęba(composite restoration)", "rate": 0.4}, {"name": "Leczenie kanałowe pod mikroskopem 1 kanał (Root canal treatment 1 canal)", "rate": 0.4}, {"name": "Leczenie kanałowe 3 kanały (Molar root canal treatment 3 canals)", "rate": 0.4}, {"name": "Leczenie kanałowe 4 kanały (Root canal treatment 4 canals)", "rate": 0.4}, {"name": "Secondary root canal treatment of a molar tooth ,with microscope", "rate": 0.4}, {"name": "Wzmocnienie zeba wkladem z Włókna szklanego (Glass fiber post tooth reinforcement after root canal treatment)", "rate": 0.4}, {"name": "Korona Pełnoceramiczna/Licowka Ceramiczna (FULL CERAMIC CROWN / CERAMIC VENEER)", "rate": 0.45}, {"name": "Korona na implancie (łącznik tytanowy, korona pełnoceramiczna) - CROWN ON IMPLANT (TITANIUM ABUTMENT/ALL CERAMIC CROWN )", "rate": 0.45}, {"name": "Korona Tymczasowa dlugoczasowa na implancie plus lacznik tymczasowy ( LONG TERM TEMPORARY CROWN ON IMPLANT + TEMPORARY IMPLANT ABUTMENT)", "rate": 0.45}, {"name": "Korona/licowka tymczasowa laboratoryjna ( LONG TERM TEMPORARY CROWN/VENEER MADE BY DENTAL LOBARATORY)", "rate": 0.45}, {"name": "Korona tymczasowa ochronna wykonana w gabinecie (CHAIRSIDE TEMPORARY PROTECTION CROWN )", "rate": 0.45}, {"name": "Szyna relaksacyjna twardo-miękka (Relaxing Splint - mixed)", "rate": 0.45}, {"name": "Zdjęcie starej koron (Taking-off the old crowns)", "rate": 0.45}, {"name": "Odbudowa kompozytowa powierzchni okluzyjnej ( do prawidlowego zgryzu) OCCLUSAL SURFACE COMPOSITE RESTORATION", "rate": 0.45}];
 
     const DEMO_ROWS = [{"patient": "Pacjent 1", "procedure": "Leczenie kanałowe 4 kanały  (Root canal treatment 4 canals)", "amount": 2100.0}, {"patient": "Pacjent 1", "procedure": "Wypełnienie kompozytowe duże-komputerowe znieczulenie, usuniecie prochnicy,opracowanie ubytku, odtworzenie ksztaltu,koloru i funkcji zęba(Large composite restoration - computer-assisted anesthesia, caries removal, cavity preparation, restoration of the tooth’s shape, color, and function.)", "amount": 650.0}, {"patient": "Pacjent 2", "procedure": "Zdjęcie panoramiczne (Panoramic X-Ray)", "amount": 190.0}, {"patient": "Pacjent 2", "procedure": "Badanie stomatologiczne (Dental check-up)", "amount": 250.0}, {"patient": "Pacjent 1", "procedure": "Wypełnienie kompozytowe duże-komputerowe znieczulenie, usuniecie prochnicy,opracowanie ubytku, odtworzenie ksztaltu,koloru i funkcji zęba(Large composite restoration - computer-assisted anesthesia, caries removal, cavity preparation, restoration of the tooth’s shape, color, and function.)", "amount": 650.0}, {"patient": "Pacjent 1", "procedure": "Wypełnienie kompozytowe duże-komputerowe znieczulenie, usuniecie prochnicy,opracowanie ubytku, odtworzenie ksztaltu,koloru i funkcji zęba(Large composite restoration - computer-assisted anesthesia, caries removal, cavity preparation, restoration of the tooth’s shape, color, and function.)", "amount": 650.0}, {"patient": "Pacjent 1", "procedure": "Badanie stomatologiczne (Dental check-up)", "amount": 250.0}, {"patient": "Pacjent 3", "procedure": "Badanie stomatologiczne (Dental check-up)", "amount": 250.0}, {"patient": "Pacjent 4", "procedure": "Wypełnienie kompozytowe duże-komputerowe znieczulenie, usuniecie prochnicy,opracowanie ubytku, odtworzenie ksztaltu,koloru i funkcji zęba(Large composite restoration - computer-assisted anesthesia, caries removal, cavity preparation, restoration of the tooth’s shape, color, and function.)", "amount": 650.0}, {"patient": "Pacjent 5", "procedure": "Korona/licowka  tymczasowa laboratoryjna ( LONG TERM TEMPORARY CROWN/VENEER MADE BY DENTAL LOBARATORY)", "amount": 560.0}, {"patient": "Pacjent 5", "procedure": "Korona/licowka  tymczasowa laboratoryjna ( LONG TERM TEMPORARY CROWN/VENEER MADE BY DENTAL LOBARATORY)", "amount": 560.0}, {"patient": "Pacjent 5", "procedure": "Korona/licowka  tymczasowa laboratoryjna ( LONG TERM TEMPORARY CROWN/VENEER MADE BY DENTAL LOBARATORY)", "amount": 560.0}, {"patient": "Pacjent 5", "procedure": "Wzmocnienie zeba wkladem z Włókna szklanego  (Glass fiber post tooth reinforcement after root canal treatment)", "amount": 800.0}, {"patient": "Pacjent 5", "procedure": "Szyna relaksacyjna twardo-miękka (Relaxing Splint - mixed)", "amount": 500.0}, {"patient": "Pacjent 6", "procedure": "Korona Pełnoceramiczna/Licowka Ceramiczna   (FULL CERAMIC CROWN / CERAMIC VENEER)", "amount": 3000.0}, {"patient": "Pacjent 5", "procedure": "Korona na implancie (łącznik tytanowy, korona pełnoceramiczna) - CROWN ON IMPLANT  (TITANIUM ABUTMENT/ALL CERAMIC CROWN )", "amount": 3800.0}, {"patient": "Pacjent 5", "procedure": "Korona na implancie (łącznik tytanowy, korona pełnoceramiczna) - CROWN ON IMPLANT  (TITANIUM ABUTMENT/ALL CERAMIC CROWN )", "amount": 3800.0}, {"patient": "Pacjent 5", "procedure": "Korona tymczasowa ochronna wykonana w  gabinecie (CHAIRSIDE TEMPORARY PROTECTION CROWN )", "amount": 190.0}, {"patient": "Pacjent 5", "procedure": "Korona Pełnoceramiczna/Licowka Ceramiczna   (FULL CERAMIC CROWN / CERAMIC VENEER)", "amount": 3000.0}, {"patient": "Pacjent 5", "procedure": "Korona tymczasowa ochronna wykonana w  gabinecie (CHAIRSIDE TEMPORARY PROTECTION CROWN )", "amount": 190.0}, {"patient": "Pacjent 5", "procedure": "Korona Pełnoceramiczna/Licowka Ceramiczna   (FULL CERAMIC CROWN / CERAMIC VENEER)", "amount": 3000.0}, {"patient": "Pacjent 5", "procedure": "Korona tymczasowa ochronna wykonana w  gabinecie (CHAIRSIDE TEMPORARY PROTECTION CROWN )", "amount": 190.0}, {"patient": "Pacjent 5", "procedure": "Korona Pełnoceramiczna/Licowka Ceramiczna   (FULL CERAMIC CROWN / CERAMIC VENEER)", "amount": 3000.0}, {"patient": "Pacjent 5", "procedure": "Korona tymczasowa ochronna wykonana w  gabinecie (CHAIRSIDE TEMPORARY PROTECTION CROWN )", "amount": 190.0}, {"patient": "Pacjent 5", "procedure": "Korona Pełnoceramiczna/Licowka Ceramiczna   (FULL CERAMIC CROWN / CERAMIC VENEER)", "amount": 3000.0}, {"patient": "Pacjent 5", "procedure": "Korona tymczasowa ochronna wykonana w  gabinecie (CHAIRSIDE TEMPORARY PROTECTION CROWN )", "amount": 190.0}, {"patient": "Pacjent 5", "procedure": "Korona Pełnoceramiczna/Licowka Ceramiczna   (FULL CERAMIC CROWN / CERAMIC VENEER)", "amount": 3000.0}, {"patient": "Pacjent 5", "procedure": "Korona tymczasowa ochronna wykonana w  gabinecie (CHAIRSIDE TEMPORARY PROTECTION CROWN )", "amount": 190.0}, {"patient": "Pacjent 5", "procedure": "Korona tymczasowa ochronna wykonana w  gabinecie (CHAIRSIDE TEMPORARY PROTECTION CROWN )", "amount": 190.0}, {"patient": "Pacjent 7", "procedure": "Badanie stomatologiczne (Dental check-up)", "amount": 250.0}, {"patient": "Pacjent 7", "procedure": "Tomografia Komputerowa (Częściowa) Computer Tomography (Partial)", "amount": 320.0}, {"patient": "Pacjent 7", "procedure": "Zdjęcie panoramiczne (Panoramic X-Ray)", "amount": 190.0}, {"patient": "Pacjent 8", "procedure": "Zdjęcie panoramiczne (Panoramic X-Ray)", "amount": 190.0}, {"patient": "Pacjent 9", "procedure": "Secondary root canal treatment of a molar tooth ,with microscope", "amount": 2500.0}, {"patient": "Pacjent 9", "procedure": "Korona tymczasowa ochronna wykonana w  gabinecie (CHAIRSIDE TEMPORARY PROTECTION CROWN )", "amount": 190.0}, {"patient": "Pacjent 9", "procedure": "Zdjęcie  starej koron (Taking-off the old crowns)", "amount": 250.0}, {"patient": "Pacjent 10", "procedure": "Wypełnienie kompozytowe duże-komputerowe znieczulenie, usuniecie prochnicy,opracowanie ubytku, odtworzenie ksztaltu,koloru i funkcji zęba(Large composite restoration - computer-assisted anesthesia, caries removal, cavity preparation, restoration of the tooth’s shape, color, and function.)", "amount": 650.0}, {"patient": "Pacjent 11", "procedure": "Korona tymczasowa ochronna wykonana w  gabinecie (CHAIRSIDE TEMPORARY PROTECTION CROWN )", "amount": 190.0}, {"patient": "Pacjent 12", "procedure": "Badanie stomatologiczne (Dental check-up)", "amount": 250.0}, {"patient": "Pacjent 13", "procedure": "Leczenie kanałowe 3 kanały (Molar root canal treatment 3 canals)", "amount": 700.0}, {"patient": "Pacjent 14", "procedure": "Korona/licowka  tymczasowa laboratoryjna ( LONG TERM TEMPORARY CROWN/VENEER MADE BY DENTAL LOBARATORY)", "amount": 560.0}, {"patient": "Pacjent 14", "procedure": "Korona/licowka  tymczasowa laboratoryjna ( LONG TERM TEMPORARY CROWN/VENEER MADE BY DENTAL LOBARATORY)", "amount": 560.0}, {"patient": "Pacjent 14", "procedure": "Korona/licowka  tymczasowa laboratoryjna ( LONG TERM TEMPORARY CROWN/VENEER MADE BY DENTAL LOBARATORY)", "amount": 560.0}, {"patient": "Pacjent 14", "procedure": "Korona/licowka  tymczasowa laboratoryjna ( LONG TERM TEMPORARY CROWN/VENEER MADE BY DENTAL LOBARATORY)", "amount": 560.0}, {"patient": "Pacjent 14", "procedure": "Korona Tymczasowa dlugoczasowa na implancie plus lacznik tymczasowy ( LONG TERM TEMPORARY CROWN ON IMPLANT + TEMPORARY IMPLANT ABUTMENT)", "amount": 850.0}, {"patient": "Pacjent 14", "procedure": "Korona Tymczasowa dlugoczasowa na implancie plus lacznik tymczasowy ( LONG TERM TEMPORARY CROWN ON IMPLANT + TEMPORARY IMPLANT ABUTMENT)", "amount": 850.0}];
 
-    const DEMO_PATIENT_META = {
-      "Pacjent 5": { interPct: 10, techCost: 4200, techNote: "Korony + implanty + szyna (test)" },
-      "Pacjent 6": { interPct: 0, techCost: 650, techNote: "Korona pełnoceramiczna (test)" },
-      "Pacjent 14": { interPct: 8, techCost: 1400, techNote: "Korony tymczasowe lab + łączniki (test)" }
+    const DEMO_META = {
+      "Pacjent 5": { interPct: 10 },
+      "Pacjent 14": { interPct: 8 }
     };
 
-    function cloneObj(o) {
-      return JSON.parse(JSON.stringify(o));
+    const DEMO_TECH_ITEMS = [
+      { id: "ti-1", patient: "Pacjent 5", desc: "Korony i implanty (test)", qty: 2, amount: 4200, status: "ok", note: "" },
+      { id: "ti-2", patient: "Pacjent 6", desc: "Korona pełnoceramiczna (test)", qty: 1, amount: 650, status: "ok", note: "" },
+      { id: "ti-3", patient: "Pacjent 14", desc: "Korony tymczasowe lab + łączniki (test)", qty: 2, amount: 1400, status: "ok", note: "" }
+    ];
+
+    const TAB_ORDER = ["slownik", "import", "pacjenci", "technika", "kontrola", "analiza"];
+    const TAB_TITLES = {
+      slownik: "Słownik procedur",
+      import: "Import danych",
+      pacjenci: "Analiza i pośrednik",
+      technika: "Koszty techniczne",
+      kontrola: "Kontrola",
+      analiza: "Analiza danych"
+    };
+
+    function cloneVal(v) {
+      return JSON.parse(JSON.stringify(v));
     }
 
     function round2(n) {
@@ -760,7 +918,7 @@
       return round2(n).toLocaleString("pl-PL", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " zł";
     }
 
-    function fmtPlainNum(n) {
+    function fmtNumPlain(n) {
       return round2(n).toFixed(2).replace(".", ",");
     }
 
@@ -773,551 +931,957 @@
     }
 
     function showToast(msg) {
-      const box = document.getElementById("toastBox");
-      box.textContent = msg;
-      box.classList.add("show");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => box.classList.remove("show"), 2600);
+      const el = document.getElementById("toastEl");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastT);
+      window.__toastT = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
-    function normalizeProcName(str) {
+    function normalizeProc(str) {
       let s = String(str || "").toLowerCase().trim();
       const map = { "ą": "a", "ć": "c", "ę": "e", "ł": "l", "ń": "n", "ó": "o", "ś": "s", "ź": "z", "ż": "z" };
-      s = s.replace(/[ąćęłńóśźż]/g, (ch) => map[ch] || ch);
+      s = s.replace(/[ąćęłńóśźż]/g, (c) => map[c] || c);
       s = s.replace(/ceramicnza/g, "ceramiczna").replace(/lobaratory/g, "laboratory");
       s = s.replace(/[^a-z0-9]+/g, " ").trim();
       return s;
     }
 
-    function buildDemoRowsWithIds() {
-      return DEMO_ROWS.map((r, i) => ({
-        id: "demo-" + (i + 1),
-        patient: r.patient,
-        procedure: r.procedure,
-        amount: r.amount,
-        rateOverride: null
-      }));
+    function formatPeriodBadge(ym) {
+      if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return ym || "";
+      const [y, m] = ym.split("-");
+      const months = ["Sty", "Lut", "Mar", "Kwi", "Maj", "Cze", "Lip", "Sie", "Wrz", "Paź", "Lis", "Gru"];
+      const idx = Math.max(0, Math.min(11, Number(m) - 1));
+      return months[idx] + " " + y;
     }
 
-    function createInitialState() {
+    function createEmptyPeriodRecord() {
       return {
-        theme: "marta-blue",
-        period: "01.10.2026 - 31.10.2026 (Demo)",
+        rows: [],
+        patientMeta: {},
         techMode: "patient",
-        globalTechCost: 6250,
-        catalog: cloneObj(DEFAULT_CATALOG),
-        rows: buildDemoRowsWithIds(),
-        patientMeta: cloneObj(DEMO_PATIENT_META)
+        globalTech: 0,
+        techItems: [],
+        approvedTabs: {
+          slownik: false,
+          import: false,
+          pacjenci: false,
+          technika: false,
+          kontrola: false,
+          analiza: false
+        }
       };
     }
 
-    function loadState() {
+    function createDemoPeriodRecord() {
+      return {
+        rows: DEMO_ROWS.map((r, i) => ({
+          id: "d-" + (i + 1),
+          patient: r.patient,
+          procedure: r.procedure,
+          amount: r.amount,
+          rateOverride: null
+        })),
+        patientMeta: cloneVal(DEMO_META),
+        techMode: "patient",
+        globalTech: 6250,
+        techItems: cloneVal(DEMO_TECH_ITEMS),
+        approvedTabs: {
+          slownik: false,
+          import: false,
+          pacjenci: false,
+          technika: false,
+          kontrola: false,
+          analiza: false
+        }
+      };
+    }
+
+    function createInitialAppState() {
+      return {
+        theme: "marta-blue",
+        currentPeriod: "2026-10",
+        activeTab: "slownik",
+        catalog: cloneVal(DEFAULT_CATALOG),
+        periods: {
+          "2026-10": createDemoPeriodRecord()
+        }
+      };
+    }
+
+    function loadAppState() {
       try {
-        const raw = localStorage.getItem(DB_KEY);
-        if (!raw) return createInitialState();
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialAppState();
         const parsed = JSON.parse(raw);
-        return Object.assign(createInitialState(), parsed);
+        const base = createInitialAppState();
+        return Object.assign(base, parsed, {
+          catalog: Array.isArray(parsed.catalog) && parsed.catalog.length ? parsed.catalog : base.catalog,
+          periods: parsed.periods && typeof parsed.periods === "object" ? parsed.periods : base.periods
+        });
       } catch (e) {
-        return createInitialState();
+        return createInitialAppState();
       }
     }
 
-    let state = loadState();
+    let appState = loadAppState();
+    let catFilter = "all";
+    let pFilter = "all";
     let expandedPatients = new Set();
-    let currentFilter = "all";
 
-    function saveState() {
-      localStorage.setItem(DB_KEY, JSON.stringify(state));
+    function getCurrentPeriodData() {
+      const ym = appState.currentPeriod || "2026-10";
+      if (!appState.periods[ym]) {
+        appState.periods[ym] = createEmptyPeriodRecord();
+      }
+      const rec = appState.periods[ym];
+      if (!rec.approvedTabs) {
+        rec.approvedTabs = { slownik: false, import: false, pacjenci: false, technika: false,rola: false, analiza: false };
+      }
+      return rec;
     }
 
-    function lookupProcedureRate(procName) {
-      const norm = normalizeProcName(procName);
-      for (let i = 0; i < state.catalog.length; i++) {
-        if (normalizeProcName(state.catalog[i].name) === norm) {
-          return Number(state.catalog[i].rate);
+    function saveAppState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    }
+
+    function lookupCatalogRate(procName) {
+      const norm = normalizeProc(procName);
+      for (let i = 0; i < appState.catalog.length; i++) {
+        if (normalizeProc(appState.catalog[i].name) === norm) {
+          return Number(appState.catalog[i].rate);
         }
       }
       return null;
     }
 
-    function getRowRate(row) {
+    function getRowEffectiveRate(row) {
       if (row.rateOverride === 0.40 || row.rateOverride === 0.45) return row.rateOverride;
-      return lookupProcedureRate(row.procedure);
+      return lookupCatalogRate(row.procedure);
     }
 
-    function getPatientMeta(name) {
-      const m = state.patientMeta[name];
-      return {
-        interPct: m ? Number(m.interPct || 0) : 0,
-        techCost: m ? Number(m.techCost || 0) : 0,
-        techNote: m ? String(m.techNote || "") : ""
-      };
-    }
-
-    function computeModel() {
+    function computeEngine() {
+      const rec = getCurrentPeriodData();
       const patientMap = new Map();
-      const unknownSet = new Set();
+      const unassignedProcSet = new Set();
+      const issues = [];
 
-      state.rows.forEach((row) => {
+      // 1. Group FelgDent rows by patient
+      rec.rows.forEach((row) => {
         const pName = row.patient || "Pacjent bez nazwy";
         if (!patientMap.has(pName)) {
+          const meta = rec.patientMeta[pName] || { interPct: 0 };
           patientMap.set(pName, {
             name: pName,
-            meta: getPatientMeta(pName),
+            interPct: Number(meta.interPct || 0),
             items: [],
-            grossTotal: 0,
-            interDeduction: 0,
+            gross: 0,
+            interCut: 0,
             pool40: 0,
             pool45: 0,
-            unknownSum: 0,
-            unknownCount: 0,
-            prCount: 0,
             npCount: 0,
-            alerts: []
+            prCount: 0,
+            unassignedCount: 0,
+            techSum: 0,
+            techCount: 0,
+            techItems: []
           });
         }
         const p = patientMap.get(pName);
-        const rate = getRowRate(row);
+        const rate = getRowEffectiveRate(row);
         const gross = round2(row.amount);
-        const pct = Number(p.meta.interPct || 0);
-        const interCut = round2(gross * (pct / 100));
-        const netAfterInter = round2(gross - interCut);
+        const cut = round2(gross * (p.interPct / 100));
+        const net = round2(gross - cut);
 
-        p.grossTotal = round2(p.grossTotal + gross);
-        p.interDeduction = round2(p.interDeduction + interCut);
+        p.gross = round2(p.gross + gross);
+        p.interCut = round2(p.interCut + cut);
 
         if (rate === 0.40) {
-          p.pool40 = round2(p.pool40 + netAfterInter);
+          p.pool40 = round2(p.pool40 + net);
           p.npCount += 1;
         } else if (rate === 0.45) {
-          p.pool45 = round2(p.pool45 + netAfterInter);
+          p.pool45 = round2(p.pool45 + net);
           p.prCount += 1;
         } else {
-          p.unknownSum = round2(p.unknownSum + netAfterInter);
-          p.unknownCount += 1;
-          unknownSet.add(row.procedure);
+          p.unassignedCount += 1;
+          unassignedProcSet.add(row.procedure);
         }
 
-        p.items.push({
-          row,
-          rate,
-          gross,
-          interCut,
-          netAfterInter
-        });
+        p.items.push({ row, rate, gross, cut, net });
       });
 
+      // Detect potential typos / near-duplicate patient names in FelgDent
+      const pNames = Array.from(patientMap.keys());
+      for (let i = 0; i < pNames.length; i++) {
+        for (let j = i + 1; j < pNames.length; j++) {
+          const a = pNames[i].toLowerCase().trim();
+          const b = pNames[j].toLowerCase().trim();
+          if (a !== b && a.length > 3 && b.length > 3 && (a.includes(b) || b.includes(a))) {
+            issues.push({
+              id: "dup-name-" + i + "-" + j,
+              severity: "warn",
+              category: "Nazwisko pacjenta",
+              targetTab: "import",
+              message: "Podobne nazwy pacjentów w imporcie: „" + pNames[i] + "” oraz „" + pNames[j] + "” (sprawdź czy to nie literówka)."
+            });
+          }
+        }
+      }
+
+      // 2. Attach & audit techItems in patient mode
+      const techItemAudits = [];
+      const seenTechSignatures = new Map();
+
+      if (rec.techMode === "patient") {
+        rec.techItems.forEach((ti) => {
+          const tName = String(ti.patient || "").trim();
+          const amt = round2(ti.amount);
+          const matchedPatient = patientMap.get(tName);
+          const errors = [];
+
+          if (!matchedPatient) {
+            errors.push("Brak pacjenta „" + (tName || "bez nazwy") + "” na liście z FelgDent w tym miesiącu.");
+          } else {
+            if (matchedPatient.prCount === 0) {
+              errors.push("Pacjent „" + tName + "” nie ma żadnych procedur protetycznych (45%) w FelgDent w tym miesiącu.");
+            }
+            if (matchedPatient.prCount > 0 && Number(ti.qty || 1) > matchedPatient.prCount) {
+              errors.push("Ilość u technika (" + Number(ti.qty || 1) + ") przekracza liczbę pozycji protetycznych w FelgDent (" + matchedPatient.prCount + ").");
+            }
+          }
+
+          const sig = normalizeProc(tName) + "|" + normalizeProc(ti.desc) + "|" + amt;
+          if (seenTechSignatures.has(sig) && ti.status !== "approved") {
+            errors.push("Powtarzająca się pozycja techniczna (ten sam pacjent, opis i kwota).");
+          } else {
+            seenTechSignatures.set(sig, true);
+          }
+
+          if (matchedPatient && ti.status !== "rejected") {
+            matchedPatient.techSum = round2(matchedPatient.techSum + amt);
+            matchedPatient.techCount += 1;
+            matchedPatient.techItems.push(ti);
+          }
+
+          const needsAttention = errors.length > 0 && ti.status !== "approved" && ti.status !== "rejected";
+          techItemAudits.push({
+            item: ti,
+            amount: amt,
+            matchedPatient: Boolean(matchedPatient),
+            errors,
+            needsAttention
+          });
+
+          if (needsAttention) {
+            issues.push({
+              id: "tech-" + ti.id,
+              severity: "err",
+              category: "Koszt techniczny",
+              targetTab: "technika",
+              message: "Pozycja technika („" + (tName || "brak") + "”, " + fmtPLN(amt) + "): " + errors.join(" ")
+            });
+          }
+        });
+      }
+
+      // 3. Final per-patient & global numbers
       let totalGross = 0;
       let totalInter = 0;
       let totalPool40 = 0;
       let totalPool45 = 0;
-      let totalUnknown = 0;
       let sumPatientTech = 0;
-      const globalAlerts = [];
 
       const patients = Array.from(patientMap.values()).map((p) => {
-        totalGross = round2(totalGross + p.grossTotal);
-        totalInter = round2(totalInter + p.interDeduction);
+        totalGross = round2(totalGross + p.gross);
+        totalInter = round2(totalInter + p.interCut);
         totalPool40 = round2(totalPool40 + p.pool40);
         totalPool45 = round2(totalPool45 + p.pool45);
-        totalUnknown = round2(totalUnknown + p.unknownSum);
 
-        const pTech = state.techMode === "patient" ? round2(p.meta.techCost) : 0;
-        if (state.techMode === "patient") {
-          sumPatientTech = round2(sumPatientTech + pTech);
-          if (pTech > 0 && p.prCount === 0) {
-            const msg = "Wpisano koszt techniczny (" + fmtPLN(pTech) + "), ale ten pacjent nie ma żadnych procedur protetycznych (45%) w tym miesiącu.";
-            p.alerts.push(msg);
-            globalAlerts.push(p.name + ": " + msg);
-          } else if (pTech > p.pool45 && p.prCount > 0) {
-            const msg = "Koszt techniczny (" + fmtPLN(pTech) + ") przekracza wartość protetyki po pośredniku (" + fmtPLN(p.pool45) + ").";
-            p.alerts.push(msg);
-            globalAlerts.push(p.name + ": " + msg);
+        const appliedTech = rec.techMode === "patient" ? round2(p.techSum) : 0;
+        if (rec.techMode === "patient") {
+          sumPatientTech = round2(sumPatientTech + appliedTech);
+          if (appliedTech > p.pool45) {
+            issues.push({
+              id: "overtech-" + p.name,
+              severity: "err",
+              category: "Rozbieżność techniki",
+              targetTab: "technika",
+              message: "U pacjenta „" + p.name + "” suma kosztów technicznych (" + fmtPLN(appliedTech) + ") przekracza wartość jego protetyki 45% (" + fmtPLN(p.pool45) + ")."
+            });
           }
         }
 
         const comm40 = round2(p.pool40 * 0.40);
-        const base45Patient = state.techMode === "patient" ? round2(p.pool45 - pTech) : p.pool45;
-        const comm45Patient = round2(base45Patient * 0.45);
-        const aniaPatientTotal = round2(comm40 + comm45Patient);
+        const base45 = rec.techMode === "patient" ? round2(p.pool45 - appliedTech) : p.pool45;
+        const comm45 = round2(base45 * 0.45);
+        const totalComm = round2(comm40 + comm45);
 
         return Object.assign(p, {
-          techApplied: pTech,
+          appliedTech,
           comm40,
-          base45Patient,
-          comm45Patient,
-          aniaPatientTotal
+          base45,
+          comm45,
+          totalComm
         });
       });
 
-      const activeTechTotal = state.techMode === "patient" ? sumPatientTech : round2(state.globalTechCost);
-      if (activeTechTotal > totalPool45 && totalPool45 > 0) {
-        globalAlerts.push("Łączne koszty techniczne (" + fmtPLN(activeTechTotal) + ") są wyższe niż cała pula protetyczna 45% (" + fmtPLN(totalPool45) + ").");
+      const totalTech = rec.techMode === "patient" ? sumPatientTech : round2(rec.globalTech);
+      if (totalTech > totalPool45 && totalPool45 > 0) {
+        issues.push({
+          id: "global-overtech",
+          severity: "err",
+          category: "Koszty techniczne",
+          targetTab: "technika",
+          message: "Łączne koszty techniczne (" + fmtPLN(totalTech) + ") przekraczają całą pulę protetyczną 45% (" + fmtPLN(totalPool45) + ")."
+        });
       }
 
       const comm40Total = round2(totalPool40 * 0.40);
-      const netPool45AfterTech = round2(Math.max(0, totalPool45 - activeTechTotal));
-      const comm45Total = round2(netPool45AfterTech * 0.45);
-      const invoiceTotal = round2(comm40Total + comm45Total);
+      const netPool45 = round2(Math.max(0, totalPool45 - totalTech));
+      const comm45Total = round2(netPool45 * 0.45);
+      const invoiceAmount = round2(comm40Total + comm45Total);
 
       return {
         patients,
-        unknownProcedures: Array.from(unknownSet),
-        globalAlerts,
+        unassignedProcedures: Array.from(unassignedProcSet),
+        techItemAudits,
+        issues,
         totalGross,
         totalInter,
         totalPool40,
         totalPool45,
-        totalUnknown,
-        activeTechTotal,
+        totalTech,
         comm40Total,
-        netPool45AfterTech,
+        netPool45,
         comm45Total,
-        invoiceTotal
+        invoiceAmount
       };
     }
 
     function applyTheme() {
-      document.documentElement.setAttribute("data-theme", state.theme);
-      document.getElementById("themeToggleBtn").textContent =
-        state.theme === "marta-blue" ? "Motyw: Marta (Niebieski)" : "Motyw: Ania (Czarny)";
+      document.documentElement.setAttribute("data-theme", appState.theme);
+      document.getElementById("themeBtn").textContent =
+        appState.theme === "marta-blue" ? "Motyw: Marta (Niebieski)" : "Motyw: Ania (Czarny)";
     }
 
     function toggleTheme() {
-      state.theme = state.theme === "marta-blue" ? "ania-black" : "marta-blue";
-      saveState();
+      appState.theme = appState.theme === "marta-blue" ? "ania-black" : "marta-blue";
+      saveAppState();
       applyTheme();
     }
 
-    function switchTab(tab) {
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
-      document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
-      document.getElementById("tab-" + tab).classList.add("active");
-    }
-
-    function updatePeriod(val) {
-      state.period = val.trim() || "Bieżący miesiąc";
-      saveState();
-    }
-
-    function setTechMode(mode) {
-      state.techMode = mode;
-      saveState();
-      renderAll();
-    }
-
-    function updateGlobalTech(val) {
-      state.globalTechCost = Math.max(0, parseFloat(String(val || "0").replace(",", ".")) || 0);
-      saveState();
-      renderAll();
-    }
-
-    function setPatientInter(patientName, pctVal) {
-      const pct = Math.max(0, Math.min(100, parseFloat(String(pctVal || "0").replace(",", ".")) || 0));
-      const prev = getPatientMeta(patientName);
-      state.patientMeta[patientName] = Object.assign({}, prev, { interPct: pct });
-      saveState();
-      renderAll();
-    }
-
-    function setPatientTech(patientName, val) {
-      const cost = Math.max(0, parseFloat(String(val || "0").replace(",", ".")) || 0);
-      const prev = getPatientMeta(patientName);
-      state.patientMeta[patientName] = Object.assign({}, prev, { techCost: cost });
-      saveState();
-      renderAll();
-    }
-
-    function setPatientTechNote(patientName, val) {
-      const prev = getPatientMeta(patientName);
-      state.patientMeta[patientName] = Object.assign({}, prev, { techNote: String(val || "").trim() });
-      saveState();
-    }
-
-    function togglePatientExpand(patientName) {
-      if (expandedPatients.has(patientName)) expandedPatients.delete(patientName);
-      else expandedPatients.add(patientName);
-      renderPatientsView();
-    }
-
-    function toggleExpandAll() {
-      const m = computeModel();
-      if (expandedPatients.size >= m.patients.length && m.patients.length > 0) {
-        expandedPatients.clear();
-      } else {
-        m.patients.forEach((p) => expandedPatients.add(p.name));
+    function handlePeriodChange(ym) {
+      if (!ym) return;
+      appState.currentPeriod = ym;
+      if (!appState.periods[ym]) {
+        appState.periods[ym] = createEmptyPeriodRecord();
       }
-      renderPatientsView();
+      saveAppState();
+      renderAll();
+      showToast("Zmieniono okres analizy na: " + formatPeriodBadge(ym));
     }
 
-    function setPatientFilter(f) {
-      currentFilter = f;
-      document.querySelectorAll(".pill-btn[data-filter]").forEach((b) =>
-        b.classList.toggle("active", b.dataset.filter === f)
-      );
-      renderPatientsView();
+    function switchTab(tabKey) {
+      if (!TAB_TITLES[tabKey]) return;
+      appState.activeTab = tabKey;
+      saveAppState();
+      renderAll();
     }
 
-    function toggleRowRateOverride(rowId) {
-      state.rows = state.rows.map((r) => {
-        if (r.id !== rowId) return r;
-        const cur = getRowRate(r);
-        const next = cur === 0.45 ? 0.40 : 0.45;
-        return Object.assign({}, r, { rateOverride: next });
+    function approveCurrentTab() {
+      const rec = getCurrentPeriodData();
+      const eng = computeEngine();
+      const cur = appState.activeTab;
+
+      if (cur === "slownik" && eng.unassignedProcedures.length > 0) {
+        showToast("Najpierw przypisz wszystkie nowe procedury zaznaczone na czerwono.");
+        return;
+      }
+      if (cur === "kontrola" && eng.issues.filter((i) => i.severity === "err").length > 0) {
+        showToast("Najpierw rozwiąż lub zatwierdź krytyczne rozbieżności na czerwono.");
+        return;
+      }
+
+      rec.approvedTabs[cur] = true;
+      saveAppState();
+      renderAll();
+      showToast("Zatwierdzono zakładkę: " + TAB_TITLES[cur]);
+    }
+
+    function reopenCurrentTab() {
+      const rec = getCurrentPeriodData();
+      rec.approvedTabs[appState.activeTab] = false;
+      saveAppState();
+      renderAll();
+    }
+
+    function renderNavigationAndApproval(eng) {
+      const rec = getCurrentPeriodData();
+      document.getElementById("periodMonthInput").value = appState.currentPeriod;
+      document.getElementById("periodLabelBadge").textContent = formatPeriodBadge(appState.currentPeriod);
+
+      document.querySelectorAll(".wf-tab").forEach((btn) => {
+        const key = btn.dataset.tab;
+        btn.classList.toggle("active", key === appState.activeTab);
+        document.getElementById("tab-" + key).classList.toggle("active", key === appState.activeTab);
+
+        const badge = document.getElementById("badge-" + key);
+        const isApproved = Boolean(rec.approvedTabs && rec.approvedTabs[key]);
+
+        if (key === "slownik" && eng.unassignedProcedures.length > 0) {
+          badge.className = "wf-badge alert-b";
+          badge.textContent = "Nowe (" + eng.unassignedProcedures.length + ")";
+        } else if (key === "kontrola" && eng.issues.length > 0) {
+          badge.className = "wf-badge alert-b";
+          badge.textContent = "Uwagi (" + eng.issues.length + ")";
+        } else if (isApproved) {
+          badge.className = "wf-badge";
+          badge.textContent = "Zatwierdzona";
+        } else {
+          badge.className = "wf-badge pending";
+          badge.textContent = "Do zatwierdzenia";
+        }
       });
-      saveState();
-      renderAll();
-      showToast("Zmieniono stawkę dla wybranego zabiegu.");
-    }
 
-    function deleteRow(rowId) {
-      state.rows = state.rows.filter((r) => r.id !== rowId);
-      saveState();
-      renderAll();
-    }
+      const cur = appState.activeTab;
+      const isApproved = Boolean(rec.approvedTabs && rec.approvedTabs[cur]);
+      const bar = document.getElementById("tabApprovalBar");
+      const info = document.getElementById("tabApprovalInfo");
+      const appBtn = document.getElementById("approveTabBtn");
+      const reopenBtn = document.getElementById("reopenTabBtn");
 
-    function quickClassifyUnknown(procName, rate) {
-      const norm = normalizeProcName(procName);
-      const existing = state.catalog.find((c) => normalizeProcName(c.name) === norm);
-      if (existing) {
-        existing.rate = Number(rate);
+      const blockSlownik = cur === "slownik" && eng.unassignedProcedures.length > 0;
+      const blockKontrola = cur === "kontrola" && eng.issues.some((i) => i.severity === "err");
+
+      if (blockSlownik || blockKontrola) {
+        bar.className = "tab-approval-bar blocked";
+        info.innerHTML = `<span class="tag tag-err">BLOKADA</span> <span>${blockSlownik ? "Przypisz nowe procedury zaznaczone na czerwono, aby zatwierdzić krok." : "Rozwiąż lub zatwierdź błędy krytyczne w zakładce Kontrola."}</span>`;
+        appBtn.disabled = true;
+        reopenBtn.style.display = "none";
+      } else if (isApproved) {
+        bar.className = "tab-approval-bar approved";
+        info.innerHTML = `<span class="tag tag-ok">ZATWIERDZONA</span> <span>Zakładka „${escapeHtml(TAB_TITLES[cur])}” została zatwierdzona dla okresu ${escapeHtml(formatPeriodBadge(appState.currentPeriod))}.</span>`;
+        appBtn.style.display = "none";
+        reopenBtn.style.display = "inline-flex";
       } else {
-        state.catalog.push({ name: procName, rate: Number(rate) });
-      }
-      saveState();
-      renderAll();
-      showToast("Zapisano w słowniku jako " + (rate === 0.45 ? "Protetyczne (45%)" : "Nieprotetyczne (40%)"));
-    }
-
-    function copyInvoiceAmount() {
-      const m = computeModel();
-      const txt = fmtPlainNum(m.invoiceTotal);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => showToast("Skopiowano kwotę na fakturę: " + txt + " zł"));
-      } else {
-        showToast("Kwota na fakturę: " + txt + " zł");
+        bar.className = "tab-approval-bar";
+        info.innerHTML = `<span class="tag tag-warn">OCZEKUJE</span> <span>Zakładka „${escapeHtml(TAB_TITLES[cur])}” nie została jeszcze zatwierdzona.</span>`;
+        appBtn.style.display = "inline-flex";
+        appBtn.disabled = false;
+        reopenBtn.style.display = "none";
       }
     }
 
-    function renderKPIs(m) {
-      const alertCount = m.globalAlerts.length + m.unknownProcedures.length;
-      const statusBadge = alertCount === 0
-        ? `<span class="tag tag-ok">Kontrola OK - brak uwag</span>`
-        : `<span class="tag tag-err">Uwagi do sprawdzenia: ${alertCount}</span>`;
-
-      document.getElementById("kpiStrip").innerHTML = `
-        <div class="kpi kpi-hero">
-          <div class="lbl">Kwota końcowa na fakturę (Ania)</div>
-          <div class="val">${fmtPLN(m.invoiceTotal)}</div>
-          <div class="sub">40% (${fmtPLN(m.comm40Total)}) + 45% (${fmtPLN(m.comm45Total)})</div>
-          <button class="btn-sm hero-copy-btn" onclick="copyInvoiceAmount()">Kopiuj kwotę (${fmtPlainNum(m.invoiceTotal)})</button>
-        </div>
-        <div class="kpi kpi-np">
-          <div class="lbl">Nieprotetyczne (40%)</div>
-          <div class="val">${fmtPLN(m.comm40Total)}</div>
-          <div class="sub">Pula po pośrednikach: <strong>${fmtPLN(m.totalPool40)}</strong></div>
-        </div>
-        <div class="kpi kpi-pr">
-          <div class="lbl">Protetyczne (45%)</div>
-          <div class="val">${fmtPLN(m.comm45Total)}</div>
-          <div class="sub">Pula: ${fmtPLN(m.totalPool45)} minus tech. ${fmtPLN(m.activeTechTotal)} = <strong>${fmtPLN(m.netPool45AfterTech)}</strong></div>
-        </div>
-        <div class="kpi">
-          <div class="lbl">Kontrola i Potrącenia</div>
-          <div class="val">${m.patients.length} pacj. / ${state.rows.length} zab.</div>
-          <div class="sub">Brutto: ${fmtPLN(m.totalGross)} • Pośrednicy: -${fmtPLN(m.totalInter)}</div>
-          <div style="margin-top:2px;">${statusBadge}</div>
-        </div>
-      `;
+    /* ================= 1. SLOWNIK PROCEDUR ================= */
+    function setCatFilter(f) {
+      catFilter = f;
+      document.querySelectorAll(".pill-btn[data-cat-filter]").forEach((b) =>
+        b.classList.toggle("active", b.dataset.catFilter === f)
+      );
+      renderCatalogPanel();
     }
 
-    function renderBanners(m) {
-      const uBox = document.getElementById("unknownBanner");
-      if (m.unknownProcedures.length > 0) {
-        uBox.innerHTML = `
-          <div class="banner banner-warn">
-            <h3>Nowe procedury spoza słownika (${m.unknownProcedures.length}) - kliknij, aby przypisać na stałe</h3>
-            ${m.unknownProcedures.map((name, idx) => `
-              <div class="unknown-item">
-                <div style="font-size:13px; font-weight:700; flex:1 1 260px;">${escapeHtml(name)}</div>
+    function assignNewProcedureRate(procName, rate) {
+      const norm = normalizeProc(procName);
+      const found = appState.catalog.find((c) => normalizeProc(c.name) === norm);
+      if (found) found.rate = Number(rate);
+      else appState.catalog.push({ name: procName, rate: Number(rate) });
+      saveAppState();
+      renderAll();
+      showToast("Przypisano procedurę do grupy " + (rate === 0.45 ? "Protetyczne 45%" : "Nieprotetyczne 40%"));
+    }
+
+    function assignNewByIdx(idx, rate) {
+      const arr = window.__unassignedList || [];
+      if (arr[idx]) assignNewProcedureRate(arr[idx], rate);
+    }
+
+    function editCatalogByIdx(idx) {
+      const item = appState.catalog[idx];
+      if (!item) return;
+      document.getElementById("catEditIndex").value = String(idx);
+      document.getElementById("catFormName").value = item.name;
+      document.getElementById("catFormRate").value = Number(item.rate) === 0.45 ? "0.45" : "0.40";
+      document.getElementById("catFormSubmit").textContent = "Zapisz zmiany";
+      document.getElementById("catFormCancel").style.display = "inline-flex";
+    }
+
+    function resetCatalogForm() {
+      document.getElementById("catEditIndex").value = "-1";
+      document.getElementById("catFormName").value = "";
+      document.getElementById("catFormRate").value = "0.40";
+      document.getElementById("catFormSubmit").textContent = "Zapisz w słowniku";
+      document.getElementById("catFormCancel").style.display = "none";
+    }
+
+    function saveCatalogForm(e) {
+      e.preventDefault();
+      const idx = Number(document.getElementById("catEditIndex").value);
+      const name = document.getElementById("catFormName").value.trim();
+      const rate = Number(document.getElementById("catFormRate").value);
+      if (!name) return;
+
+      if (idx >= 0 && appState.catalog[idx]) {
+        appState.catalog[idx] = { name, rate };
+      } else {
+        appState.catalog.push({ name, rate });
+      }
+      resetCatalogForm();
+      saveAppState();
+      renderAll();
+      showToast("Zapisano procedurę w słowniku.");
+    }
+
+    function deleteCatalogByIdx(idx) {
+      appState.catalog.splice(idx, 1);
+      saveAppState();
+      renderAll();
+    }
+
+    function restoreDefaultCatalog() {
+      appState.catalog = cloneVal(DEFAULT_CATALOG);
+      saveAppState();
+      renderAll();
+      showToast("Przywrócono domyślne 21 procedur.");
+    }
+
+    function renderCatalogPanel(eng) {
+      const alertEl = document.getElementById("newProcBlockingAlert");
+      if (eng.unassignedProcedures.length > 0) {
+        window.__unassignedList = eng.unassignedProcedures;
+        alertEl.innerHTML = `
+          <div class="card section-card" style="background:var(--err-bg); border-color:var(--err-border); color:var(--err-text);">
+            <h3>Nowe procedury wykryte w imporcie (${eng.unassignedProcedures.length}) - wymagają przypisania</h3>
+            <p class="muted" style="color:var(--err-text); margin-bottom:8px;">Każda nowa procedura musi zostać przypisana ręcznie do grupy 40% lub 45%, zanim przejdziesz dalej.</p>
+            ${eng.unassignedProcedures.map((name, i) => `
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-top:1px solid var(--err-border);">
+                <strong style="flex:1 1 260px;">${escapeHtml(name)}</strong>
                 <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                  <button class="btn-sm btn-np" data-unk-idx="${idx}" onclick="classifyUnknownByIdx(${idx}, 0.40)">Nieprotetyczne (40%)</button>
-                  <button class="btn-sm btn-pr" data-unk-idx="${idx}" onclick="classifyUnknownByIdx(${idx}, 0.45)">Protetyczne (45%)</button>
+                  <button type="button" class="btn-sm btn-np" onclick="assignNewByIdx(${i}, 0.40)">Nieprotetyczne (40%)</button>
+                  <button type="button" class="btn-sm btn-pr" onclick="assignNewByIdx(${i}, 0.45)">Protetyczne (45%)</button>
                 </div>
               </div>
             `).join("")}
           </div>
         `;
-        window.__unknownList = m.unknownProcedures;
       } else {
-        uBox.innerHTML = "";
-        window.__unknownList = [];
+        window.__unassignedList = [];
+        alertEl.innerHTML = "";
       }
 
-      const aBox = document.getElementById("auditBanner");
-      if (m.globalAlerts.length > 0) {
-        aBox.innerHTML = `
-          <div class="banner banner-err">
-            <h3>Ostrzeżenia kontrolne (${m.globalAlerts.length})</h3>
-            <ul style="padding-left:18px; font-size:13px;">
-              ${m.globalAlerts.map((txt) => `<li>${escapeHtml(txt)}</li>`).join("")}
-            </ul>
-          </div>
+      const q = (document.getElementById("catalogSearchInput").value || "").toLowerCase().trim();
+      const filtered = appState.catalog
+        .map((c, idx) => ({ c, idx }))
+        .filter(({ c }) => {
+          if (catFilter !== "all" && Number(c.rate) !== Number(catFilter)) return false;
+          if (q && !c.name.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+      document.getElementById("catalogVisibleCount").textContent = String(filtered.length);
+      document.getElementById("catalogRowsBody").innerHTML = filtered.map(({ c, idx }) => `
+        <tr>
+          <td>${escapeHtml(c.name)}</td>
+          <td>${Number(c.rate) === 0.45 ? `<span class="tag tag-pr">Protetyczne (45%)</span>` : `<span class="tag tag-np">Nieprotetyczne (40%)</span>`}</td>
+          <td style="white-space:nowrap;">
+            <button type="button" class="btn-sm" onclick="editCatalogByIdx(${idx})">Edytuj</button>
+            <button type="button" class="btn-sm btn-danger" onclick="deleteCatalogByIdx(${idx})">Usuń</button>
+          </td>
+        </tr>
+      `).join("") || `<tr><td colspan="3" class="muted" style="text-align:center;">Brak pozycji w słowniku.</td></tr>`;
+    }
+
+    /* ================= XLSX & DELIMITED PARSER ================= */
+    function colLettersToIdx(letters) {
+      let n = 0;
+      for (let i = 0; i < letters.length; i++) n = n * 26 + (letters.charCodeAt(i) - 64);
+      return n - 1;
+    }
+
+    async function extractZipXmlEntries(arrayBuffer) {
+      const bytes = new Uint8Array(arrayBuffer);
+      const view = new DataView(arrayBuffer);
+      let eocd = -1;
+      for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+        if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+      }
+      if (eocd === -1) throw new Error("Nieprawidłowy plik .xlsx.");
+      const cdSize = view.getUint32(eocd + 12, true);
+      const cdOffset = view.getUint32(eocd + 16, true);
+      const out = {};
+      let ptr = cdOffset;
+      const end = cdOffset + cdSize;
+      const dec = new TextDecoder("utf-8");
+
+      while (ptr < end && ptr + 46 <= bytes.length) {
+        if (view.getUint32(ptr, true) !== 0x02014b50) break;
+        const method = view.getUint16(ptr + 10, true);
+        const compSize = view.getUint32(ptr + 20, true);
+        const nameLen = view.getUint16(ptr + 28, true);
+        const extraLen = view.getUint16(ptr + 30, true);
+        const commentLen = view.getUint16(ptr + 32, true);
+        const localOff = view.getUint32(ptr + 42, true);
+        const fname = dec.decode(bytes.slice(ptr + 46, ptr + 46 + nameLen));
+        ptr += 46 + nameLen + extraLen + commentLen;
+        if (!fname.endsWith(".xml")) continue;
+        const lName = view.getUint16(localOff + 26, true);
+        const lExtra = view.getUint16(localOff + 28, true);
+        const dStart = localOff + 30 + lName + lExtra;
+        const slice = bytes.slice(dStart, dStart + compSize);
+        if (method === 0) out[fname] = dec.decode(slice);
+        else if (method === 8 && typeof DecompressionStream !== "undefined") {
+          const ds = new DecompressionStream("deflate-raw");
+          const w = ds.writable.getWriter();
+          w.write(slice);
+          w.close();
+          out[fname] = await new Response(ds.readable).text();
+        }
+      }
+      return out;
+    }
+
+    function parseMoney(raw) {
+      if (typeof raw === "number") return isFinite(raw) ? raw : NaN;
+      const s = String(raw || "").replace(/\u00A0/g, "").replace(/\s+/g, "").replace(/zł|pln/gi, "").replace(",", ".").trim();
+      if (!s) return NaN;
+      return parseFloat(s);
+    }
+
+    async function parseXlsxRows(arrayBuffer) {
+      const files = await extractZipXmlEntries(arrayBuffer);
+      const parser = new DOMParser();
+      const shared = [];
+      if (files["xl/sharedStrings.xml"]) {
+        const ssDoc = parser.parseFromString(files["xl/sharedStrings.xml"], "application/xml");
+        ssDoc.querySelectorAll("si").forEach((si) => {
+          shared.push(Array.from(si.querySelectorAll("t")).map((t) => t.textContent).join(""));
+        });
+      }
+      const sheetKey = Object.keys(files).find((k) => k.startsWith("xl/worksheets/sheet1"))
+        || Object.keys(files).find((k) => k.startsWith("xl/worksheets/sheet"));
+      if (!sheetKey) throw new Error("Brak arkusza w pliku .xlsx.");
+      const sDoc = parser.parseFromString(files[sheetKey], "application/xml");
+      const rows = [];
+      sDoc.querySelectorAll("sheetData > row").forEach((rEl) => {
+        const cols = {};
+        rEl.querySelectorAll("c").forEach((cEl) => {
+          const ref = cEl.getAttribute("r") || "";
+          const m = ref.match(/^([A-Z]+)/i);
+          if (!m) return;
+          const idx = colLettersToIdx(m[1].toUpperCase());
+          const t = cEl.getAttribute("t");
+          let v = "";
+          if (t === "s") {
+            const vn = cEl.querySelector("v");
+            v = vn ? (shared[Number(vn.textContent)] || "") : "";
+          } else if (t === "inlineStr") {
+            v = Array.from(cEl.querySelectorAll("t")).map((x) => x.textContent).join("");
+          } else {
+            const vn = cEl.querySelector("v");
+            v = vn ? vn.textContent : "";
+          }
+          cols[idx] = String(v || "").trim();
+        });
+        rows.push(cols);
+      });
+      return rows;
+    }
+
+    async function handleFelgdentImport(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        const lower = file.name.toLowerCase();
+        let parsed = [];
+        if (lower.endsWith(".xlsx")) {
+          const buf = await file.arrayBuffer();
+          const rawRows = await parseXlsxRows(buf);
+          let uIdx = 0;
+          rawRows.forEach((cols, idx) => {
+            const a = (cols[0] || "").trim();
+            const b = (cols[1] || "").trim();
+            const c = (cols[2] || "").trim();
+            const e = (cols[4] || "").trim();
+            const head = (a + " " + b + " " + c).toLowerCase();
+            if (idx === 0 && (head.includes("wykonany element") || head.includes("kwota") || head.includes("pacjent"))) return;
+            if (!b) return;
+            const amtC = parseMoney(c);
+            const amtE = parseMoney(e);
+            const amount = !isNaN(amtC) ? amtC : amtE;
+            if (isNaN(amount)) return;
+            parsed.push({
+              id: "fd-" + Date.now() + "-" + idx,
+              patient: a || ("Pozycja bez nazwiska " + (++uIdx)),
+              procedure: b,
+              amount: round2(amount),
+              rateOverride: null
+            });
+          });
+        } else {
+          const txt = await file.text();
+          parsed = parseTextToFelgdentRows(txt);
+        }
+
+        if (!parsed.length) {
+          showToast("Nie znaleziono pozycji z zabiegami w pliku.");
+          return;
+        }
+        const rec = getCurrentPeriodData();
+        rec.rows = parsed;
+        rec.approvedTabs.import = false;
+        rec.approvedTabs.analiza = false;
+        expandedPatients.clear();
+        saveAppState();
+        renderAll();
+        showToast("Zaimportowano " + parsed.length + " pozycji z pliku " + file.name);
+      } catch (err) {
+        showToast("Błąd importu: " + (err.message || err));
+      } finally {
+        event.target.value = "";
+      }
+    }
+
+    function parseTextToFelgdentRows(txt) {
+      const lines = txt.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      const out = [];
+      let u = 0;
+      lines.forEach((line, idx) => {
+        const sep = line.includes("\t") ? "\t" : (line.includes(";") ? ";" : ",");
+        const parts = line.split(sep).map((x) => x.replace(/^"|"$/g, "").trim());
+        if (parts.length < 2) return;
+        const h = parts.join(" ").toLowerCase();
+        if (idx === 0 && (h.includes("wykonany element") || h.includes("kwota") || h.includes("pacjent"))) return;
+        const patient = parts[0] || ("Pozycja bez nazwiska " + (++u));
+        const procedure = parts[1];
+        let amount = parseMoney(parts[2]);
+        if (isNaN(amount) && parts.length >= 5) amount = parseMoney(parts[4]);
+        if (!procedure || isNaN(amount)) return;
+        out.push({ id: "fd-" + Date.now() + "-" + idx, patient, procedure, amount: round2(amount), rateOverride: null });
+      });
+      return out;
+    }
+
+    function toggleImportPaste() {
+      const p = document.getElementById("importPastePanel");
+      p.style.display = p.style.display === "none" ? "block" : "none";
+    }
+
+    function applyPastedFelgdentRows() {
+      const txt = document.getElementById("importPasteText").value.trim();
+      if (!txt) return;
+      const parsed = parseTextToFelgdentRows(txt);
+      if (!parsed.length) {
+        showToast("Brak poprawnych wierszy do wczytania.");
+        return;
+      }
+      const rec = getCurrentPeriodData();
+      rec.rows = parsed;
+      rec.approvedTabs.import = false;
+      rec.approvedTabs.analiza = false;
+      document.getElementById("importPasteText").value = "";
+      document.getElementById("importPastePanel").style.display = "none";
+      saveAppState();
+      renderAll();
+      showToast("Wczytano " + parsed.length + " pozycji.");
+    }
+
+    function loadSamplePeriodData() {
+      const ym = appState.currentPeriod || "2026-10";
+      appState.periods[ym] = createDemoPeriodRecord();
+      expandedPatients.clear();
+      saveAppState();
+      renderAll();
+      showToast("Załadowano przykładowy miesiąc (14 pacjentów, 46 zabiegów).");
+    }
+
+    function clearCurrentPeriodData() {
+      const ym = appState.currentPeriod || "2026-10";
+      appState.periods[ym] = createEmptyPeriodRecord();
+      expandedPatients.clear();
+      saveAppState();
+      renderAll();
+      showToast("Wyczyszczono dane dla okresu " + formatPeriodBadge(ym));
+    }
+
+    function deleteFelgdentRow(rowId) {
+      const rec = getCurrentPeriodData();
+      rec.rows = rec.rows.filter((r) => r.id !== rowId);
+      saveAppState();
+      renderAll();
+    }
+
+    function renderImportPanel(eng) {
+      const rec = getCurrentPeriodData();
+      const q = (document.getElementById("importFilterInput").value || "").toLowerCase().trim();
+      const totalAmt = rec.rows.reduce((s, r) => s + round2(r.amount), 0);
+
+      document.getElementById("importSummaryBox").innerHTML =
+        "Okres: <strong>" + escapeHtml(formatPeriodBadge(appState.currentPeriod)) + "</strong> • " +
+        "Pozycji: <strong>" + rec.rows.length + "</strong> • " +
+        "Pacjentów: <strong>" + eng.patients.length + "</strong> • " +
+        "Suma brutto: <strong>" + fmtPLN(totalAmt) + "</strong>";
+
+      const filtered = rec.rows.filter((r) =>
+        !q || r.patient.toLowerCase().includes(q) || r.procedure.toLowerCase().includes(q)
+      );
+      document.getElementById("importRowsCount").textContent = String(filtered.length);
+
+      document.getElementById("importRowsBody").innerHTML = filtered.map((r, i) => {
+        const rate = getRowEffectiveRate(r);
+        const isUnassigned = rate === null;
+        const badge = rate === 0.45
+          ? `<span class="tag tag-pr">Protetyczne (45%)</span>`
+          : (rate === 0.40
+            ? `<span class="tag tag-np">Nieprotetyczne (40%)</span>`
+            : `<span class="tag tag-err">Nowa procedura (nieprzypisana)</span>`);
+        return `
+          <tr class="${isUnassigned ? "row-unassigned" : ""}">
+            <td>${i + 1}</td>
+            <td><strong>${escapeHtml(r.patient)}</strong></td>
+            <td>${escapeHtml(r.procedure)}</td>
+            <td>${badge}</td>
+            <td class="num">${fmtPLN(r.amount)}</td>
+            <td><button type="button" class="btn-sm btn-danger" onclick="deleteFelgdentRow('${r.id}')">Usuń</button></td>
+          </tr>
         `;
-      } else {
-        aBox.innerHTML = "";
-      }
+      }).join("") || `<tr><td colspan="6" class="muted" style="text-align:center; padding:16px;">Brak zaimportowanych danych w wybranym miesiącu.</td></tr>`;
     }
 
-    function classifyUnknownByIdx(idx, rate) {
-      const list = window.__unknownList || [];
-      if (list[idx]) quickClassifyUnknown(list[idx], rate);
+    /* ================= 3. ANALIZA DANYCH I PRZYPISANIE POSREDNIKA ================= */
+    function setPatientFilterMode(m) {
+      pFilter = m;
+      document.querySelectorAll(".pill-btn[data-p-filter]").forEach((b) =>
+        b.classList.toggle("active", b.dataset.pFilter === m)
+      );
+      renderPatientsPanel();
     }
 
-    function renderTechBar() {
-      document.getElementById("periodInput").value = state.period;
-      document.getElementById("modePatientBtn").classList.toggle("active", state.techMode === "patient");
-      document.getElementById("modeGlobalBtn").classList.toggle("active", state.techMode === "global");
-      document.getElementById("globalTechBox").style.display = state.techMode === "global" ? "flex" : "none";
-      document.getElementById("patientTechHint").style.display = state.techMode === "patient" ? "block" : "none";
-      document.getElementById("globalTechInput").value = state.globalTechCost;
+    function updatePatientInterPct(pName, val) {
+      const rec = getCurrentPeriodData();
+      const pct = Math.max(0, Math.min(100, parseFloat(String(val || "0").replace(",", ".")) || 0));
+      rec.patientMeta[pName] = Object.assign({}, rec.patientMeta[pName] || {}, { interPct: pct });
+      saveAppState();
+      renderAll();
     }
 
-    function renderPatientsView() {
-      const m = computeModel();
-      const q = (document.getElementById("patientSearch").value || "").toLowerCase().trim();
+    function togglePatientRowExpand(pName) {
+      if (expandedPatients.has(pName)) expandedPatients.delete(pName);
+      else expandedPatients.add(pName);
+      renderPatientsPanel();
+    }
 
-      const filtered = m.patients.filter((p) => {
-        if (currentFilter === "inter" && Number(p.meta.interPct || 0) <= 0) return false;
-        if (currentFilter === "pr" && p.prCount === 0) return false;
-        if (currentFilter === "alert" && p.alerts.length === 0 && p.unknownCount === 0) return false;
+    function toggleAllPatientCards() {
+      const eng = computeEngine();
+      if (expandedPatients.size >= eng.patients.length && eng.patients.length > 0) expandedPatients.clear();
+      else eng.patients.forEach((p) => expandedPatients.add(p.name));
+      renderPatientsPanel();
+    }
+
+    function switchRowRateInPatient(rowId) {
+      const rec = getCurrentPeriodData();
+      rec.rows = rec.rows.map((r) => {
+        if (r.id !== rowId) return r;
+        const cur = getRowEffectiveRate(r);
+        return Object.assign({}, r, { rateOverride: cur === 0.45 ? 0.40 : 0.45 });
+      });
+      saveAppState();
+      renderAll();
+    }
+
+    function renderPatientsPanel(eng) {
+      const currentEng = eng || computeEngine();
+      const q = (document.getElementById("patientFilterSearch").value || "").toLowerCase().trim();
+      const presets = [0, 8, 10, 12, 12.5];
+
+      const list = currentEng.patients.filter((p) => {
+        if (pFilter === "inter" && p.interPct <= 0) return false;
+        if (pFilter === "pr" && p.prCount === 0) return false;
         if (q) {
-          const hitName = p.name.toLowerCase().includes(q);
-          const hitProc = p.items.some((it) => it.row.procedure.toLowerCase().includes(q));
-          if (!hitName && !hitProc) return false;
+          const nHit = p.name.toLowerCase().includes(q);
+          const pHit = p.items.some((it) => it.row.procedure.toLowerCase().includes(q));
+          if (!nHit && !pHit) return false;
         }
         return true;
       });
 
-      const expBtn = document.getElementById("expandAllBtn");
-      expBtn.textContent = (expandedPatients.size >= m.patients.length && m.patients.length > 0)
-        ? "Zwiń wszystkich" : "Rozwiń wszystkich";
-
-      const container = document.getElementById("patientsList");
-      if (!filtered.length) {
-        container.innerHTML = `<div class="card section-card" style="text-align:center;"><p class="muted">Brak pacjentów do wyświetlenia. Wgraj plik .xlsx z FelgDent albo kliknij „Dane testowe”.</p></div>`;
+      const container = document.getElementById("patientsCardsContainer");
+      if (!list.length) {
+        container.innerHTML = `<div class="card section-card" style="text-align:center;"><p class="muted">Brak pacjentów w tym widoku.</p></div>`;
         return;
       }
 
-      const presets = [0, 8, 10, 12, 12.5];
-
-      container.innerHTML = filtered.map((p) => {
+      container.innerHTML = list.map((p) => {
         const isOpen = expandedPatients.has(p.name);
-        const cardCls = p.alerts.length > 0 ? "has-alert" : (p.unknownCount > 0 ? "has-unknown" : "");
-        const pct = Number(p.meta.interPct || 0);
-
+        const hasUn = p.unassignedCount > 0;
         return `
-          <article class="p-card ${cardCls}">
+          <article class="p-card ${hasUn ? "has-unassigned" : ""}">
             <div class="p-head">
-              <div class="p-title-area">
+              <div>
                 <div class="p-name">
                   <span>${escapeHtml(p.name)}</span>
                   <span class="tag">${p.items.length} zab.</span>
-                  ${pct > 0 ? `<span class="tag tag-warn">Pośrednik ${pct}%</span>` : ""}
-                  ${p.unknownCount > 0 ? `<span class="tag tag-warn">Nierozpoznane: ${p.unknownCount}</span>` : ""}
+                  ${p.interPct > 0 ? `<span class="tag tag-warn">Pośrednik ${p.interPct}%</span>` : ""}
+                  ${hasUn ? `<span class="tag tag-err">Nieprzypisane (${p.unassignedCount})</span>` : ""}
                 </div>
-                <div class="p-meta">
-                  Nieprotetyczne: ${p.npCount} • Protetyczne: ${p.prCount}
-                </div>
+                <div class="muted">Nieprotetyczne: ${p.npCount} • Protetyczne: ${p.prCount}</div>
               </div>
 
-              <div class="p-controls">
-                <div class="ctrl-group">
-                  <label>Pośrednik (%)</label>
-                  <div class="inter-row">
-                    ${presets.map((val) => `
-                      <button type="button" class="pct-chip ${pct === val ? "active" : ""}" data-pname="${escapeHtml(p.name)}" onclick="handlePctClick(this, ${val})">${val}%</button>
-                    `).join("")}
-                    <input type="number" step="0.5" min="0" max="100" class="num-input-sm" value="${pct}" data-pname="${escapeHtml(p.name)}" onchange="handlePctInput(this)" title="Własny procent pośrednika" />
-                  </div>
-                </div>
-
-                ${state.techMode === "patient" ? `
-                  <div class="ctrl-group">
-                    <label>Koszt tech. (PLN)</label>
-                    <input type="number" step="0.01" min="0" class="num-input-md" value="${p.meta.techCost || ""}" placeholder="0,00" data-pname="${escapeHtml(p.name)}" onchange="handleTechInput(this)" />
-                  </div>
-                  <div class="ctrl-group">
-                    <label>Opis techniki (do tabeli)</label>
-                    <input type="text" class="note-input-sm" value="${escapeHtml(p.meta.techNote)}" placeholder="np. 2x korona, implant" data-pname="${escapeHtml(p.name)}" onchange="handleTechNoteInput(this)" />
-                  </div>
-                ` : ""}
+              <div class="inter-row">
+                <span class="muted" style="font-weight:700;">Pośrednik:</span>
+                ${presets.map((val) => `
+                  <button type="button" class="pct-chip ${p.interPct === val ? "active" : ""}" data-pn="${escapeHtml(p.name)}" onclick="onPctBtnClick(this, ${val})">${val}%</button>
+                `).join("")}
+                <input type="number" step="0.5" min="0" max="100" class="num-input-sm" value="${p.interPct}" data-pn="${escapeHtml(p.name)}" onchange="onPctInputChange(this)" aria-label="Procent pośrednika" />
               </div>
             </div>
-
-            ${p.alerts.length > 0 ? `<div class="p-alert-msg">${p.alerts.map((a) => escapeHtml(a)).join(" ")}</div>` : ""}
 
             <div class="p-metrics">
-              <div class="pm-item">
-                <span class="pm-lbl">Brutto FelgDent</span>
-                <span class="pm-val">${fmtPLN(p.grossTotal)}</span>
-                <span class="pm-sub">${p.interDeduction > 0 ? "Pośrednik: -" + fmtPLN(p.interDeduction) : "Bez pośrednika"}</span>
+              <div>
+                <div class="pm-lbl">Kwota z FelgDent</div>
+                <div class="pm-val">${fmtPLN(p.gross)}</div>
+                <div class="pm-sub">${p.interCut > 0 ? "Pośrednik: -" + fmtPLN(p.interCut) : "Bez pośrednika"}</div>
               </div>
-              <div class="pm-item">
-                <span class="pm-lbl"><span class="tag tag-np">Nieprotetyczne 40%</span></span>
-                <span class="pm-val">${fmtPLN(p.pool40)}</span>
-                <span class="pm-sub">Ania (40%): <strong>${fmtPLN(p.comm40)}</strong></span>
+              <div>
+                <div class="pm-lbl"><span class="tag tag-np">Nieprotetyczne 40%</span></div>
+                <div class="pm-val">${fmtPLN(p.pool40)}</div>
+                <div class="pm-sub">Baza po pośredniku</div>
               </div>
-              <div class="pm-item">
-                <span class="pm-lbl"><span class="tag tag-pr">Protetyczne 45%</span></span>
-                <span class="pm-val">${fmtPLN(p.pool45)}</span>
-                <span class="pm-sub">
-                  ${state.techMode === "patient"
-                    ? "Po tech. (" + fmtPLN(p.techApplied) + "): " + fmtPLN(p.base45Patient) + " • Ania: <strong>" + fmtPLN(p.comm45Patient) + "</strong>"
-                    : "Ania przed tech. globalną: <strong>" + fmtPLN(round2(p.pool45 * 0.45)) + "</strong>"
-                  }
-                </span>
+              <div>
+                <div class="pm-lbl"><span class="tag tag-pr">Protetyczne 45%</span></div>
+                <div class="pm-val">${fmtPLN(p.pool45)}</div>
+                <div class="pm-sub">Baza przed techniką</div>
               </div>
-              <div class="pm-item">
-                <span class="pm-lbl">${state.techMode === "patient" ? "Prowizja Ani (pacjent)" : "Prowizja (przed tech.)"}</span>
-                <span class="pm-val">${fmtPLN(p.aniaPatientTotal)}</span>
-                <span class="pm-sub">${state.techMode === "patient" ? "40% + 45% netto" : "Technika odjęta zbiorczo"}</span>
+              <div>
+                <div class="pm-lbl">Razem po pośredniku</div>
+                <div class="pm-val">${fmtPLN(round2(p.pool40 + p.pool45))}</div>
+                <div class="pm-sub">Pozycje przypisane do stawek</div>
               </div>
             </div>
 
-            <div class="p-footer">
-              <button type="button" class="btn-sm" data-pname="${escapeHtml(p.name)}" onclick="handleExpandClick(this)">
+            <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn-sm" data-pn="${escapeHtml(p.name)}" onclick="onExpandPatientBtn(this)">
                 ${isOpen ? "Ukryj zabiegi (" + p.items.length + ")" : "Pokaż zabiegi (" + p.items.length + ")"}
               </button>
-              <span class="muted">${pct > 0 ? "Pośrednik odjęty od każdej pozycji przed podziałem 40% / 45%" : "Pełne stawki bez potrącenia pośrednika"}</span>
             </div>
 
             ${isOpen ? `
               <div class="proc-list">
                 ${p.items.map((it) => {
-                  const badge = it.rate === 0.45
+                  const b = it.rate === 0.45
                     ? `<span class="tag tag-pr">Protetyczne (45%)</span>`
                     : (it.rate === 0.40
                       ? `<span class="tag tag-np">Nieprotetyczne (40%)</span>`
-                      : `<span class="tag tag-warn">Do przypisania</span>`);
+                      : `<span class="tag tag-err">Nieprzypisana</span>`);
                   return `
                     <div class="proc-row">
-                      <div class="proc-main">
-                        <div class="proc-name">${escapeHtml(it.row.procedure)}</div>
-                        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-                          ${badge}
-                          ${it.row.rateOverride ? `<span class="muted">(zmienione ręcznie)</span>` : ""}
-                        </div>
+                      <div style="flex:1 1 260px;">
+                        <div style="font-size:13px; font-weight:600;">${escapeHtml(it.row.procedure)}</div>
+                        <div style="margin-top:4px;">${b}</div>
                       </div>
-                      <div class="proc-nums">
-                        <div class="proc-price">
-                          <div>${fmtPLN(it.gross)}</div>
-                          ${it.interCut > 0 ? `<div class="muted">po pośr.: ${fmtPLN(it.netAfterInter)}</div>` : ""}
-                        </div>
-                        <button type="button" class="btn-sm" onclick="toggleRowRateOverride('${it.row.id}')">
-                          ${it.rate === 0.45 ? "Zmień na 40%" : "Zmień na 45%"}
-                        </button>
-                        <button type="button" class="btn-sm btn-danger" onclick="deleteRow('${it.row.id}')">Usuń</button>
+                      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <span style="font-weight:700;">${fmtPLN(it.gross)}</span>
+                        ${it.cut > 0 ? `<span class="muted">(po pośr.: ${fmtPLN(it.net)})</span>` : ""}
+                        <button type="button" class="btn-sm" onclick="switchRowRateInPatient('${it.row.id}')">${it.rate === 0.45 ? "Na 40%" : "Na 45%"}</button>
                       </div>
                     </div>
                   `;
@@ -1329,444 +1893,285 @@
       }).join("");
     }
 
-    function handlePctClick(btn, val) {
-      setPatientInter(btn.getAttribute("data-pname"), val);
-    }
-    function handlePctInput(inp) {
-      setPatientInter(inp.getAttribute("data-pname"), inp.value);
-    }
-    function handleTechInput(inp) {
-      setPatientTech(inp.getAttribute("data-pname"), inp.value);
-    }
-    function handleTechNoteInput(inp) {
-      setPatientTechNote(inp.getAttribute("data-pname"), inp.value);
-    }
-    function handleExpandClick(btn) {
-      togglePatientExpand(btn.getAttribute("data-pname"));
-    }
+    function onPctBtnClick(btn, val) { updatePatientInterPct(btn.getAttribute("data-pn"), val); }
+    function onPctInputChange(inp) { updatePatientInterPct(inp.getAttribute("data-pn"), inp.value); }
+    function onExpandPatientBtn(btn) { togglePatientRowExpand(btn.getAttribute("data-pn")); }
 
-    function populateManualProcSelect() {
-      const sel = document.getElementById("manProcSelect");
-      const cur = sel.value;
-      sel.innerHTML = state.catalog.map((c, i) =>
-        `<option value="${i}">${escapeHtml(c.name)} [${Number(c.rate) === 0.45 ? "Protetyczne 45%" : "Nieprotetyczne 40%"}]</option>`
-      ).join("");
-      if (cur && state.catalog[cur]) sel.value = cur;
-    }
-
-    function addManualRow(e) {
-      e.preventDefault();
-      const idx = Number(document.getElementById("manProcSelect").value || 0);
-      const cat = state.catalog[idx];
-      const patient = document.getElementById("manPatient").value.trim();
-      const amount = parseFloat(String(document.getElementById("manAmount").value || "0").replace(",", ".")) || 0;
-      if (!patient || !cat) return;
-
-      state.rows.push({
-        id: "man-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
-        patient,
-        procedure: cat.name,
-        amount: round2(amount),
-        rateOverride: null
-      });
-      e.target.reset();
-      saveState();
-      renderAll();
-      showToast("Dodano pozycję dla pacjenta: " + patient);
-    }
-
-    function renderFlatTable() {
-      const q = (document.getElementById("flatSearch").value || "").toLowerCase().trim();
-      const tbody = document.getElementById("flatTableBody");
-
-      const rows = state.rows.filter((r) => {
-        if (!q) return true;
-        return r.patient.toLowerCase().includes(q) || r.procedure.toLowerCase().includes(q);
-      });
-
-      if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:18px;" class="muted">Brak pozycji.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = rows.map((r, i) => {
-        const meta = getPatientMeta(r.patient);
-        const rate = getRowRate(r);
-        const gross = round2(r.amount);
-        const net = round2(gross - round2(gross * (meta.interPct / 100)));
-        const badge = rate === 0.45
-          ? `<span class="tag tag-pr">Protetyczne (45%)</span>`
-          : (rate === 0.40
-            ? `<span class="tag tag-np">Nieprotetyczne (40%)</span>`
-            : `<span class="tag tag-warn">Do przypisania</span>`);
-
-        return `
-          <tr>
-            <td>${i + 1}</td>
-            <td><strong>${escapeHtml(r.patient)}</strong></td>
-            <td>${escapeHtml(r.procedure)}</td>
-            <td>${badge}</td>
-            <td class="num">${fmtPLN(gross)}</td>
-            <td class="num">${meta.interPct > 0 ? meta.interPct + "%" : "-"}</td>
-            <td class="num"><strong>${fmtPLN(net)}</strong></td>
-            <td style="white-space:nowrap;">
-              <button class="btn-sm" onclick="toggleRowRateOverride('${r.id}')">${rate === 0.45 ? "40%" : "45%"}</button>
-              <button class="btn-sm btn-danger" onclick="deleteRow('${r.id}')">Usuń</button>
-            </td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    function renderCatalog() {
-      const q = (document.getElementById("catSearch").value || "").toLowerCase().trim();
-      document.getElementById("catCount").textContent = String(state.catalog.length);
-      const tbody = document.getElementById("catalogTableBody");
-
-      const indexed = state.catalog
-        .map((c, idx) => ({ c, idx }))
-        .filter((x) => !q || x.c.name.toLowerCase().includes(q));
-
-      tbody.innerHTML = indexed.map(({ c, idx }) => `
-        <tr>
-          <td>${escapeHtml(c.name)}</td>
-          <td>${Number(c.rate) === 0.45 ? `<span class="tag tag-pr">Protetyczne (45%)</span>` : `<span class="tag tag-np">Nieprotetyczne (40%)</span>`}</td>
-          <td style="white-space:nowrap;">
-            <button class="btn-sm" onclick="editCatalogEntry(${idx})">Edytuj</button>
-            <button class="btn-sm btn-danger" onclick="deleteCatalogEntry(${idx})">Usuń</button>
-          </td>
-        </tr>
-      `).join("") || `<tr><td colspan="3" class="muted" style="text-align:center;">Brak wyników.</td></tr>`;
-    }
-
-    function editCatalogEntry(idx) {
-      const c = state.catalog[idx];
-      if (!c) return;
-      document.getElementById("catEditIdx").value = String(idx);
-      document.getElementById("catNameInput").value = c.name;
-      document.getElementById("catRateInput").value = Number(c.rate) === 0.45 ? "0.45" : "0.40";
-      document.getElementById("catSubmitBtn").textContent = "Zapisz zmiany";
-      document.getElementById("catCancelBtn").style.display = "inline-flex";
-      document.getElementById("catNameInput").focus();
-    }
-
-    function cancelCatalogEdit() {
-      document.getElementById("catEditIdx").value = "-1";
-      document.getElementById("catNameInput").value = "";
-      document.getElementById("catRateInput").value = "0.40";
-      document.getElementById("catSubmitBtn").textContent = "Dodaj do słownika";
-      document.getElementById("catCancelBtn").style.display = "none";
-    }
-
-    function saveCatalogEntry(e) {
-      e.preventDefault();
-      const idx = Number(document.getElementById("catEditIdx").value);
-      const name = document.getElementById("catNameInput").value.trim();
-      const rate = Number(document.getElementById("catRateInput").value);
-      if (!name) return;
-
-      if (idx >= 0 && state.catalog[idx]) {
-        state.catalog[idx] = { name, rate };
-        showToast("Zaktualizowano procedurę w słowniku.");
-      } else {
-        state.catalog.push({ name, rate });
-        showToast("Dodano nową procedurę do słownika.");
-      }
-      cancelCatalogEdit();
-      saveState();
+    /* ================= 4. KOSZTY TECHNICZNE ================= */
+    function switchTechMode(mode) {
+      const rec = getCurrentPeriodData();
+      rec.techMode = mode;
+      saveAppState();
       renderAll();
     }
 
-    function deleteCatalogEntry(idx) {
-      state.catalog.splice(idx, 1);
-      saveState();
+    function handleGlobalTechChange(val) {
+      const rec = getCurrentPeriodData();
+      rec.globalTech = Math.max(0, parseFloat(String(val || "0").replace(",", ".")) || 0);
+      saveAppState();
       renderAll();
     }
 
-    function resetCatalogDefaults() {
-      state.catalog = cloneObj(DEFAULT_CATALOG);
-      saveState();
-      renderAll();
-      showToast("Przywrócono domyślne 21 procedur FelgDent.");
+    function toggleTechPaste() {
+      const p = document.getElementById("techPastePanel");
+      p.style.display = p.style.display === "none" ? "block" : "none";
     }
 
-    function colLettersToIndex(letters) {
-      let col = 0;
-      for (let i = 0; i < letters.length; i++) {
-        col = col * 26 + (letters.charCodeAt(i) - 64);
-      }
-      return col - 1;
-    }
-
-    async function unzipXlsxFiles(arrayBuffer) {
-      const bytes = new Uint8Array(arrayBuffer);
-      const view = new DataView(arrayBuffer);
-
-      let eocdPos = -1;
-      for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
-        if (view.getUint32(i, true) === 0x06054b50) {
-          eocdPos = i;
-          break;
-        }
-      }
-      if (eocdPos === -1) throw new Error("Nieprawidłowy plik .xlsx (brak katalogu ZIP).");
-
-      const cdSize = view.getUint32(eocdPos + 12, true);
-      const cdOffset = view.getUint32(eocdPos + 16, true);
-
-      const files = {};
-      let ptr = cdOffset;
-      const cdEnd = cdOffset + cdSize;
-      const decoder = new TextDecoder("utf-8");
-
-      while (ptr < cdEnd && ptr + 46 <= bytes.length) {
-        if (view.getUint32(ptr, true) !== 0x02014b50) break;
-        const method = view.getUint16(ptr + 10, true);
-        const compSize = view.getUint32(ptr + 20, true);
-        const nameLen = view.getUint16(ptr + 28, true);
-        const extraLen = view.getUint16(ptr + 30, true);
-        const commentLen = view.getUint16(ptr + 32, true);
-        const localOffset = view.getUint32(ptr + 42, true);
-
-        const filename = decoder.decode(bytes.slice(ptr + 46, ptr + 46 + nameLen));
-        ptr += 46 + nameLen + extraLen + commentLen;
-
-        if (!filename.endsWith(".xml")) continue;
-
-        const locNameLen = view.getUint16(localOffset + 26, true);
-        const locExtraLen = view.getUint16(localOffset + 28, true);
-        const dataStart = localOffset + 30 + locNameLen + locExtraLen;
-        const slice = bytes.slice(dataStart, dataStart + compSize);
-
-        if (method === 0) {
-          files[filename] = decoder.decode(slice);
-        } else if (method === 8) {
-          if (typeof DecompressionStream === "undefined") {
-            throw new Error("Twoja przeglądarka nie obsługuje DecompressionStream dla plików .xlsx. Zapisz plik jako CSV lub wklej z Excela.");
-          }
-          const ds = new DecompressionStream("deflate-raw");
-          const writer = ds.writable.getWriter();
-          writer.write(slice);
-          writer.close();
-          files[filename] = await new Response(ds.readable).text();
-        }
-      }
-      return files;
-    }
-
-    function parseAmountValue(raw) {
-      if (typeof raw === "number") return isFinite(raw) ? raw : NaN;
-      const cleaned = String(raw || "")
-        .replace(/\u00A0/g, "")
-        .replace(/\s+/g, "")
-        .replace(/zł|pln/gi, "")
-        .replace(",", ".");
-      if (!cleaned) return NaN;
-      return parseFloat(cleaned);
-    }
-
-    async function parseFelgDentXlsx(arrayBuffer) {
-      const files = await unzipXlsxFiles(arrayBuffer);
-      const parser = new DOMParser();
-
-      let sheetTitle = "";
-      if (files["xl/workbook.xml"]) {
-        const wbDoc = parser.parseFromString(files["xl/workbook.xml"], "application/xml");
-        const firstSheet = wbDoc.querySelector("sheet");
-        if (firstSheet) sheetTitle = firstSheet.getAttribute("name") || "";
-      }
-
-      const sharedStrings = [];
-      if (files["xl/sharedStrings.xml"]) {
-        const ssDoc = parser.parseFromString(files["xl/sharedStrings.xml"], "application/xml");
-        ssDoc.querySelectorAll("si").forEach((si) => {
-          const text = Array.from(si.querySelectorAll("t")).map((t) => t.textContent).join("");
-          sharedStrings.push(text);
-        });
-      }
-
-      const sheetKey = Object.keys(files).find((k) => k.startsWith("xl/worksheets/sheet1"))
-        || Object.keys(files).find((k) => k.startsWith("xl/worksheets/sheet"));
-      if (!sheetKey) throw new Error("Nie znaleziono arkusza w pliku .xlsx.");
-
-      const sDoc = parser.parseFromString(files[sheetKey], "application/xml");
-      const rawRows = [];
-
-      sDoc.querySelectorAll("sheetData > row").forEach((rowEl) => {
-        const cols = {};
-        rowEl.querySelectorAll("c").forEach((cEl) => {
-          const ref = cEl.getAttribute("r") || "";
-          const match = ref.match(/^([A-Z]+)/i);
-          if (!match) return;
-          const colIdx = colLettersToIndex(match[1].toUpperCase());
-          const t = cEl.getAttribute("t");
-          let val = "";
-          if (t === "s") {
-            const vNode = cEl.querySelector("v");
-            val = vNode ? (sharedStrings[Number(vNode.textContent)] || "") : "";
-          } else if (t === "inlineStr") {
-            val = Array.from(cEl.querySelectorAll("t")).map((n) => n.textContent).join("");
-          } else {
-            const vNode = cEl.querySelector("v");
-            val = vNode ? vNode.textContent : "";
-          }
-          cols[colIdx] = String(val || "").trim();
-        });
-        rawRows.push(cols);
-      });
-
-      const imported = [];
-      let unnamedCounter = 0;
-
-      rawRows.forEach((cols, idx) => {
-        const colA = (cols[0] || "").trim();
-        const colB = (cols[1] || "").trim();
-        const colC = (cols[2] || "").trim();
-        const colE = (cols[4] || "").trim();
-
-        const headerCheck = (colA + " " + colB + " " + colC).toLowerCase();
-        if (idx === 0 && (headerCheck.includes("wykonany element") || headerCheck.includes("kwota") || headerCheck.includes("pacjent"))) {
-          return;
-        }
-
-        if (!colB) return;
-
-        const amtC = parseAmountValue(colC);
-        const amtE = parseAmountValue(colE);
-        const amount = !isNaN(amtC) ? amtC : amtE;
-        if (isNaN(amount)) return;
-
-        const patient = colA || ("Pozycja bez nazwiska " + (++unnamedCounter));
-        imported.push({
-          id: "xls-" + Date.now() + "-" + idx,
-          patient,
-          procedure: colB,
-          amount: round2(amount),
-          rateOverride: null
-        });
-      });
-
-      return { sheetTitle, imported };
-    }
-
-    function parseDelimitedText(text) {
-      const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-      const imported = [];
-      lines.forEach((line, idx) => {
+    function parseTechLines(txt) {
+      const lines = txt.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      const out = [];
+      lines.forEach((line, i) => {
         const sep = line.includes("\t") ? "\t" : (line.includes(";") ? ";" : ",");
         const parts = line.split(sep).map((s) => s.replace(/^"|"$/g, "").trim());
         if (parts.length < 2) return;
-
-        const joined = parts.join(" ").toLowerCase();
-        if (idx === 0 && (joined.includes("wykonany element") || joined.includes("kwota") || joined.includes("pacjent"))) {
-          return;
-        }
-
+        const h = parts.join(" ").toLowerCase();
+        if (i === 0 && (h.includes("pacjent") || h.includes("kwota"))) return;
         let patient = parts[0];
-        let procedure = parts[1];
-        let amount = parseAmountValue(parts[2]);
-
-        if (isNaN(amount) && parts.length >= 5) {
-          amount = parseAmountValue(parts[4]);
-        }
-        if (!procedure || isNaN(amount)) return;
-        if (!patient) patient = "Pozycja bez nazwiska";
-
-        imported.push({
-          id: "txt-" + Date.now() + "-" + idx,
+        let desc = parts.length >= 4 ? parts[1] : (parts.length === 3 ? parts[1] : "Praca techniczna");
+        let qty = parts.length >= 4 ? (parseInt(parts[2], 10) || 1) : 1;
+        let amount = parseMoney(parts[parts.length - 1]);
+        if (isNaN(amount)) return;
+        out.push({
+          id: "ti-" + Date.now() + "-" + i + "-" + Math.random().toString(36).slice(2, 5),
           patient,
-          procedure,
+          desc,
+          qty,
           amount: round2(amount),
-          rateOverride: null
+          status: "pending",
+          note: ""
         });
       });
-      return imported;
+      return out;
     }
 
-    async function handleFileImport(event) {
+    async function handleTechFileImport(event) {
       const file = event.target.files[0];
       if (!file) return;
       try {
-        const lower = file.name.toLowerCase();
         let imported = [];
-        let periodLabel = file.name.replace(/\.(xlsx|csv|txt)$/i, "");
-
-        if (lower.endsWith(".xlsx")) {
+        if (file.name.toLowerCase().endsWith(".xlsx")) {
           const buf = await file.arrayBuffer();
-          const res = await parseFelgDentXlsx(buf);
-          imported = res.imported;
-          if (res.sheetTitle) periodLabel = res.sheetTitle;
+          const rawRows = await parseXlsxRows(buf);
+          const lines = rawRows.map((cols) => [cols[0] || "", cols[1] || "", cols[2] || "", cols[3] || ""].join(";"));
+          imported = parseTechLines(lines.join("\n"));
         } else {
           const txt = await file.text();
-          imported = parseDelimitedText(txt);
+          imported = parseTechLines(txt);
         }
-
         if (!imported.length) {
-          showToast("Nie znaleziono żadnych wierszy z procedurami w tym pliku.");
+          showToast("Nie znaleziono wierszy kosztów technicznych w pliku.");
           return;
         }
-
-        state.rows = imported;
-        state.patientMeta = {};
-        state.globalTechCost = 0;
-        state.period = periodLabel;
-        expandedPatients.clear();
-        saveState();
+        const rec = getCurrentPeriodData();
+        rec.techItems = rec.techItems.concat(imported);
+        saveAppState();
         renderAll();
-        showToast("Wczytano " + imported.length + " pozycji z pliku " + file.name);
+        showToast("Zaimportowano " + imported.length + " pozycji kosztów technicznych.");
       } catch (err) {
-        showToast("Błąd importu: " + (err.message || err));
+        showToast("Błąd importu techniki: " + (err.message || err));
       } finally {
         event.target.value = "";
       }
     }
 
-    function togglePasteBox() {
-      document.getElementById("pasteBox").classList.toggle("open");
-    }
-
-    function importFromPaste() {
-      const txt = document.getElementById("pasteArea").value.trim();
+    function applyPastedTechRows() {
+      const txt = document.getElementById("techPasteText").value.trim();
       if (!txt) return;
-      const imported = parseDelimitedText(txt);
-      if (!imported.length) {
-        showToast("Nie udało się odczytać wierszy. Sprawdź kolumny: Pacjent, Element, Kwota.");
+      const items = parseTechLines(txt);
+      if (!items.length) {
+        showToast("Brak poprawnych wierszy techniki.");
         return;
       }
-      state.rows = imported;
-      state.patientMeta = {};
-      state.globalTechCost = 0;
-      expandedPatients.clear();
-      document.getElementById("pasteArea").value = "";
-      document.getElementById("pasteBox").classList.remove("open");
-      saveState();
+      const rec = getCurrentPeriodData();
+      rec.techItems = rec.techItems.concat(items);
+      document.getElementById("techPasteText").value = "";
+      document.getElementById("techPastePanel").style.display = "none";
+      saveAppState();
       renderAll();
-      showToast("Wczytano " + imported.length + " wklejonych pozycji.");
+      showToast("Dodano " + items.length + " pozycji technicznych.");
     }
 
-    function loadDemoMonth() {
-      state.rows = buildDemoRowsWithIds();
-      state.patientMeta = cloneObj(DEMO_PATIENT_META);
-      state.globalTechCost = 6250;
-      state.period = "01.10.2026 - 31.10.2026 (Demo)";
-      expandedPatients.clear();
-      saveState();
+    function updateTechItemPatient(tiId, newPatient) {
+      const rec = getCurrentPeriodData();
+      rec.techItems = rec.techItems.map((it) => it.id === tiId ? Object.assign({}, it, { patient: newPatient, status: "pending" }) : it);
+      saveAppState();
       renderAll();
-      showToast("Załadowano dane testowe (14 pacjentów, 46 zabiegów).");
     }
 
-    function clearMonthData() {
-      state.rows = [];
-      state.patientMeta = {};
-      state.globalTechCost = 0;
-      expandedPatients.clear();
-      saveState();
+    function updateTechItemAmount(tiId, val) {
+      const rec = getCurrentPeriodData();
+      const amt = Math.max(0, parseFloat(String(val || "0").replace(",", ".")) || 0);
+      rec.techItems = rec.techItems.map((it) => it.id === tiId ? Object.assign({}, it, { amount: round2(amt) }) : it);
+      saveAppState();
       renderAll();
-      showToast("Wyczyszczono bieżący miesiąc.");
     }
 
-    function downloadCsv(filename, lines) {
-      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+    function setTechItemStatus(tiId, st) {
+      const rec = getCurrentPeriodData();
+      rec.techItems = rec.techItems.map((it) => it.id === tiId ? Object.assign({}, it, { status: st }) : it);
+      saveAppState();
+      renderAll();
+    }
+
+    function removeTechItem(tiId) {
+      const rec = getCurrentPeriodData();
+      rec.techItems = rec.techItems.filter((it) => it.id !== tiId);
+      saveAppState();
+      renderAll();
+    }
+
+    function renderTechPanel(eng) {
+      const rec = getCurrentPeriodData();
+      document.getElementById("techModePatientTabBtn").classList.toggle("active", rec.techMode === "patient");
+      document.getElementById("techModeGlobalTabBtn").classList.toggle("active", rec.techMode === "global");
+      document.getElementById("techGlobalBox").style.display = rec.techMode === "global" ? "block" : "none";
+      document.getElementById("techPatientBox").style.display = rec.techMode === "patient" ? "block" : "none";
+      document.getElementById("techGlobalAmountInput").value = rec.globalTech;
+
+      const cont = document.getElementById("techItemsContainer");
+      const patientOptions = eng.patients.map((p) => p.name);
+
+      if (!eng.techItemAudits.length) {
+        cont.innerHTML = `<p class="muted">Brak pozycji technicznych w tym miesiącu. Wgraj plik z Excela lub wklej wiersze.</p>`;
+        return;
+      }
+
+      cont.innerHTML = eng.techItemAudits.map((a) => {
+        const ti = a.item;
+        const isRejected = ti.status === "rejected";
+        const isApproved = ti.status === "approved";
+        const cardCls = a.needsAttention ? "tech-row-card status-err" : "tech-row-card status-ok";
+        const matchedObj = eng.patients.find((p) => p.name === ti.patient);
+
+        return `
+          <div class="${cardCls}">
+            <div class="tech-row-top">
+              <div style="flex:1 1 280px;">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:4px;">
+                  <strong>${escapeHtml(ti.patient || "Brak nazwiska")}</strong>
+                  ${a.matchedPatient
+                    ? `<span class="tag tag-ok">Dopasowano do FelgDent (PR: ${matchedObj.prCount} / ${fmtPLN(matchedObj.pool45)})</span>`
+                    : `<span class="tag tag-err">Brak w FelgDent</span>`
+                  }
+                  ${isRejected ? `<span class="tag tag-err">Odrzucone z rozliczenia</span>` : ""}
+                  ${isApproved ? `<span class="tag tag-ok">Wyjątek zatwierdzony</span>` : ""}
+                </div>
+                <div class="muted">${escapeHtml(ti.desc || "Praca techniczna")} • Ilość: ${Number(ti.qty || 1)}</div>
+                ${a.errors.length > 0 ? `<div style="margin-top:6px; font-size:12px; font-weight:700;">${a.errors.map((e) => escapeHtml(e)).join(" ")}</div>` : ""}
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                <select style="min-width:165px;" onchange="updateTechItemPatient('${ti.id}', this.value)">
+                  <option value="">-- Wybierz pacjenta --</option>
+                  ${patientOptions.map((pn) => `<option value="${escapeHtml(pn)}" ${pn === ti.patient ? "selected" : ""}>${escapeHtml(pn)}</option>`).join("")}
+                </select>
+                <input type="number" step="0.01" min="0" class="num-input-sm" style="width:105px;" value="${ti.amount}" onchange="updateTechItemAmount('${ti.id}', this.value)" />
+                ${!isApproved ? `<button type="button" class="btn-sm" onclick="setTechItemStatus('${ti.id}', 'approved')">Zatwierdź</button>` : `<button type="button" class="btn-sm" onclick="setTechItemStatus('${ti.id}', 'pending')">Cofnij</button>`}
+                ${!isRejected ? `<button type="button" class="btn-sm btn-danger" onclick="setTechItemStatus('${ti.id}', 'rejected')">Odrzuć</button>` : `<button type="button" class="btn-sm" onclick="setTechItemStatus('${ti.id}', 'pending')">Przywróć</button>`}
+                <button type="button" class="btn-sm btn-danger" onclick="removeTechItem('${ti.id}')">Usuń</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* ================= 5. KONTROLA ================= */
+    function renderControlPanel(eng) {
+      const box = document.getElementById("controlIssuesContainer");
+      const allNotes = [];
+
+      eng.unassignedProcedures.forEach((procName) => {
+        allNotes.push({
+          severity: "err",
+          category: "Nowa procedura",
+          targetTab: "slownik",
+          message: "Nieprzypisana procedura ze słownika: „" + procName + "”."
+        });
+      });
+
+      eng.issues.forEach((iss) => allNotes.push(iss));
+
+      if (!allNotes.length) {
+        box.innerHTML = `
+          <div style="padding:16px; border-radius:12px; background:var(--ok-bg); border:1px solid var(--ok-border); color:var(--ok-text); font-weight:700;">
+            Kontrola zakończona pomyślnie - brak niezgodności, brak nowych procedur bez grupy i brak rozbieżności w kosztach technicznych.
+          </div>
+        `;
+        return;
+      }
+
+      box.innerHTML = allNotes.map((n) => `
+        <div class="control-issue-item ${n.severity === "warn" ? "warn-item" : ""}">
+          <div style="flex:1 1 300px;">
+            <span class="tag ${n.severity === "warn" ? "tag-warn" : "tag-err"}">${escapeHtml(n.category)}</span>
+            <div style="margin-top:6px; font-weight:700; font-size:13px;">${escapeHtml(n.message)}</div>
+          </div>
+          <button type="button" class="btn-sm primary" onclick="switchTab('${n.targetTab}')">Przejdź do pozycji</button>
+        </div>
+      `).join("");
+    }
+
+    /* ================= 6. ANALIZA DANYCH ================= */
+    function copyInvoiceFinal() {
+      const eng = computeEngine();
+      const val = fmtNumPlain(eng.invoiceAmount);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(() => showToast("Skopiowano kwotę na fakturę: " + val + " zł"));
+      } else {
+        showToast("Kwota na fakturę: " + val + " zł");
+      }
+    }
+
+    function renderSummaryPanel(eng) {
+      const rec = getCurrentPeriodData();
+      const alertTotal = eng.issues.length + eng.unassignedProcedures.length;
+
+      document.getElementById("summaryTopGrid").innerHTML = `
+        <div class="kpi-hero">
+          <div>
+            <div class="h-lbl">Kwota końcowa na fakturę (Ania) • ${escapeHtml(formatPeriodBadge(appState.currentPeriod))}</div>
+            <div class="h-val">${fmtPLN(eng.invoiceAmount)}</div>
+            <div class="h-desc">40% Nieprotetyczne (${fmtPLN(eng.comm40Total)}) + 45% Protetyczne po technice (${fmtPLN(eng.comm45Total)})</div>
+          </div>
+          <button type="button" class="btn-sm hero-copy-btn" onclick="copyInvoiceFinal()">Kopiuj kwotę (${fmtNumPlain(eng.invoiceAmount)})</button>
+        </div>
+
+        <div class="card section-card" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+          <div>
+            <div class="pm-lbl">KONTROLA I POTRĄCENIA</div>
+            <div class="big-num">${eng.patients.length} pacj. / ${rec.rows.length} zab.</div>
+            <div class="muted">Brutto FelgDent: <strong>${fmtPLN(eng.totalGross)}</strong> • Pośrednicy: <strong>-${fmtPLN(eng.totalInter)}</strong></div>
+            <div class="muted" style="margin-top:4px;">Koszty techniczne (odjęte od 45%): <strong>-${fmtPLN(eng.totalTech)}</strong></div>
+          </div>
+          <div>
+            ${alertTotal === 0
+              ? `<span class="tag tag-ok">Kontrola OK - brak uwag</span>`
+              : `<button type="button" class="btn-sm btn-danger" onclick="switchTab('kontrola')">Uwagi kontrolne (${alertTotal}) - sprawdź</button>`
+            }
+          </div>
+        </div>
+      `;
+
+      document.getElementById("summaryBottomGrid").innerHTML = `
+        <div class="card section-card pool-card-np" style="margin-bottom:0;">
+          <span class="tag tag-np">NIEPROTETYCZNE (40%)</span>
+          <div class="big-num">${fmtPLN(eng.comm40Total)}</div>
+          <div class="muted">Pula po odjęciu pośredników: <strong>${fmtPLN(eng.totalPool40)}</strong> × 40% = <strong>${fmtPLN(eng.comm40Total)}</strong></div>
+        </div>
+
+        <div class="card section-card pool-card-pr" style="margin-bottom:0;">
+          <span class="tag tag-pr">PROTETYCZNE (45%)</span>
+          <div class="big-num">${fmtPLN(eng.comm45Total)}</div>
+          <div class="muted">Pula po pośrednikach <strong>${fmtPLN(eng.totalPool45)}</strong> minus technika <strong>${fmtPLN(eng.totalTech)}</strong> = podstawa <strong>${fmtPLN(eng.netPool45)}</strong> × 45%</div>
+        </div>
+      `;
+    }
+
+    /* ================= CSV EXPORTS ================= */
+    function triggerCsvDownload(filename, rows) {
+      const csvStr = "\uFEFF" + rows.map((r) => r.map((c) => '"' + String(c === null || c === undefined ? "" : c).replace(/"/g, '""') + '"').join(";")).join("\n");
+      const blob = new Blob([csvStr], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -1775,78 +2180,60 @@
       URL.revokeObjectURL(url);
     }
 
-    function csvCell(v) {
-      return '"' + String(v === null || v === undefined ? "" : v).replace(/"/g, '""') + '"';
-    }
-
-    function exportFullSummaryCsv() {
-      const m = computeModel();
-      const lines = [];
-      lines.push(["Okres rozliczeniowy", state.period].map(csvCell).join(";"));
-      lines.push(["Tryb techniki", state.techMode === "patient" ? "Po pacjencie" : "Suma globalna"].map(csvCell).join(";"));
-      lines.push("");
-      lines.push(["PODSUMOWANIE DO FAKTURY", "Kwota (PLN)"].map(csvCell).join(";"));
-      lines.push(["Suma brutto z FelgDent", fmtPlainNum(m.totalGross)].map(csvCell).join(";"));
-      lines.push(["Potrącenie pośredników", fmtPlainNum(m.totalInter)].map(csvCell).join(";"));
-      lines.push(["Pula Nieprotetyczne (40%) po pośrednikach", fmtPlainNum(m.totalPool40)].map(csvCell).join(";"));
-      lines.push(["Prowizja Ani 40%", fmtPlainNum(m.comm40Total)].map(csvCell).join(";"));
-      lines.push(["Pula Protetyczne (45%) po pośrednikach", fmtPlainNum(m.totalPool45)].map(csvCell).join(";"));
-      lines.push(["Odjęte koszty techniczne", fmtPlainNum(m.activeTechTotal)].map(csvCell).join(";"));
-      lines.push(["Podstawa Protetyczne (45%) netto", fmtPlainNum(m.netPool45AfterTech)].map(csvCell).join(";"));
-      lines.push(["Prowizja Ani 45%", fmtPlainNum(m.comm45Total)].map(csvCell).join(";"));
-      lines.push(["KWOTA KOŃCOWA NA FAKTURĘ", fmtPlainNum(m.invoiceTotal)].map(csvCell).join(";"));
-      lines.push("");
-      lines.push(["Pacjent", "Liczba zabiegów", "Brutto", "Pośrednik %", "Potrącenie pośrednika", "Pula 40%", "Pula 45%", "Koszt tech.", "Prowizja Ani (40%)", "Prowizja Ani (45%)", "Razem Ania", "Opis techniki"].map(csvCell).join(";"));
-      m.patients.forEach((p) => {
-        lines.push([
-          p.name,
-          p.items.length,
-          fmtPlainNum(p.grossTotal),
-          p.meta.interPct + "%",
-          fmtPlainNum(p.interDeduction),
-          fmtPlainNum(p.pool40),
-          fmtPlainNum(p.pool45),
-          fmtPlainNum(p.techApplied),
-          fmtPlainNum(p.comm40),
-          fmtPlainNum(p.comm45Patient),
-          fmtPlainNum(p.aniaPatientTotal),
-          p.meta.techNote
-        ].map(csvCell).join(";"));
+    function exportSummaryCsv() {
+      const eng = computeEngine();
+      const rows = [
+        ["Okres", formatPeriodBadge(appState.currentPeriod)],
+        ["Brutto FelgDent", fmtNumPlain(eng.totalGross)],
+        ["Potrącenia pośredników", fmtNumPlain(eng.totalInter)],
+        ["Pula Nieprotetyczne 40%", fmtNumPlain(eng.totalPool40)],
+        ["Prowizja 40%", fmtNumPlain(eng.comm40Total)],
+        ["Pula Protetyczne 45%", fmtNumPlain(eng.totalPool45)],
+        ["Koszty techniczne", fmtNumPlain(eng.totalTech)],
+        ["Podstawa Protetyczne 45% netto", fmtNumPlain(eng.netPool45)],
+        ["Prowizja 45%", fmtNumPlain(eng.comm45Total)],
+        ["KWOTA KOŃCOWA NA FAKTURĘ", fmtNumPlain(eng.invoiceAmount)],
+        [],
+        ["Pacjent", "Zabiegów", "Brutto", "Pośrednik %", "Potrącenie pośr.", "Pula 40%", "Pula 45%", "Koszt tech.", "Prowizja 40%", "Prowizja 45%", "Razem"]
+      ];
+      eng.patients.forEach((p) => {
+        rows.push([
+          p.name, p.items.length, fmtNumPlain(p.gross), p.interPct + "%", fmtNumPlain(p.interCut),
+          fmtNumPlain(p.pool40), fmtNumPlain(p.pool45), fmtNumPlain(p.appliedTech),
+          fmtNumPlain(p.comm40), fmtNumPlain(p.comm45), fmtNumPlain(p.totalComm)
+        ]);
       });
-      downloadCsv("USZAKI-rozliczenie.csv", lines);
-      showToast("Wyeksportowano pełne rozliczenie (CSV).");
+      triggerCsvDownload("PS-FLOW-USZAKI-" + appState.currentPeriod + "-rozliczenie.csv", rows);
+      showToast("Wyeksportowano CSV rozliczenia.");
     }
 
-    function exportTechTableCsv() {
-      const m = computeModel();
-      const lines = [];
-      lines.push(["Tabela kosztów technicznych", state.period].map(csvCell).join(";"));
-      lines.push("");
-      if (state.techMode === "global") {
-        lines.push(["Pozycja", "Kwota (PLN)"].map(csvCell).join(";"));
-        lines.push(["Łączny koszt techniczny miesiąca (tryb globalny)", fmtPlainNum(m.activeTechTotal)].map(csvCell).join(";"));
+    function exportTechCsv() {
+      const rec = getCurrentPeriodData();
+      const eng = computeEngine();
+      const rows = [["Okres", formatPeriodBadge(appState.currentPeriod)], []];
+      if (rec.techMode === "global") {
+        rows.push(["Pozycja", "Kwota"]);
+        rows.push(["Łączny koszt techniczny (tryb globalny)", fmtNumPlain(eng.totalTech)]);
       } else {
-        lines.push(["Pacjent", "Koszt techniczny (PLN)", "Opis / Prace protetyczne", "Pula protetyczna 45% (kontrola)"].map(csvCell).join(";"));
-        let sum = 0;
-        m.patients.filter((p) => p.techApplied > 0).forEach((p) => {
-          sum = round2(sum + p.techApplied);
-          lines.push([p.name, fmtPlainNum(p.techApplied), p.meta.techNote, fmtPlainNum(p.pool45)].map(csvCell).join(";"));
+        rows.push(["Pacjent", "Opis", "Ilość", "Kwota", "Status"]);
+        eng.techItemAudits.forEach((a) => {
+          rows.push([a.item.patient, a.item.desc, a.item.qty || 1, fmtNumPlain(a.amount), a.item.status]);
         });
-        lines.push(["SUMA KOSZTÓW TECHNICZNYCH", fmtPlainNum(sum), "", ""].map(csvCell).join(";"));
+        rows.push(["SUMA", "", "", fmtNumPlain(eng.totalTech), ""]);
       }
-      downloadCsv("USZAKI-tabela-techniczna-dla-Adama.csv", lines);
-      showToast("Wyeksportowano tabelę techniczną (CSV).");
+      triggerCsvDownload("PS-FLOW-USZAKI-" + appState.currentPeriod + "-technika.csv", rows);
+      showToast("Wyeksportowano CSV kosztów technicznych.");
     }
 
     function renderAll() {
-      const m = computeModel();
-      renderKPIs(m);
-      renderTechBar();
-      renderBanners(m);
-      renderPatientsView();
-      populateManualProcSelect();
-      renderFlatTable();
-      renderCatalog();
+      const eng = computeEngine();
+      renderNavigationAndApproval(eng);
+      renderCatalogPanel(eng);
+      renderImportPanel(eng);
+      renderPatientsPanel(eng);
+      renderTechPanel(eng);
+      renderControlPanel(eng);
+      renderSummaryPanel(eng);
     }
 
     applyTheme();
