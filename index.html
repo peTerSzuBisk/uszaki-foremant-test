@@ -691,10 +691,10 @@
             <circle cx="12" cy="7" r="4"></circle>
           </svg>
           <span style="font-size:12px; font-weight:800; color:var(--muted);">Użytkownik:</span>
-          <select id="userSelect" onchange="handleUserChange(this.value)" aria-label="Wybierz użytkownika i motyw">
-            <option value="marta">Marta (Motyw Marta)</option>
-            <option value="ania">Ania (Motyw Ania)</option>
-            <option value="peter">Peter (Szlachetna szałwia)</option>
+          <select id="userSelect" onchange="handleUserChange(this.value)" aria-label="Wybierz użytkownika">
+            <option value="marta">Marta</option>
+            <option value="ania">Anna</option>
+            <option value="peter">PeTer</option>
           </select>
         </div>
 
@@ -982,7 +982,7 @@
   <div class="toast" id="toastEl"></div>
 
   <script>
-    const STORAGE_KEY = "ps_flow_uszaki_v11_state";
+    const STORAGE_KEY = "ps_flow_uszaki_v12_state";
 
     const DEFAULT_CATALOG = [{"name": "Badanie stomatologiczne (Dental check-up)", "rate": 0.4}, {"name": "konsultacja", "rate": 0.4}, {"name": "Zdjęcie panoramiczne (Panoramic X-Ray)", "rate": 0.4}, {"name": "Tomografia Komputerowa (Częściowa) Computer Tomography (Partial)", "rate": 0.4}, {"name": "Tomografia Komputerowa (mała) Computer Tomography (small)", "rate": 0.4}, {"name": "Znieczulenie komputerowe (Computer anaesthesia)", "rate": 0.4}, {"name": "Wypełnienie kompozytowe duże-komputerowe znieczulenie, usuniecie prochnicy,opracowanie ubytku, odtworzenie ksztaltu,koloru i funkcji zęba(Large composite restoration - computer-assisted anesthesia, caries removal, cavity preparation, restoration of the tooth's shape, color, and function.)", "rate": 0.4}, {"name": "Wypełnienie kompozytowe średnie -komputerowe znieczulenie, usuniecie prochnicy,opracowanie ubytku, odtworzenie ksztaltu,koloru i funkcji zęba(composite restoration)", "rate": 0.4}, {"name": "Leczenie kanałowe pod mikroskopem 1 kanał (Root canal treatment 1 canal)", "rate": 0.4}, {"name": "Leczenie kanałowe 3 kanały (Molar root canal treatment 3 canals)", "rate": 0.4}, {"name": "Leczenie kanałowe 4 kanały (Root canal treatment 4 canals)", "rate": 0.4}, {"name": "Secondary root canal treatment of a molar tooth ,with microscope", "rate": 0.4}, {"name": "Wzmocnienie zeba wkladem z Włókna szklanego (Glass fiber post tooth reinforcement after root canal treatment)", "rate": 0.4}, {"name": "Korona Pełnoceramiczna/Licowka Ceramiczna (FULL CERAMIC CROWN / CERAMIC VENEER)", "rate": 0.45}, {"name": "Korona na implancie (łącznik tytanowy, korona pełnoceramiczna) - CROWN ON IMPLANT (TITANIUM ABUTMENT/ALL CERAMIC CROWN )", "rate": 0.45}, {"name": "Korona Tymczasowa dlugoczasowa na implancie plus lacznik tymczasowy ( LONG TERM TEMPORARY CROWN ON IMPLANT + TEMPORARY IMPLANT ABUTMENT)", "rate": 0.45}, {"name": "Korona/licowka tymczasowa laboratoryjna ( LONG TERM TEMPORARY CROWN/VENEER MADE BY DENTAL LOBARATORY)", "rate": 0.45}, {"name": "Korona tymczasowa ochronna wykonana w gabinecie (CHAIRSIDE TEMPORARY PROTECTION CROWN )", "rate": 0.45}, {"name": "Szyna relaksacyjna twardo-miękka (Relaxing Splint - mixed)", "rate": 0.45}, {"name": "Zdjęcie starej koron (Taking-off the old crowns)", "rate": 0.45}, {"name": "Odbudowa kompozytowa powierzchni okluzyjnej ( do prawidlowego zgryzu) OCCLUSAL SURFACE COMPOSITE RESTORATION", "rate": 0.45}];
 
@@ -1613,9 +1613,9 @@
       saveAppState();
       applyUserTheme();
       const labels = {
-        marta: "Marta (Motyw Marta)",
-        ania: "Ania (Motyw Ania)",
-        peter: "Peter (Szlachetna szałwia)"
+        marta: "Marta",
+        ania: "Anna",
+        peter: "PeTer"
       };
       showToast("Aktywny użytkownik: " + labels[userKey]);
     }
