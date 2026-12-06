@@ -228,8 +228,8 @@
 
     .workflow-nav {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 7px;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
       margin-bottom: 14px;
     }
     .wf-tab {
@@ -856,6 +856,14 @@
         <span class="wf-tab-title">Historia</span>
         <span class="wf-badge" id="badge-historia">Archiwum (0)</span>
       </button>
+          <button type="button" class="wf-tab" data-tab="wyczysc" onclick="switchTab('wyczysc')">
+        <span class="wf-tab-header">
+          <span class="wf-step-num">KROK 8</span>
+          <span class="wf-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg></span>
+        </span>
+        <span class="wf-tab-title">Wyczyść bieżące rozliczenie</span>
+        <span class="wf-badge pending" id="badge-wyczysc">Reset</span>
+      </button>
     </nav>
 
     <div class="tab-approval-bar" id="tabApprovalBar">
@@ -1124,12 +1132,30 @@
         <div id="historyDetailContainer"></div>
       </div>
     </section>
+
+    <!-- 8. WYCZYŚĆ BIEŻĄCE ROZLICZENIE -->
+    <section class="panel" id="tab-wyczysc">
+      <div class="card section-card">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
+          <span class="wf-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg></span>
+          <div>
+            <h2 style="margin:0;">Wyczyść bieżące rozliczenie</h2>
+            <p class="muted">Czyści zaimportowane pozycje, przypisania pośredników, koszty techniczne i zatwierdzenia dla bieżącego okresu oraz kliniki. Zapisane wpisy w Kroku 7 (Historia) pozostają nienaruszone.</p>
+          </div>
+        </div>
+        <div id="clearStepSummaryBox" style="padding:12px 14px; border-radius:11px; background:var(--surface-2); border:1px solid var(--border); margin-bottom:14px; font-size:13px;"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="btn-danger" onclick="clearCurrentPeriodData()">Wyczyść bieżące rozliczenie</button>
+          <button type="button" onclick="switchTab('import')">Wróć do Kroku 2 (Import danych)</button>
+        </div>
+      </div>
+    </section>
   </div>
 
   <div class="toast" id="toastEl"></div>
 
   <script>
-    const STORAGE_KEY = "ps_flow_uszaki_v18_state";
+    const STORAGE_KEY = "ps_flow_uszaki_v19_state";
 
     const DEFAULT_CATALOG = [{"name": "Badanie stomatologiczne (Dental check-up)", "rate": 0.4}, {"name": "konsultacja", "rate": 0.4}, {"name": "Zdjęcie panoramiczne (Panoramic X-Ray)", "rate": 0.4}, {"name": "Tomografia Komputerowa (Częściowa) Computer Tomography (Partial)", "rate": 0.4}, {"name": "Tomografia Komputerowa (mała) Computer Tomography (small)", "rate": 0.4}, {"name": "Znieczulenie komputerowe (Computer anaesthesia)", "rate": 0.4}, {"name": "Wypełnienie kompozytowe duże-komputerowe znieczulenie, usuniecie prochnicy,opracowanie ubytku, odtworzenie ksztaltu,koloru i funkcji zęba(Large composite restoration - computer-assisted anesthesia, caries removal, cavity preparation, restoration of the tooth's shape, color, and function.)", "rate": 0.4}, {"name": "Wypełnienie kompozytowe średnie -komputerowe znieczulenie, usuniecie prochnicy,opracowanie ubytku, odtworzenie ksztaltu,koloru i funkcji zęba(composite restoration)", "rate": 0.4}, {"name": "Leczenie kanałowe pod mikroskopem 1 kanał (Root canal treatment 1 canal)", "rate": 0.4}, {"name": "Leczenie kanałowe 3 kanały (Molar root canal treatment 3 canals)", "rate": 0.4}, {"name": "Leczenie kanałowe 4 kanały (Root canal treatment 4 canals)", "rate": 0.4}, {"name": "Secondary root canal treatment of a molar tooth ,with microscope", "rate": 0.4}, {"name": "Wzmocnienie zeba wkladem z Włókna szklanego (Glass fiber post tooth reinforcement after root canal treatment)", "rate": 0.4}, {"name": "Korona Pełnoceramiczna/Licowka Ceramiczna (FULL CERAMIC CROWN / CERAMIC VENEER)", "rate": 0.45}, {"name": "Korona na implancie (łącznik tytanowy, korona pełnoceramiczna) - CROWN ON IMPLANT (TITANIUM ABUTMENT/ALL CERAMIC CROWN )", "rate": 0.45}, {"name": "Korona Tymczasowa dlugoczasowa na implancie plus lacznik tymczasowy ( LONG TERM TEMPORARY CROWN ON IMPLANT + TEMPORARY IMPLANT ABUTMENT)", "rate": 0.45}, {"name": "Korona/licowka tymczasowa laboratoryjna ( LONG TERM TEMPORARY CROWN/VENEER MADE BY DENTAL LOBARATORY)", "rate": 0.45}, {"name": "Korona tymczasowa ochronna wykonana w gabinecie (CHAIRSIDE TEMPORARY PROTECTION CROWN )", "rate": 0.45}, {"name": "Szyna relaksacyjna twardo-miękka (Relaxing Splint - mixed)", "rate": 0.45}, {"name": "Zdjęcie starej koron (Taking-off the old crowns)", "rate": 0.45}, {"name": "Odbudowa kompozytowa powierzchni okluzyjnej ( do prawidlowego zgryzu) OCCLUSAL SURFACE COMPOSITE RESTORATION", "rate": 0.45}];
 
@@ -1159,7 +1185,8 @@
       technika: "Koszty techniczne",
       kontrola: "Kontrola",
       analiza: "Analiza danych & Wyliczenia",
-      historia: "Historia"
+      historia: "Historia",
+      wyczysc: "Wyczyść bieżące rozliczenie"
     };
 
     function cloneVal(v) {
@@ -1970,6 +1997,11 @@
           badge.textContent = "Zapisane (" + appState.history.length + ")";
           return;
         }
+        if (key === "wyczysc") {
+          badge.className = "wf-badge pending";
+          badge.textContent = rec.rows.length > 0 ? ("Pozycji: " + rec.rows.length) : "Puste";
+          return;
+        }
 
         const appVal = rec.approvedTabs ? rec.approvedTabs[key] : false;
         const isApproved = Boolean(appVal);
@@ -1994,7 +2026,7 @@
 
       const cur = appState.activeTab;
       const bar = document.getElementById("tabApprovalBar");
-      if (cur === "historia") {
+      if (cur === "historia" || cur === "wyczysc") {
         bar.style.display = "none";
         return;
       }
@@ -3782,6 +3814,21 @@
       renderControlPanel(eng);
       renderSummaryPanel(eng);
       renderHistoryPanel();
+      renderClearStepPanel(eng);
+    }
+
+    function renderClearStepPanel(eng) {
+      const box = document.getElementById("clearStepSummaryBox");
+      if (!box) return;
+      const curEng = eng || computeEngine();
+      const rec = getCurrentPeriodData();
+      const clinic = (rec.clinicName || "").trim() || "Brak nazwy kliniki";
+      box.innerHTML =
+        "Aktywny okres: <strong>" + escapeHtml(formatPeriodBadge(appState.currentPeriod)) + "</strong> • " +
+        "Klinika: <strong>" + escapeHtml(clinic) + "</strong> • " +
+        "Pozycji: <strong>" + rec.rows.length + "</strong> • " +
+        "Pacjentów: <strong>" + curEng.patients.length + "</strong> • " +
+        "Kwota na fakturę: <strong>" + fmtPLN(curEng.invoiceAmount) + "</strong>";
     }
 
     applyUserTheme();
