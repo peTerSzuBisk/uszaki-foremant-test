@@ -679,6 +679,25 @@
       border: 1px solid rgba(255, 255, 255, 0.45);
       margin-bottom: 6px;
     }
+      .bulk-control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .issue-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -982,7 +1001,7 @@
   <div class="toast" id="toastEl"></div>
 
   <script>
-    const STORAGE_KEY = "ps_flow_uszaki_v12_state";
+    const STORAGE_KEY = "ps_flow_uszaki_v13_state";
 
     const DEFAULT_CATALOG = [{"name": "Badanie stomatologiczne (Dental check-up)", "rate": 0.4}, {"name": "konsultacja", "rate": 0.4}, {"name": "Zdjęcie panoramiczne (Panoramic X-Ray)", "rate": 0.4}, {"name": "Tomografia Komputerowa (Częściowa) Computer Tomography (Partial)", "rate": 0.4}, {"name": "Tomografia Komputerowa (mała) Computer Tomography (small)", "rate": 0.4}, {"name": "Znieczulenie komputerowe (Computer anaesthesia)", "rate": 0.4}, {"name": "Wypełnienie kompozytowe duże-komputerowe znieczulenie, usuniecie prochnicy,opracowanie ubytku, odtworzenie ksztaltu,koloru i funkcji zęba(Large composite restoration - computer-assisted anesthesia, caries removal, cavity preparation, restoration of the tooth's shape, color, and function.)", "rate": 0.4}, {"name": "Wypełnienie kompozytowe średnie -komputerowe znieczulenie, usuniecie prochnicy,opracowanie ubytku, odtworzenie ksztaltu,koloru i funkcji zęba(composite restoration)", "rate": 0.4}, {"name": "Leczenie kanałowe pod mikroskopem 1 kanał (Root canal treatment 1 canal)", "rate": 0.4}, {"name": "Leczenie kanałowe 3 kanały (Molar root canal treatment 3 canals)", "rate": 0.4}, {"name": "Leczenie kanałowe 4 kanały (Root canal treatment 4 canals)", "rate": 0.4}, {"name": "Secondary root canal treatment of a molar tooth ,with microscope", "rate": 0.4}, {"name": "Wzmocnienie zeba wkladem z Włókna szklanego (Glass fiber post tooth reinforcement after root canal treatment)", "rate": 0.4}, {"name": "Korona Pełnoceramiczna/Licowka Ceramiczna (FULL CERAMIC CROWN / CERAMIC VENEER)", "rate": 0.45}, {"name": "Korona na implancie (łącznik tytanowy, korona pełnoceramiczna) - CROWN ON IMPLANT (TITANIUM ABUTMENT/ALL CERAMIC CROWN )", "rate": 0.45}, {"name": "Korona Tymczasowa dlugoczasowa na implancie plus lacznik tymczasowy ( LONG TERM TEMPORARY CROWN ON IMPLANT + TEMPORARY IMPLANT ABUTMENT)", "rate": 0.45}, {"name": "Korona/licowka tymczasowa laboratoryjna ( LONG TERM TEMPORARY CROWN/VENEER MADE BY DENTAL LOBARATORY)", "rate": 0.45}, {"name": "Korona tymczasowa ochronna wykonana w gabinecie (CHAIRSIDE TEMPORARY PROTECTION CROWN )", "rate": 0.45}, {"name": "Szyna relaksacyjna twardo-miękka (Relaxing Splint - mixed)", "rate": 0.45}, {"name": "Zdjęcie starej koron (Taking-off the old crowns)", "rate": 0.45}, {"name": "Odbudowa kompozytowa powierzchni okluzyjnej ( do prawidlowego zgryzu) OCCLUSAL SURFACE COMPOSITE RESTORATION", "rate": 0.45}];
 
@@ -2767,6 +2786,47 @@
       renderAll();
     }
 
+        function toggleIssueSelection(issueId, checked) {
+      if (!window.__selectedIssues) window.__selectedIssues = new Set();
+      if (checked) window.__selectedIssues.add(issueId);
+      else window.__selectedIssues.delete(issueId);
+      updateBulkSelectionCount();
+    }
+
+    function selectAllControlIssues(checked) {
+      if (!window.__selectedIssues) window.__selectedIssues = new Set();
+      window.__selectedIssues.clear();
+      if (checked) {
+        (window.__controlNotes || []).forEach((n) => window.__selectedIssues.add(n.id));
+      }
+      renderControlPanel(computeEngine());
+    }
+
+    function updateBulkSelectionCount() {
+      const cntEl = document.getElementById("selectedIssuesCount");
+      if (cntEl) {
+        const c = (window.__selectedIssues || new Set()).size;
+        cntEl.textContent = String(c);
+      }
+    }
+
+    function applyBulkIssueDecision(decision) {
+      const sel = window.__selectedIssues || new Set();
+      if (!sel.size) {
+        showToast("Najpierw zaznacz przynajmniej jedną pozycję.");
+        return;
+      }
+      const rec = getCurrentPeriodData();
+      sel.forEach((id) => {
+        if (decision === "reset") delete rec.issueDecisions[id];
+        else rec.issueDecisions[id] = decision;
+      });
+      sel.clear();
+      saveAppState();
+      renderAll();
+      showToast(decision === "accepted" ? "Zaakceptowano zaznaczone pozycje." : "Odrzucono zaznaczone pozycje.");
+    }
+
     function renderControlPanel(eng) {
       const curEng = eng || computeEngine();
       const rec = getCurrentPeriodData();
@@ -2786,6 +2846,12 @@
 
       curEng.issues.forEach((iss) => allNotes.push(iss));
       window.__controlNotes = allNotes;
+      if (!window.__selectedIssues) window.__selectedIssues = new Set();
+
+      const validIds = new Set(allNotes.map((x) => x.id));
+      Array.from(window.__selectedIssues).forEach((id) => {
+        if (!validIds.has(id)) window.__selectedIssues.delete(id);
+      });
 
       if (!allNotes.length) {
         box.innerHTML = `
@@ -2796,19 +2862,42 @@
         return;
       }
 
-      box.innerHTML = allNotes.map((n, idx) => {
+      const allChecked = allNotes.length > 0 && allNotes.every((n) => window.__selectedIssues.has(n.id));
+
+      const bulkBarHtml = `
+        <div class="bulk-control-bar">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+            <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:800; cursor:pointer;">
+              <input type="checkbox" class="issue-check" ${allChecked ? "checked" : ""} onchange="selectAllControlIssues(this.checked)" />
+              <span>Zaznacz wszystkie</span>
+            </label>
+            <span class="tag">Zaznaczono: <strong id="selectedIssuesCount">${window.__selectedIssues.size}</strong> / ${allNotes.length}</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button type="button" class="btn-sm btn-ok" onclick="applyBulkIssueDecision('accepted')">Akceptuj zaznaczone</button>
+            <button type="button" class="btn-sm btn-danger" onclick="applyBulkIssueDecision('rejected')">Odrzuć zaznaczone</button>
+            <button type="button" class="btn-sm" onclick="applyBulkIssueDecision('reset')">Cofnij zaznaczone</button>
+          </div>
+        </div>
+      `;
+
+      box.innerHTML = bulkBarHtml + allNotes.map((n, idx) => {
         const dec = rec.issueDecisions[n.id] || "";
+        const checked = window.__selectedIssues.has(n.id);
         const cls = dec === "accepted"
           ? "control-issue-item accepted-item"
           : (n.severity === "warn" ? "control-issue-item warn-item" : "control-issue-item");
 
         return `
           <div class="${cls}">
-            <div style="flex:1 1 280px;">
-              <span class="tag ${dec === "accepted" ? "tag-ok" : (n.severity === "warn" ? "tag-warn" : "tag-err")}">${escapeHtml(n.category)}</span>
-              ${dec === "accepted" ? `<span class="tag tag-ok">Zaakceptowane</span>` : ""}
-              ${dec === "rejected" ? `<span class="tag tag-err">Odrzucone</span>` : ""}
-              <div style="margin-top:6px; font-weight:700; font-size:13px;">${escapeHtml(n.message)}</div>
+            <div style="display:flex; align-items:flex-start; gap:10px; flex:1 1 280px;">
+              <input type="checkbox" class="issue-check" style="margin-top:2px;" ${checked ? "checked" : ""} onchange="onControlCheckIdx(${idx}, this.checked)" aria-label="Zaznacz pozycję kontrolną" />
+              <div>
+                <span class="tag ${dec === "accepted" ? "tag-ok" : (n.severity === "warn" ? "tag-warn" : "tag-err")}">${escapeHtml(n.category)}</span>
+                ${dec === "accepted" ? `<span class="tag tag-ok">Zaakceptowane</span>` : ""}
+                ${dec === "rejected" ? `<span class="tag tag-err">Odrzucone</span>` : ""}
+                <div style="margin-top:6px; font-weight:700; font-size:13px;">${escapeHtml(n.message)}</div>
+              </div>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
               <button type="button" class="btn-sm btn-ok" onclick="onControlDecideIdx(${idx}, 'accepted')">Akceptuj</button>
@@ -2819,6 +2908,11 @@
           </div>
         `;
       }).join("");
+    }
+
+    function onControlCheckIdx(idx, checked) {
+      const note = (window.__controlNotes || [])[idx];
+      if (note) toggleIssueSelection(note.id, checked);
     }
 
     function onControlDecideIdx(idx, dec) {
@@ -2847,7 +2941,7 @@
       }
     }
 
-        function renderSummaryPanel(eng) {
+            function renderSummaryPanel(eng) {
       const curEng = eng || computeEngine();
       const rec = getCurrentPeriodData();
       const alertTotal = curEng.issues.length + curEng.unassignedProcedures.length;
@@ -2859,15 +2953,15 @@
         return t === "technika" ? !rec.approvedTabs.technika : !rec.approvedTabs[t];
       });
 
-      const isAllReady = unapprovedTabs.length === 0 && alertTotal === 0;
-      const heroStateClass = isAllReady ? "status-green" : "status-red";
-      const statusIconSvg = isAllReady
+      const isAllApproved = unapprovedTabs.length === 0;
+      const heroStateClass = isAllApproved ? "status-green" : "status-red";
+      const statusIconSvg = isAllApproved
         ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#86efac" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`
         : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fecaca" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
 
-      const statusText = isAllReady
-        ? "Wszystko zatwierdzone - gotowe do faktury"
-        : ("Brak zatwierdzenia zakładek (" + unapprovedTabs.length + " z 5)" + (alertTotal > 0 ? " • uwagi: " + alertTotal : ""));
+      const statusText = isAllApproved
+        ? ("Kroki 1-5 zatwierdzone - gotowe do faktury" + (alertTotal > 0 ? " (uwagi: " + alertTotal + ")" : ""))
+        : ("Niezatwierdzone zakładki: " + unapprovedTabs.length + " z 5");
 
       const hintEl = document.getElementById("techApprovalExportHint");
       if (techApp) {
@@ -2880,7 +2974,7 @@
         <div class="kpi-hero ${heroStateClass}">
           <div>
             <div class="hero-status-pill">${statusIconSvg}<span>${escapeHtml(statusText)}</span></div>
-            <div class="h-lbl">Kwota końcowa na fakturę (Ania) • ${escapeHtml(formatPeriodBadge(appState.currentPeriod))}</div>
+            <div class="h-lbl">Kwota końcowa na fakturę • ${escapeHtml(formatPeriodBadge(appState.currentPeriod))}</div>
             <div class="h-val">${fmtPLN(curEng.invoiceAmount)}</div>
             <div class="h-desc">40% Nieprotetyczne (${fmtPLN(curEng.comm40Total)}) + 45% Protetyczne po technice (${fmtPLN(curEng.comm45Total)})</div>
           </div>
