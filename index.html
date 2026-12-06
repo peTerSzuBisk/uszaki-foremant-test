@@ -727,6 +727,39 @@
       color: var(--text);
       white-space: nowrap;
     }
+      .wf-tab-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .wf-step-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-2);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .wf-tab:hover .wf-step-icon {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .wf-tab.active .wf-step-icon {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+    .wf-step-icon svg {
+      width: 20px;
+      height: 20px;
+    }
   </style>
 </head>
 <body>
@@ -768,37 +801,58 @@
 
     <nav class="workflow-nav" id="workflowNav">
       <button type="button" class="wf-tab active" data-tab="slownik" onclick="switchTab('slownik')">
-        <span class="wf-step-num">KROK 1</span>
+        <span class="wf-tab-header">
+          <span class="wf-step-num">KROK 1</span>
+          <span class="wf-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-13"/><path d="M4.5 12c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"/></svg></span>
+        </span>
         <span class="wf-tab-title">Baza procedur</span>
         <span class="wf-badge pending" id="badge-slownik">Do zatwierdzenia</span>
       </button>
       <button type="button" class="wf-tab" data-tab="import" onclick="switchTab('import')">
-        <span class="wf-step-num">KROK 2</span>
+        <span class="wf-tab-header">
+          <span class="wf-step-num">KROK 2</span>
+          <span class="wf-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4 16.5v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+        </span>
         <span class="wf-tab-title">Import danych</span>
         <span class="wf-badge pending" id="badge-import">Do zatwierdzenia</span>
       </button>
       <button type="button" class="wf-tab" data-tab="pacjenci" onclick="switchTab('pacjenci')">
-        <span class="wf-step-num">KROK 3</span>
+        <span class="wf-tab-header">
+          <span class="wf-step-num">KROK 3</span>
+          <span class="wf-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><path d="M16.5 9.5l2 2 3-3"/><path d="M16.5 15.5h5"/></svg></span>
+        </span>
         <span class="wf-tab-title">Analiza &amp; pośrednik</span>
         <span class="wf-badge pending" id="badge-pacjenci">Do zatwierdzenia</span>
       </button>
       <button type="button" class="wf-tab" data-tab="technika" onclick="switchTab('technika')">
-        <span class="wf-step-num">KROK 4</span>
+        <span class="wf-tab-header">
+          <span class="wf-step-num">KROK 4</span>
+          <span class="wf-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+        </span>
         <span class="wf-tab-title">Koszty techniczne</span>
         <span class="wf-badge pending" id="badge-technika">Do zatwierdzenia</span>
       </button>
       <button type="button" class="wf-tab" data-tab="kontrola" onclick="switchTab('kontrola')">
-        <span class="wf-step-num">KROK 5</span>
+        <span class="wf-tab-header">
+          <span class="wf-step-num">KROK 5</span>
+          <span class="wf-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3.2v5.6c0 4.9-3.2 9.1-7.5 10.4-4.3-1.3-7.5-5.5-7.5-10.4V6.2L12 3z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        </span>
         <span class="wf-tab-title">Kontrola</span>
         <span class="wf-badge pending" id="badge-kontrola">Do zatwierdzenia</span>
       </button>
       <button type="button" class="wf-tab" data-tab="analiza" onclick="switchTab('analiza')">
-        <span class="wf-step-num">KROK 6</span>
+        <span class="wf-tab-header">
+          <span class="wf-step-num">KROK 6</span>
+          <span class="wf-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7.5h8"/><path d="M8 12h3"/><path d="M14 12h2"/><path d="M8 16h3"/><path d="M14 16h2"/></svg></span>
+        </span>
         <span class="wf-tab-title">Analiza danych &amp; Wyliczenia</span>
         <span class="wf-badge pending" id="badge-analiza">Do zatwierdzenia</span>
       </button>
       <button type="button" class="wf-tab" data-tab="historia" onclick="switchTab('historia')">
-        <span class="wf-step-num">KROK 7</span>
+        <span class="wf-tab-header">
+          <span class="wf-step-num">KROK 7</span>
+          <span class="wf-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.2-5.7"/><path d="M3.5 4.5v4h4"/><path d="M12 7.5v5l3.2 2"/></svg></span>
+        </span>
         <span class="wf-tab-title">Historia</span>
         <span class="wf-badge" id="badge-historia">Archiwum (0)</span>
       </button>
@@ -1075,7 +1129,7 @@
   <div class="toast" id="toastEl"></div>
 
   <script>
-    const STORAGE_KEY = "ps_flow_uszaki_v17_state";
+    const STORAGE_KEY = "ps_flow_uszaki_v18_state";
 
     const DEFAULT_CATALOG = [{"name": "Badanie stomatologiczne (Dental check-up)", "rate": 0.4}, {"name": "konsultacja", "rate": 0.4}, {"name": "Zdjęcie panoramiczne (Panoramic X-Ray)", "rate": 0.4}, {"name": "Tomografia Komputerowa (Częściowa) Computer Tomography (Partial)", "rate": 0.4}, {"name": "Tomografia Komputerowa (mała) Computer Tomography (small)", "rate": 0.4}, {"name": "Znieczulenie komputerowe (Computer anaesthesia)", "rate": 0.4}, {"name": "Wypełnienie kompozytowe duże-komputerowe znieczulenie, usuniecie prochnicy,opracowanie ubytku, odtworzenie ksztaltu,koloru i funkcji zęba(Large composite restoration - computer-assisted anesthesia, caries removal, cavity preparation, restoration of the tooth's shape, color, and function.)", "rate": 0.4}, {"name": "Wypełnienie kompozytowe średnie -komputerowe znieczulenie, usuniecie prochnicy,opracowanie ubytku, odtworzenie ksztaltu,koloru i funkcji zęba(composite restoration)", "rate": 0.4}, {"name": "Leczenie kanałowe pod mikroskopem 1 kanał (Root canal treatment 1 canal)", "rate": 0.4}, {"name": "Leczenie kanałowe 3 kanały (Molar root canal treatment 3 canals)", "rate": 0.4}, {"name": "Leczenie kanałowe 4 kanały (Root canal treatment 4 canals)", "rate": 0.4}, {"name": "Secondary root canal treatment of a molar tooth ,with microscope", "rate": 0.4}, {"name": "Wzmocnienie zeba wkladem z Włókna szklanego (Glass fiber post tooth reinforcement after root canal treatment)", "rate": 0.4}, {"name": "Korona Pełnoceramiczna/Licowka Ceramiczna (FULL CERAMIC CROWN / CERAMIC VENEER)", "rate": 0.45}, {"name": "Korona na implancie (łącznik tytanowy, korona pełnoceramiczna) - CROWN ON IMPLANT (TITANIUM ABUTMENT/ALL CERAMIC CROWN )", "rate": 0.45}, {"name": "Korona Tymczasowa dlugoczasowa na implancie plus lacznik tymczasowy ( LONG TERM TEMPORARY CROWN ON IMPLANT + TEMPORARY IMPLANT ABUTMENT)", "rate": 0.45}, {"name": "Korona/licowka tymczasowa laboratoryjna ( LONG TERM TEMPORARY CROWN/VENEER MADE BY DENTAL LOBARATORY)", "rate": 0.45}, {"name": "Korona tymczasowa ochronna wykonana w gabinecie (CHAIRSIDE TEMPORARY PROTECTION CROWN )", "rate": 0.45}, {"name": "Szyna relaksacyjna twardo-miękka (Relaxing Splint - mixed)", "rate": 0.45}, {"name": "Zdjęcie starej koron (Taking-off the old crowns)", "rate": 0.45}, {"name": "Odbudowa kompozytowa powierzchni okluzyjnej ( do prawidlowego zgryzu) OCCLUSAL SURFACE COMPOSITE RESTORATION", "rate": 0.45}];
 
