@@ -150,7 +150,7 @@
       min-height: 100vh;
     }
 
-    .wrap { max-width: 1280px; margin: 0 auto; }
+    .wrap { max-width: 1320px; margin: 0 auto; }
 
     .card {
       background: var(--surface);
@@ -179,7 +179,7 @@
       flex: 1 1 auto;
     }
 
-    .user-box {
+    .user-box, .period-box {
       display: inline-flex;
       align-items: center;
       gap: 7px;
@@ -189,28 +189,7 @@
       padding: 5px 10px;
       min-height: 38px;
     }
-    .user-box select {
-      border: none;
-      background: transparent;
-      color: var(--text);
-      font-weight: 700;
-      font-size: 13px;
-      padding: 2px 4px;
-      min-height: auto;
-      cursor: pointer;
-    }
-
-    .period-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 5px 10px;
-      min-height: 38px;
-    }
-    .period-box input[type="month"] {
+    .user-box select, .period-box input[type="month"] {
       border: none;
       background: transparent;
       color: var(--text);
@@ -249,16 +228,16 @@
 
     .workflow-nav {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 7px;
       margin-bottom: 14px;
     }
     .wf-tab {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 5px;
-      padding: 11px 12px;
+      gap: 4px;
+      padding: 10px 10px;
       border-radius: 13px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -275,15 +254,15 @@
       border-color: var(--primary);
       color: var(--primary-on);
     }
-    .wf-step-num { font-size: 11px; font-weight: 800; opacity: 0.85; }
-    .wf-tab-title { font-size: 12.5px; font-weight: 800; line-height: 1.25; }
+    .wf-step-num { font-size: 10.5px; font-weight: 800; opacity: 0.85; }
+    .wf-tab-title { font-size: 12px; font-weight: 800; line-height: 1.25; }
     .wf-badge {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 999px;
       background: var(--ok-bg);
       color: var(--ok-text);
@@ -380,6 +359,23 @@
     .tag-warn { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
     .tag-err { background: var(--err-bg); color: var(--err-text); border-color: var(--err-border); }
     .tag-ok { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
+
+    .clinic-banner-box {
+      padding: 14px 16px;
+      border-radius: 13px;
+      background: var(--surface-2);
+      border: 2px solid var(--primary);
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+    }
+    .clinic-banner-box.missing-clinic {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
 
     .filter-bar {
       display: flex;
@@ -556,6 +552,26 @@
       background: var(--surface-2);
     }
 
+    .bulk-control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .issue-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
     .control-issue-item {
       display: flex;
       flex-wrap: wrap;
@@ -603,6 +619,34 @@
       justify-content: space-between;
       gap: 10px;
     }
+    .kpi-hero.status-red {
+      background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
+      border: 2px solid #fca5a5;
+    }
+    .kpi-hero.status-green {
+      background: linear-gradient(135deg, #14532d 0%, #15803d 100%);
+      border: 2px solid #86efac;
+    }
+    .hero-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(0, 0, 0, 0.24);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      margin-bottom: 6px;
+    }
+    .hero-clinic-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 4px;
+      letter-spacing: -0.01em;
+    }
     .kpi-hero .h-lbl { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 800; color: var(--hero-sub); }
     .kpi-hero .h-val { font-size: 30px; font-weight: 900; color: #ffffff; letter-spacing: -0.02em; }
     .kpi-hero .h-desc { font-size: 13px; color: var(--hero-sub); }
@@ -646,8 +690,8 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    @media (max-width: 1060px) {
-      .workflow-nav { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 1120px) {
+      .workflow-nav { grid-template-columns: repeat(4, 1fr); }
       .summary-top-grid, .summary-bottom-grid, .tech-totals-bar { grid-template-columns: 1fr; }
       .p-metrics { grid-template-columns: 1fr 1fr; }
     }
@@ -657,46 +701,6 @@
       .wf-tab { padding: 9px 10px; min-height: 60px; }
       .kpi-hero .h-val { font-size: 24px; }
       .p-metrics { grid-template-columns: 1fr; }
-    }
-      .kpi-hero.status-red {
-      background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
-      border: 2px solid #fca5a5;
-    }
-    .kpi-hero.status-green {
-      background: linear-gradient(135deg, #14532d 0%, #15803d 100%);
-      border: 2px solid #86efac;
-    }
-    .hero-status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      background: rgba(0, 0, 0, 0.24);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      margin-bottom: 6px;
-    }
-      .bulk-control-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 11px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      margin-bottom: 12px;
-    }
-    .issue-check {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--primary);
-      cursor: pointer;
-      flex-shrink: 0;
     }
   </style>
 </head>
@@ -728,6 +732,8 @@
           <input type="month" id="periodMonthInput" value="2026-10" onchange="handlePeriodChange(this.value)" aria-label="Wybierz miesiąc i rok analizy" />
           <span id="periodLabelBadge" class="tag"></span>
         </div>
+
+        <span id="activeClinicHeaderTag" class="tag" style="display:none;"></span>
       </div>
 
       <div class="ps-flow-logo-img" aria-label="PS FLOW Systemy Zarządzania">
@@ -765,6 +771,11 @@
         <span class="wf-step-num">KROK 6</span>
         <span class="wf-tab-title">Analiza danych &amp; Wyliczenia</span>
         <span class="wf-badge pending" id="badge-analiza">Do zatwierdzenia</span>
+      </button>
+      <button type="button" class="wf-tab" data-tab="historia" onclick="switchTab('historia')">
+        <span class="wf-step-num">KROK 7</span>
+        <span class="wf-tab-title">Historia</span>
+        <span class="wf-badge" id="badge-historia">Archiwum (0)</span>
       </button>
     </nav>
 
@@ -841,16 +852,31 @@
     <!-- 2. IMPORT DANYCH -->
     <section class="panel" id="tab-import">
       <div class="card section-card">
-        <h2>Import danych bezpośrednio z systemu FelgDent (.xlsx / .csv)</h2>
+        <h2>Klinika i import danych z systemu FelgDent (.xlsx / .csv)</h2>
         <p class="muted" style="margin-bottom:12px;">
-          Wgraj plik Excel z FelgDent (kolumny: <em>Pacjent</em>, <em>Wykonany element</em>, <em>Kwota</em>) lub wklej wiersze bezpośrednio z arkusza. System automatycznie pomija puste linie i wiersz sumy na dole.
+          Na samym starcie wpisz lub wybierz klinikę, dla której robisz rozliczenie w wybranym miesiącu (Anna może wykonać kilka rozliczeń miesięcznie dla różnych klinik).
         </p>
+
+        <div class="clinic-banner-box" id="clinicBannerBox">
+          <label style="flex:2 1 260px; display:flex; flex-direction:column; gap:4px; font-size:12px; font-weight:800;">
+            Nazwa kliniki (wymagana do rozliczenia i zapisu w Historii)
+            <input type="text" id="clinicNameInput" list="clinicsDatalist" placeholder="Wpisz lub wybierz klinikę, np. Klinika Stomatologiczna XYZ" onchange="handleClinicNameChange(this.value)" oninput="handleClinicNameLive(this.value)" />
+            <datalist id="clinicsDatalist"></datalist>
+          </label>
+          <div style="flex:1 1 200px; display:flex; flex-direction:column; gap:4px;">
+            <span style="font-size:11.5px; font-weight:700; color:var(--muted);">Zapisane kliniki (szybki wybór):</span>
+            <select id="savedClinicsSelect" onchange="onSavedClinicSelect(this.value)">
+              <option value="">-- Wybierz z zapisanych klinik --</option>
+            </select>
+          </div>
+        </div>
+
         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
           <label class="file-btn primary" for="felgdentFileInput">Wgraj plik z FelgDent (.xlsx / .csv)</label>
           <input type="file" id="felgdentFileInput" accept=".xlsx,.csv,.txt" onchange="handleFelgdentImport(event)" />
           <button type="button" onclick="toggleImportPaste()">Wklej wiersze z Excela</button>
           <button type="button" onclick="loadSamplePeriodData()">Wczytaj dane testowe (14 pacjentów)</button>
-          <button type="button" class="btn-danger" onclick="clearCurrentPeriodData()">Wyczyść bieżący miesiąc</button>
+          <button type="button" class="btn-danger" onclick="clearCurrentPeriodData()">Wyczyść bieżące rozliczenie</button>
         </div>
 
         <div id="importPastePanel" style="display:none; margin-bottom:12px;">
@@ -971,7 +997,7 @@
       <div class="card section-card">
         <h2>Pełna kontrola spójności danych i rozbieżności</h2>
         <p class="muted" style="margin-bottom:12px;">
-          Dla każdego wpisu możesz wykonać akcję: <strong>Akceptuj</strong>, <strong>Odrzuć</strong> lub <strong>Edytuj</strong> (przenosi do kroku 3 Analiza &amp; pośrednik).
+          Możesz zaznaczyć wiele pozycji naraz i kliknąć <strong>Akceptuj zaznaczone</strong> lub <strong>Odrzuć zaznaczone</strong>, albo użyć akcji pojedynczej przy wybranym wpisie.
         </p>
         <div id="controlIssuesContainer"></div>
       </div>
@@ -985,15 +1011,38 @@
       <div class="card section-card" style="margin-top:14px;">
         <div class="filter-bar" style="margin-bottom:0;">
           <div>
-            <h2 style="margin:0;">Eksport zestawienia i tabeli kosztów technicznych</h2>
-            <p class="muted" id="techApprovalExportHint">Pobierz rozliczenie do Excela lub PDF oraz wyeksportuj tabelę kosztów technicznych.</p>
+            <h2 style="margin:0;">Zapis w Historii oraz eksport zestawienia</h2>
+            <p class="muted" id="techApprovalExportHint">Zatwierdzenie zakładki Krok 6 zapisuje to rozliczenie w Kroku 7 (Historia) dla wybranej kliniki i daty.</p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             <button type="button" class="primary" onclick="exportSummaryExcel()">Eksport do Excela</button>
-            <button type="button" onclick="exportSummaryPdf()">Eksport do PDF</button>
             <button type="button" class="btn-ok" onclick="exportApprovedTechTable()">Eksport tabela koszty techniczne</button>
+            <button type="button" onclick="exportSummaryPdf()">Eksport do PDF</button>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- 7. HISTORIA -->
+    <section class="panel" id="tab-historia">
+      <div class="card section-card">
+        <div class="filter-bar">
+          <div>
+            <h2 style="margin:0;">Historia zatwierdzonych rozliczeń</h2>
+            <p class="muted">Wybierz datę (miesiąc i rok) oraz klinikę, aby wyświetlić zapisane podsumowanie z Kroku 6 wraz ze szczegółowym rozliczeniem po pacjencie.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <select id="historyMonthFilter" onchange="renderHistoryPanel()" aria-label="Filtruj historię po dacie">
+              <option value="all">Wszystkie daty</option>
+            </select>
+            <select id="historyClinicFilter" onchange="renderHistoryPanel()" aria-label="Filtruj historię po klinice">
+              <option value="all">Wszystkie kliniki</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="historyRecordsList" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;"></div>
+        <div id="historyDetailContainer"></div>
       </div>
     </section>
   </div>
@@ -1001,7 +1050,7 @@
   <div class="toast" id="toastEl"></div>
 
   <script>
-    const STORAGE_KEY = "ps_flow_uszaki_v13_state";
+    const STORAGE_KEY = "ps_flow_uszaki_v14_state";
 
     const DEFAULT_CATALOG = [{"name": "Badanie stomatologiczne (Dental check-up)", "rate": 0.4}, {"name": "konsultacja", "rate": 0.4}, {"name": "Zdjęcie panoramiczne (Panoramic X-Ray)", "rate": 0.4}, {"name": "Tomografia Komputerowa (Częściowa) Computer Tomography (Partial)", "rate": 0.4}, {"name": "Tomografia Komputerowa (mała) Computer Tomography (small)", "rate": 0.4}, {"name": "Znieczulenie komputerowe (Computer anaesthesia)", "rate": 0.4}, {"name": "Wypełnienie kompozytowe duże-komputerowe znieczulenie, usuniecie prochnicy,opracowanie ubytku, odtworzenie ksztaltu,koloru i funkcji zęba(Large composite restoration - computer-assisted anesthesia, caries removal, cavity preparation, restoration of the tooth's shape, color, and function.)", "rate": 0.4}, {"name": "Wypełnienie kompozytowe średnie -komputerowe znieczulenie, usuniecie prochnicy,opracowanie ubytku, odtworzenie ksztaltu,koloru i funkcji zęba(composite restoration)", "rate": 0.4}, {"name": "Leczenie kanałowe pod mikroskopem 1 kanał (Root canal treatment 1 canal)", "rate": 0.4}, {"name": "Leczenie kanałowe 3 kanały (Molar root canal treatment 3 canals)", "rate": 0.4}, {"name": "Leczenie kanałowe 4 kanały (Root canal treatment 4 canals)", "rate": 0.4}, {"name": "Secondary root canal treatment of a molar tooth ,with microscope", "rate": 0.4}, {"name": "Wzmocnienie zeba wkladem z Włókna szklanego (Glass fiber post tooth reinforcement after root canal treatment)", "rate": 0.4}, {"name": "Korona Pełnoceramiczna/Licowka Ceramiczna (FULL CERAMIC CROWN / CERAMIC VENEER)", "rate": 0.45}, {"name": "Korona na implancie (łącznik tytanowy, korona pełnoceramiczna) - CROWN ON IMPLANT (TITANIUM ABUTMENT/ALL CERAMIC CROWN )", "rate": 0.45}, {"name": "Korona Tymczasowa dlugoczasowa na implancie plus lacznik tymczasowy ( LONG TERM TEMPORARY CROWN ON IMPLANT + TEMPORARY IMPLANT ABUTMENT)", "rate": 0.45}, {"name": "Korona/licowka tymczasowa laboratoryjna ( LONG TERM TEMPORARY CROWN/VENEER MADE BY DENTAL LOBARATORY)", "rate": 0.45}, {"name": "Korona tymczasowa ochronna wykonana w gabinecie (CHAIRSIDE TEMPORARY PROTECTION CROWN )", "rate": 0.45}, {"name": "Szyna relaksacyjna twardo-miękka (Relaxing Splint - mixed)", "rate": 0.45}, {"name": "Zdjęcie starej koron (Taking-off the old crowns)", "rate": 0.45}, {"name": "Odbudowa kompozytowa powierzchni okluzyjnej ( do prawidlowego zgryzu) OCCLUSAL SURFACE COMPOSITE RESTORATION", "rate": 0.45}];
 
@@ -1030,7 +1079,8 @@
       pacjenci: "Analiza & pośrednik",
       technika: "Koszty techniczne",
       kontrola: "Kontrola",
-      analiza: "Analiza danych & Wyliczenia"
+      analiza: "Analiza danych & Wyliczenia",
+      historia: "Historia"
     };
 
     function cloneVal(v) {
@@ -1258,6 +1308,7 @@
 
     function createEmptyPeriodRecord() {
       return {
+        clinicName: "",
         rows: [],
         patientMeta: {},
         techMode: "patient",
@@ -1277,6 +1328,7 @@
 
     function createDemoPeriodRecord() {
       return {
+        clinicName: "Klinika Stomatologiczna Demo",
         rows: DEMO_ROWS.map((r, i) => ({
           id: "d-" + (i + 1),
           patient: r.patient,
@@ -1306,6 +1358,9 @@
         activeTab: "slownik",
         catalog: cloneVal(DEFAULT_CATALOG),
         intermediaries: cloneVal(DEFAULT_INTERMEDIARIES),
+        clinics: ["Klinika Stomatologiczna Demo"],
+        history: [],
+        selectedHistoryId: "",
         periods: {
           "2026-10": createDemoPeriodRecord()
         }
@@ -1323,6 +1378,8 @@
           user: ["marta", "ania", "peter"].includes(inferredUser) ? inferredUser : "marta",
           catalog: Array.isArray(parsed.catalog) && parsed.catalog.length ? parsed.catalog : base.catalog,
           intermediaries: Array.isArray(parsed.intermediaries) ? parsed.intermediaries : base.intermediaries,
+          clinics: Array.isArray(parsed.clinics) ? parsed.clinics : base.clinics,
+          history: Array.isArray(parsed.history) ? parsed.history : [],
           periods: parsed.periods && typeof parsed.periods === "object" ? parsed.periods : base.periods
         });
       } catch (e) {
@@ -1344,6 +1401,7 @@
       const rec = appState.periods[ym];
       if (!rec.approvedTabs) rec.approvedTabs = { slownik: false, import: false, pacjenci: false, technika: null, kontrola: false, analiza: false };
       if (!rec.issueDecisions) rec.issueDecisions = {};
+      if (typeof rec.clinicName !== "string") rec.clinicName = "";
       return rec;
     }
 
@@ -1651,6 +1709,49 @@
       showToast("Zmieniono okres analizy na: " + formatPeriodBadge(ym));
     }
 
+    function registerClinicName(rawName) {
+      const clean = String(rawName || "").trim();
+      if (!clean) return "";
+      if (!Array.isArray(appState.clinics)) appState.clinics = [];
+      if (!appState.clinics.some((c) => c.toLowerCase() === clean.toLowerCase())) {
+        appState.clinics.push(clean);
+      }
+      return clean;
+    }
+
+    function onSavedClinicSelect(val) {
+      if (val) handleClinicNameChange(val);
+    }
+
+    function handleClinicNameLive(val) {
+      const rec = getCurrentPeriodData();
+      rec.clinicName = String(val || "").trim();
+      saveAppState();
+      renderTopClinicTag();
+    }
+
+    function handleClinicNameChange(val) {
+      const clean = registerClinicName(val);
+      const rec = getCurrentPeriodData();
+      rec.clinicName = clean;
+      saveAppState();
+      renderAll();
+      if (clean) showToast("Ustawiono klinikę: " + clean);
+    }
+
+    function renderTopClinicTag() {
+      const rec = getCurrentPeriodData();
+      const tag = document.getElementById("activeClinicHeaderTag");
+      if (!tag) return;
+      if (rec.clinicName && rec.clinicName.trim()) {
+        tag.style.display = "inline-flex";
+        tag.className = "tag tag-ok";
+        tag.textContent = "Klinika: " + rec.clinicName.trim();
+      } else {
+        tag.style.display = "none";
+      }
+    }
+
     function switchTab(tabKey) {
       if (!TAB_TITLES[tabKey]) return;
       appState.activeTab = tabKey;
@@ -1668,6 +1769,53 @@
       renderAll();
     }
 
+    function saveSettlementToHistory(eng) {
+      const rec = getCurrentPeriodData();
+      const clinic = (rec.clinicName || "").trim();
+      if (!clinic) return;
+      registerClinicName(clinic);
+
+      const period = appState.currentPeriod || "2026-10";
+      const recordKey = period + "__" + clinic.toLowerCase();
+
+      const snapshot = {
+        id: recordKey,
+        savedAt: new Date().toLocaleString("pl-PL"),
+        period: period,
+        periodLabel: formatPeriodBadge(period),
+        clinicName: clinic,
+        techMode: rec.techMode,
+        totalGross: eng.totalGross,
+        totalInter: eng.totalInter,
+        totalPool40: eng.totalPool40,
+        comm40Total: eng.comm40Total,
+        totalPool45: eng.totalPool45,
+        totalTech: eng.totalTech,
+        netPool45: eng.netPool45,
+        comm45Total: eng.comm45Total,
+        invoiceAmount: eng.invoiceAmount,
+        rowsCount: rec.rows.length,
+        patients: eng.patients.map((p) => ({
+          name: p.name,
+          itemsCount: p.items.length,
+          gross: p.gross,
+          interPct: p.interPct,
+          interCut: p.interCut,
+          pool40: p.pool40,
+          pool45: p.pool45,
+          appliedTech: p.appliedTech,
+          comm40: p.comm40,
+          comm45: p.comm45,
+          totalComm: p.totalComm
+        }))
+      };
+
+      const idx = appState.history.findIndex((h) => h.id === recordKey);
+      if (idx >= 0) appState.history[idx] = snapshot;
+      else appState.history.unshift(snapshot);
+      appState.selectedHistoryId = snapshot.id;
+    }
+
     function approveCurrentTab() {
       const rec = getCurrentPeriodData();
       const eng = computeEngine();
@@ -1678,9 +1826,21 @@
         return;
       }
 
+      if (cur === "import" && !(rec.clinicName || "").trim()) {
+        showToast("Wpisz nazwę kliniki przed zatwierdzeniem zakładki Import danych.");
+        const inp = document.getElementById("clinicNameInput");
+        if (inp) inp.focus();
+        return;
+      }
+
       const unresolvedErrors = eng.issues.filter((i) => i.severity === "err" && rec.issueDecisions[i.id] !== "accepted");
       if (cur === "kontrola" && unresolvedErrors.length > 0) {
         showToast("Najpierw zaakceptuj lub odrzuć krytyczne rozbieżności na czerwono.");
+        return;
+      }
+
+      if (cur === "analiza" && !(rec.clinicName || "").trim()) {
+        showToast("Uzupełnij nazwę kliniki w Kroku 2 (Import danych), aby zapisać rozliczenie.");
         return;
       }
 
@@ -1688,6 +1848,14 @@
         rec.approvedTabs.technika = rec.techMode === "global" ? "global" : "patient";
       } else {
         rec.approvedTabs[cur] = true;
+      }
+
+      if (cur === "analiza") {
+        saveSettlementToHistory(eng);
+        saveAppState();
+        renderAll();
+        showToast("Zatwierdzono i zapisano w Kroku 7 (Historia) dla kliniki: " + rec.clinicName);
+        return;
       }
 
       saveAppState();
@@ -1707,8 +1875,10 @@
       const rec = getCurrentPeriodData();
       document.getElementById("periodMonthInput").value = appState.currentPeriod;
       document.getElementById("periodLabelBadge").textContent = formatPeriodBadge(appState.currentPeriod);
+      renderTopClinicTag();
 
       const unresolvedCount = eng.unassignedProcedures.length + eng.issues.filter((i) => !rec.issueDecisions[i.id]).length;
+      const missingClinic = !(rec.clinicName || "").trim();
 
       document.querySelectorAll(".wf-tab").forEach((btn) => {
         const key = btn.dataset.tab;
@@ -1716,12 +1886,21 @@
         document.getElementById("tab-" + key).classList.toggle("active", key === appState.activeTab);
 
         const badge = document.getElementById("badge-" + key);
+        if (key === "historia") {
+          badge.className = "wf-badge";
+          badge.textContent = "Zapisane (" + appState.history.length + ")";
+          return;
+        }
+
         const appVal = rec.approvedTabs ? rec.approvedTabs[key] : false;
         const isApproved = Boolean(appVal);
 
         if (key === "slownik" && eng.unassignedProcedures.length > 0) {
           badge.className = "wf-badge alert-b";
           badge.textContent = "Nowe (" + eng.unassignedProcedures.length + ")";
+        } else if (key === "import" && missingClinic) {
+          badge.className = "wf-badge alert-b";
+          badge.textContent = "Podaj klinikę";
         } else if (key === "kontrola" && unresolvedCount > 0) {
           badge.className = "wf-badge alert-b";
           badge.textContent = "Uwagi (" + unresolvedCount + ")";
@@ -1735,27 +1914,41 @@
       });
 
       const cur = appState.activeTab;
+      const bar = document.getElementById("tabApprovalBar");
+      if (cur === "historia") {
+        bar.style.display = "none";
+        return;
+      }
+      bar.style.display = "flex";
+
       const appVal = rec.approvedTabs ? rec.approvedTabs[cur] : false;
       const isApproved = Boolean(appVal);
-      const bar = document.getElementById("tabApprovalBar");
       const info = document.getElementById("tabApprovalInfo");
       const appBtn = document.getElementById("approveTabBtn");
       const appLabel = document.getElementById("approveTabLabel");
       const reopenBtn = document.getElementById("reopenTabBtn");
 
       const blockSlownik = cur === "slownik" && eng.unassignedProcedures.length > 0;
+      const blockImport = cur === "import" && missingClinic;
       const unresolvedErr = eng.issues.filter((i) => i.severity === "err" && rec.issueDecisions[i.id] !== "accepted");
       const blockKontrola = cur === "kontrola" && unresolvedErr.length > 0;
+      const blockAnaliza = cur === "analiza" && missingClinic;
 
       if (cur === "technika") {
         appLabel.textContent = rec.techMode === "global" ? "Zatwierdzam (Suma globalna)" : "Zatwierdzam (Kontrola po pacjencie)";
+      } else if (cur === "analiza") {
+        appLabel.textContent = "Zatwierdzam i zapisuję w Historii";
       } else {
         appLabel.textContent = "Zatwierdzam zakładkę";
       }
 
-      if (blockSlownik || blockKontrola) {
+      if (blockSlownik || blockImport || blockKontrola || blockAnaliza) {
         bar.className = "tab-approval-bar blocked";
-        info.innerHTML = `<span class="tag tag-err">BLOKADA</span> <span>${blockSlownik ? "Przypisz nowe procedury zaznaczone na czerwono, aby przejść dalej." : "Zaakceptuj lub odrzuć błędy krytyczne w zakładce Kontrola."}</span>`;
+        let blockMsg = "Uzupełnij wymagane dane, aby zatwierdzić krok.";
+        if (blockSlownik) blockMsg = "Przypisz nowe procedury zaznaczone na czerwono, aby przejść dalej.";
+        else if (blockImport || blockAnaliza) blockMsg = "Wpisz nazwę kliniki w Kroku 2 (Import danych), aby zatwierdzić.";
+        else if (blockKontrola) blockMsg = "Zaakceptuj lub odrzuć błędy krytyczne w zakładce Kontrola.";
+        info.innerHTML = `<span class="tag tag-err">BLOKADA</span> <span>${blockMsg}</span>`;
         appBtn.style.display = "inline-flex";
         appBtn.disabled = true;
         reopenBtn.style.display = "none";
@@ -1763,7 +1956,7 @@
         bar.className = "tab-approval-bar approved";
         const modeNote = cur === "technika"
           ? " • tryb: " + (appVal === "global" ? "Suma globalna" : "Kontrola po pacjencie")
-          : "";
+          : (cur === "analiza" ? " • zapisano w Historii" : "");
         info.innerHTML = `<span class="tag tag-ok">ZATWIERDZONA</span> <span>Zakładka „${escapeHtml(TAB_TITLES[cur])}” zatwierdzona${escapeHtml(modeNote)} (${escapeHtml(formatPeriodBadge(appState.currentPeriod))}).</span>`;
         appBtn.style.display = "none";
         reopenBtn.style.display = "inline-flex";
@@ -2115,12 +2308,16 @@
 
     function loadSamplePeriodData() {
       const ym = appState.currentPeriod || "2026-10";
-      appState.periods[ym] = createDemoPeriodRecord();
+      const prevClinic = (getCurrentPeriodData().clinicName || "").trim();
+      const demo = createDemoPeriodRecord();
+      if (prevClinic) demo.clinicName = prevClinic;
+      appState.periods[ym] = demo;
+      registerClinicName(demo.clinicName);
       expandedPatients.clear();
       editingPatientName = null;
       saveAppState();
       renderAll();
-      showToast("Załadowano przykładowy miesiąc (14 pacjentów, 46 zabiegów).");
+      showToast("Załadowano przykładowe dane (14 pacjentów, 46 zabiegów).");
     }
 
     function clearCurrentPeriodData() {
@@ -2130,7 +2327,7 @@
       editingPatientName = null;
       saveAppState();
       renderAll();
-      showToast("Wyczyszczono dane dla okresu " + formatPeriodBadge(ym));
+      showToast("Wyczyszczono bieżące rozliczenie.");
     }
 
     function deleteFelgdentRow(rowId) {
@@ -2143,10 +2340,31 @@
     function renderImportPanel(eng) {
       const curEng = eng || computeEngine();
       const rec = getCurrentPeriodData();
+      const clinicVal = rec.clinicName || "";
+      const cInp = document.getElementById("clinicNameInput");
+      if (cInp && document.activeElement !== cInp) cInp.value = clinicVal;
+
+      const cBox = document.getElementById("clinicBannerBox");
+      if (cBox) {
+        cBox.classList.toggle("missing-clinic", !clinicVal.trim());
+      }
+
+      const dList = document.getElementById("clinicsDatalist");
+      const sSel = document.getElementById("savedClinicsSelect");
+      const clinics = Array.isArray(appState.clinics) ? appState.clinics : [];
+      if (dList) {
+        dList.innerHTML = clinics.map((c) => `<option value="${escapeHtml(c)}"></option>`).join("");
+      }
+      if (sSel) {
+        sSel.innerHTML = `<option value="">-- Wybierz z zapisanych klinik --</option>` +
+          clinics.map((c) => `<option value="${escapeHtml(c)}" ${c === clinicVal ? "selected" : ""}>${escapeHtml(c)}</option>`).join("");
+      }
+
       const q = (document.getElementById("importFilterInput").value || "").toLowerCase().trim();
       const totalAmt = rec.rows.reduce((s, r) => s + round2(r.amount), 0);
 
       document.getElementById("importSummaryBox").innerHTML =
+        "Klinika: <strong>" + escapeHtml(clinicVal.trim() || "NIE WPISANO") + "</strong> • " +
         "Okres: <strong>" + escapeHtml(formatPeriodBadge(appState.currentPeriod)) + "</strong> • " +
         "Pozycji: <strong>" + rec.rows.length + "</strong> • " +
         "Pacjentów: <strong>" + curEng.patients.length + "</strong> • " +
@@ -2786,7 +3004,7 @@
       renderAll();
     }
 
-        function toggleIssueSelection(issueId, checked) {
+    function toggleIssueSelection(issueId, checked) {
       if (!window.__selectedIssues) window.__selectedIssues = new Set();
       if (checked) window.__selectedIssues.add(issueId);
       else window.__selectedIssues.delete(issueId);
@@ -2941,11 +3159,12 @@
       }
     }
 
-            function renderSummaryPanel(eng) {
+    function renderSummaryPanel(eng) {
       const curEng = eng || computeEngine();
       const rec = getCurrentPeriodData();
       const alertTotal = curEng.issues.length + curEng.unassignedProcedures.length;
       const techApp = rec.approvedTabs ? rec.approvedTabs.technika : null;
+      const clinicLabel = (rec.clinicName || "").trim() || "Nie podano nazwy kliniki (uzupełnij w Kroku 2)";
 
       const requiredTabs = ["slownik", "import", "pacjenci", "technika", "kontrola"];
       const unapprovedTabs = requiredTabs.filter((t) => {
@@ -2960,20 +3179,21 @@
         : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fecaca" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
 
       const statusText = isAllApproved
-        ? ("Kroki 1-5 zatwierdzone - gotowe do faktury" + (alertTotal > 0 ? " (uwagi: " + alertTotal + ")" : ""))
+        ? "Kroki 1-5 zatwierdzone - gotowe do faktury"
         : ("Niezatwierdzone zakładki: " + unapprovedTabs.length + " z 5");
 
       const hintEl = document.getElementById("techApprovalExportHint");
       if (techApp) {
-        hintEl.textContent = "Zatwierdzono w kroku 4 tryb: " + (techApp === "global" ? "Suma globalna" : "Kontrola po pacjencie") + ". Eksport tabeli kosztów technicznych gotowy.";
+        hintEl.textContent = "Zatwierdzono w kroku 4 tryb: " + (techApp === "global" ? "Suma globalna" : "Kontrola po pacjencie") + ". Zatwierdzenie Kroku 6 zapisze rozliczenie w Historii.";
       } else {
-        hintEl.textContent = "Krok 4 (Koszty techniczne) nie został jeszcze zatwierdzony - eksport tabeli kosztów technicznych pobierze bieżący stan.";
+        hintEl.textContent = "Krok 4 (Koszty techniczne) nie został jeszcze zatwierdzony - zatwierdzenie Kroku 6 zapisze rozliczenie w Historii.";
       }
 
       document.getElementById("summaryTopGrid").innerHTML = `
         <div class="kpi-hero ${heroStateClass}">
           <div>
             <div class="hero-status-pill">${statusIconSvg}<span>${escapeHtml(statusText)}</span></div>
+            <div class="hero-clinic-title">${escapeHtml(clinicLabel)}</div>
             <div class="h-lbl">Kwota końcowa na fakturę • ${escapeHtml(formatPeriodBadge(appState.currentPeriod))}</div>
             <div class="h-val">${fmtPLN(curEng.invoiceAmount)}</div>
             <div class="h-desc">40% Nieprotetyczne (${fmtPLN(curEng.comm40Total)}) + 45% Protetyczne po technice (${fmtPLN(curEng.comm45Total)})</div>
@@ -3012,6 +3232,169 @@
       `;
     }
 
+    /* ================= 7. HISTORIA ================= */
+    function selectHistoryRecord(id) {
+      appState.selectedHistoryId = id;
+      saveAppState();
+      renderHistoryPanel();
+    }
+
+    function deleteHistoryRecord(id) {
+      appState.history = appState.history.filter((h) => h.id !== id);
+      if (appState.selectedHistoryId === id) {
+        appState.selectedHistoryId = appState.history.length ? appState.history[0].id : "";
+      }
+      saveAppState();
+      renderAll();
+      showToast("Usunięto wpis z Historii.");
+    }
+
+    function renderHistoryPanel() {
+      const mSel = document.getElementById("historyMonthFilter");
+      const cSel = document.getElementById("historyClinicFilter");
+      const listEl = document.getElementById("historyRecordsList");
+      const detailEl = document.getElementById("historyDetailContainer");
+      if (!mSel || !cSel || !listEl || !detailEl) return;
+
+      const curM = mSel.value || "all";
+      const curC = cSel.value || "all";
+
+      const uniqueMonths = Array.from(new Set(appState.history.map((h) => h.period))).sort().reverse();
+      const uniqueClinics = Array.from(new Set(appState.history.map((h) => h.clinicName))).sort();
+
+      mSel.innerHTML = `<option value="all">Wszystkie daty</option>` +
+        uniqueMonths.map((ym) => `<option value="${escapeHtml(ym)}" ${ym === curM ? "selected" : ""}>${escapeHtml(formatPeriodBadge(ym))}</option>`).join("");
+
+      cSel.innerHTML = `<option value="all">Wszystkie kliniki</option>` +
+        uniqueClinics.map((cn) => `<option value="${escapeHtml(cn)}" ${cn === curC ? "selected" : ""}>${escapeHtml(cn)}</option>`).join("");
+
+      const filtered = appState.history.filter((h) => {
+        if (mSel.value !== "all" && h.period !== mSel.value) return false;
+        if (cSel.value !== "all" && h.clinicName !== cSel.value) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = "";
+        detailEl.innerHTML = `<div style="padding:18px; border-radius:12px; background:var(--surface-2); border:1px solid var(--border); color:var(--muted);">Brak zapisanych rozliczeń w Historii dla wybranych filtrów. Zatwierdź Krok 6 (Analiza danych &amp; Wyliczenia), aby zapisać rozliczenie kliniki.</div>`;
+        return;
+      }
+
+      if (!filtered.some((h) => h.id === appState.selectedHistoryId)) {
+        appState.selectedHistoryId = filtered[0].id;
+      }
+
+      window.__histIds = filtered.map((h) => h.id);
+
+      listEl.innerHTML = filtered.map((h, idx) => {
+        const active = h.id === appState.selectedHistoryId;
+        return `
+          <button type="button" class="${active ? "primary" : ""}" onclick="onSelectHistIdx(${idx})">
+            <span>${escapeHtml(h.clinicName)} • ${escapeHtml(h.periodLabel)} (${fmtPLN(h.invoiceAmount)})</span>
+          </button>
+        `;
+      }).join("");
+
+      const activeRec = filtered.find((h) => h.id === appState.selectedHistoryId) || filtered[0];
+
+      detailEl.innerHTML = `
+        <div class="summary-top-grid">
+          <div class="kpi-hero status-green">
+            <div>
+              <div class="hero-status-pill"><span>Zapisane w Historii • ${escapeHtml(activeRec.savedAt)}</span></div>
+              <div class="hero-clinic-title">${escapeHtml(activeRec.clinicName)}</div>
+              <div class="h-lbl">Kwota końcowa na fakturę • ${escapeHtml(activeRec.periodLabel)}</div>
+              <div class="h-val">${fmtPLN(activeRec.invoiceAmount)}</div>
+              <div class="h-desc">40% Nieprotetyczne (${fmtPLN(activeRec.comm40Total)}) + 45% Protetyczne po technice (${fmtPLN(activeRec.comm45Total)})</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-sm hero-copy-btn" onclick="copyHistoryInvoice('${fmtNumPlain(activeRec.invoiceAmount)}')">Kopiuj kwotę (${fmtNumPlain(activeRec.invoiceAmount)})</button>
+              <button type="button" class="btn-sm btn-danger" onclick="deleteHistoryRecord('${escapeHtml(activeRec.id)}')">Usuń z historii</button>
+            </div>
+          </div>
+
+          <div class="card section-card" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+            <div>
+              <div class="pm-lbl">KONTROLA I POTRĄCENIA</div>
+              <div class="big-num">${activeRec.patients.length} pacj. / ${activeRec.rowsCount} zab.</div>
+              <div class="muted">Brutto FelgDent: <strong>${fmtPLN(activeRec.totalGross)}</strong> • Pośrednicy: <strong>-${fmtPLN(activeRec.totalInter)}</strong></div>
+              <div class="muted" style="margin-top:4px;">Koszty techniczne (odjęte od 45%): <strong>-${fmtPLN(activeRec.totalTech)}</strong></div>
+            </div>
+            <div>
+              <span class="tag tag-ok">Tryb techniki: ${activeRec.techMode === "global" ? "Suma globalna" : "Kontrola po pacjencie"}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-bottom-grid" style="margin-bottom:14px;">
+          <div class="card section-card pool-card-np" style="margin-bottom:0;">
+            <span class="tag tag-np">NIEPROTETYCZNE (40%)</span>
+            <div class="big-num">${fmtPLN(activeRec.comm40Total)}</div>
+            <div class="muted">Pula po odjęciu pośredników: <strong>${fmtPLN(activeRec.totalPool40)}</strong> × 40% = <strong>${fmtPLN(activeRec.comm40Total)}</strong></div>
+          </div>
+
+          <div class="card section-card pool-card-pr" style="margin-bottom:0;">
+            <span class="tag tag-pr">PROTETYCZNE (45%)</span>
+            <div class="big-num">${fmtPLN(activeRec.comm45Total)}</div>
+            <div class="muted">Pula po pośrednikach <strong>${fmtPLN(activeRec.totalPool45)}</strong> minus technika <strong>${fmtPLN(activeRec.totalTech)}</strong> = podstawa <strong>${fmtPLN(activeRec.netPool45)}</strong> × 45%</div>
+          </div>
+        </div>
+
+        <div class="card section-card" style="margin-bottom:0;">
+          <h3>Zestawienie rozliczenia po pacjencie (${escapeHtml(activeRec.clinicName)} • ${escapeHtml(activeRec.periodLabel)})</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Lp.</th>
+                  <th>Pacjent</th>
+                  <th class="num">Zab.</th>
+                  <th class="num">Brutto</th>
+                  <th class="num">Pośrednik</th>
+                  <th class="num">Pula 40%</th>
+                  <th class="num">Pula 45%</th>
+                  <th class="num">Technika</th>
+                  <th class="num">Prowizja 40%</th>
+                  <th class="num">Prowizja 45%</th>
+                  <th class="num">Razem</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${activeRec.patients.map((p, i) => `
+                  <tr>
+                    <td>${i + 1}</td>
+                    <td><strong>${escapeHtml(p.name)}</strong></td>
+                    <td class="num">${p.itemsCount}</td>
+                    <td class="num">${fmtPLN(p.gross)}</td>
+                    <td class="num">${p.interPct > 0 ? p.interPct + "% (-" + fmtPLN(p.interCut) + ")" : "-"}</td>
+                    <td class="num">${fmtPLN(p.pool40)}</td>
+                    <td class="num">${fmtPLN(p.pool45)}</td>
+                    <td class="num">${fmtPLN(p.appliedTech)}</td>
+                    <td class="num">${fmtPLN(p.comm40)}</td>
+                    <td class="num">${fmtPLN(p.comm45)}</td>
+                    <td class="num"><strong>${fmtPLN(p.totalComm)}</strong></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function onSelectHistIdx(idx) {
+      const id = (window.__histIds || [])[idx];
+      if (id) selectHistoryRecord(id);
+    }
+
+    function copyHistoryInvoice(txt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast("Skopiowano kwotę: " + txt + " zł"));
+      } else {
+        showToast("Kwota: " + txt + " zł");
+      }
+    }
+
     /* ================= EXPORTS ================= */
     function triggerDownloadBlob(filename, mime, content) {
       const blob = new Blob([content], { type: mime });
@@ -3024,8 +3407,11 @@
     }
 
     function exportSummaryExcel() {
+      const rec = getCurrentPeriodData();
       const eng = computeEngine();
+      const clinic = (rec.clinicName || "").trim() || "Brak-kliniki";
       const rowsHtml = [
+        ["Klinika", clinic],
         ["Okres", formatPeriodBadge(appState.currentPeriod)],
         ["Brutto FelgDent", fmtNumPlain(eng.totalGross)],
         ["Potrącenia pośredników", fmtNumPlain(eng.totalInter)],
@@ -3051,12 +3437,14 @@
         rowsHtml.map((r) => "<tr>" + r.map((c) => "<td>" + escapeHtml(c) + "</td>").join("") + "</tr>").join("") +
         "</table></body></html>";
 
-      triggerDownloadBlob("PS-FLOW-USZAKI-" + appState.currentPeriod + "-rozliczenie.xls", "application/vnd.ms-excel;charset=utf-8;", xmlTable);
+      triggerDownloadBlob("PS-FLOW-USZAKI-" + appState.currentPeriod + "-" + clinic.replace(/[^a-zA-Z0-9_-]+/g, "_") + ".xls", "application/vnd.ms-excel;charset=utf-8;", xmlTable);
       showToast("Wyeksportowano plik do Excela.");
     }
 
     function exportSummaryPdf() {
+      const rec = getCurrentPeriodData();
       const eng = computeEngine();
+      const clinic = (rec.clinicName || "").trim() || "Nie podano";
       const printWin = window.open("", "_blank");
       if (!printWin) {
         showToast("Zezwól na otwarcie okna podglądu wydruku PDF.");
@@ -3075,7 +3463,7 @@
           .total-row { font-weight: bold; background: #eff6ff; }
         </style></head><body>
           <h1>PS FLOW - Zestawienie rozliczeniowe (formatka robocza)</h1>
-          <p>Okres: <strong>${escapeHtml(formatPeriodBadge(appState.currentPeriod))}</strong></p>
+          <p>Klinika: <strong>${escapeHtml(clinic)}</strong> • Okres: <strong>${escapeHtml(formatPeriodBadge(appState.currentPeriod))}</strong></p>
           <table>
             <thead><tr><th>Pozycja rozliczeniowa</th><th class="num">Wartość</th></tr></thead>
             <tbody>
@@ -3096,8 +3484,10 @@
     function exportApprovedTechTable() {
       const rec = getCurrentPeriodData();
       const eng = computeEngine();
+      const clinic = (rec.clinicName || "").trim() || "Brak-kliniki";
       const appMode = rec.approvedTabs && rec.approvedTabs.technika ? rec.approvedTabs.technika : rec.techMode;
       const rows = [
+        ["Klinika", clinic],
         ["Okres", formatPeriodBadge(appState.currentPeriod)],
         ["Tryb zatwierdzenia kroku 4", appMode === "global" ? "Suma globalna" : "Kontrola po pacjencie"],
         []
@@ -3132,6 +3522,7 @@
       renderTechPanel(eng);
       renderControlPanel(eng);
       renderSummaryPanel(eng);
+      renderHistoryPanel();
     }
 
     applyUserTheme();
