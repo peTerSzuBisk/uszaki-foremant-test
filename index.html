@@ -702,6 +702,31 @@
       .kpi-hero .h-val { font-size: 24px; }
       .p-metrics { grid-template-columns: 1fr; }
     }
+      .history-meta-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .history-meta-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    tfoot tr.history-sum-row td {
+      background: var(--surface-2);
+      font-weight: 800;
+      border-top: 2px solid var(--primary);
+      border-bottom: 2px solid var(--primary);
+      color: var(--text);
+      white-space: nowrap;
+    }
   </style>
 </head>
 <body>
@@ -1050,7 +1075,7 @@
   <div class="toast" id="toastEl"></div>
 
   <script>
-    const STORAGE_KEY = "ps_flow_uszaki_v14_state";
+    const STORAGE_KEY = "ps_flow_uszaki_v15_state";
 
     const DEFAULT_CATALOG = [{"name": "Badanie stomatologiczne (Dental check-up)", "rate": 0.4}, {"name": "konsultacja", "rate": 0.4}, {"name": "Zdjęcie panoramiczne (Panoramic X-Ray)", "rate": 0.4}, {"name": "Tomografia Komputerowa (Częściowa) Computer Tomography (Partial)", "rate": 0.4}, {"name": "Tomografia Komputerowa (mała) Computer Tomography (small)", "rate": 0.4}, {"name": "Znieczulenie komputerowe (Computer anaesthesia)", "rate": 0.4}, {"name": "Wypełnienie kompozytowe duże-komputerowe znieczulenie, usuniecie prochnicy,opracowanie ubytku, odtworzenie ksztaltu,koloru i funkcji zęba(Large composite restoration - computer-assisted anesthesia, caries removal, cavity preparation, restoration of the tooth's shape, color, and function.)", "rate": 0.4}, {"name": "Wypełnienie kompozytowe średnie -komputerowe znieczulenie, usuniecie prochnicy,opracowanie ubytku, odtworzenie ksztaltu,koloru i funkcji zęba(composite restoration)", "rate": 0.4}, {"name": "Leczenie kanałowe pod mikroskopem 1 kanał (Root canal treatment 1 canal)", "rate": 0.4}, {"name": "Leczenie kanałowe 3 kanały (Molar root canal treatment 3 canals)", "rate": 0.4}, {"name": "Leczenie kanałowe 4 kanały (Root canal treatment 4 canals)", "rate": 0.4}, {"name": "Secondary root canal treatment of a molar tooth ,with microscope", "rate": 0.4}, {"name": "Wzmocnienie zeba wkladem z Włókna szklanego (Glass fiber post tooth reinforcement after root canal treatment)", "rate": 0.4}, {"name": "Korona Pełnoceramiczna/Licowka Ceramiczna (FULL CERAMIC CROWN / CERAMIC VENEER)", "rate": 0.45}, {"name": "Korona na implancie (łącznik tytanowy, korona pełnoceramiczna) - CROWN ON IMPLANT (TITANIUM ABUTMENT/ALL CERAMIC CROWN )", "rate": 0.45}, {"name": "Korona Tymczasowa dlugoczasowa na implancie plus lacznik tymczasowy ( LONG TERM TEMPORARY CROWN ON IMPLANT + TEMPORARY IMPLANT ABUTMENT)", "rate": 0.45}, {"name": "Korona/licowka tymczasowa laboratoryjna ( LONG TERM TEMPORARY CROWN/VENEER MADE BY DENTAL LOBARATORY)", "rate": 0.45}, {"name": "Korona tymczasowa ochronna wykonana w gabinecie (CHAIRSIDE TEMPORARY PROTECTION CROWN )", "rate": 0.45}, {"name": "Szyna relaksacyjna twardo-miękka (Relaxing Splint - mixed)", "rate": 0.45}, {"name": "Zdjęcie starej koron (Taking-off the old crowns)", "rate": 0.45}, {"name": "Odbudowa kompozytowa powierzchni okluzyjnej ( do prawidlowego zgryzu) OCCLUSAL SURFACE COMPOSITE RESTORATION", "rate": 0.45}];
 
@@ -3297,7 +3322,41 @@
 
       const activeRec = filtered.find((h) => h.id === appState.selectedHistoryId) || filtered[0];
 
+      let sumItems = 0;
+      let sumGross = 0;
+      let sumInterCut = 0;
+      let sumPool40 = 0;
+      let sumPool45 = 0;
+      let sumTech = 0;
+      let sumComm40 = 0;
+      let sumComm45 = 0;
+      let sumTotalComm = 0;
+
+      activeRec.patients.forEach((p) => {
+        sumItems += Number(p.itemsCount || 0);
+        sumGross = round2(sumGross + Number(p.gross || 0));
+        sumInterCut = round2(sumInterCut + Number(p.interCut || 0));
+        sumPool40 = round2(sumPool40 + Number(p.pool40 || 0));
+        sumPool45 = round2(sumPool45 + Number(p.pool45 || 0));
+        sumTech = round2(sumTech + Number(p.appliedTech || 0));
+        sumComm40 = round2(sumComm40 + Number(p.comm40 || 0));
+        sumComm45 = round2(sumComm45 + Number(p.comm45 || 0));
+        sumTotalComm = round2(sumTotalComm + Number(p.totalComm || 0));
+      });
+
       detailEl.innerHTML = `
+        <div class="history-meta-banner">
+          <div class="history-meta-title">
+            Klinika: <span class="tag tag-ok">${escapeHtml(activeRec.clinicName)}</span>
+            • Okres: <span class="tag">${escapeHtml(activeRec.periodLabel)}</span>
+            • Zapisano: <span class="muted">${escapeHtml(activeRec.savedAt)}</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn-sm primary" onclick="exportHistoryRecordExcel('${escapeHtml(activeRec.id)}')">Eksport do Excel</button>
+            <button type="button" class="btn-sm" onclick="exportHistoryRecordPdf('${escapeHtml(activeRec.id)}')">Eksport do PDF</button>
+          </div>
+        </div>
+
         <div class="summary-top-grid">
           <div class="kpi-hero status-green">
             <div>
@@ -3315,7 +3374,7 @@
 
           <div class="card section-card" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
             <div>
-              <div class="pm-lbl">KONTROLA I POTRĄCENIA</div>
+              <div class="pm-lbl">KONTROLA I POTRĄCENIA • ${escapeHtml(activeRec.clinicName)} (${escapeHtml(activeRec.periodLabel)})</div>
               <div class="big-num">${activeRec.patients.length} pacj. / ${activeRec.rowsCount} zab.</div>
               <div class="muted">Brutto FelgDent: <strong>${fmtPLN(activeRec.totalGross)}</strong> • Pośrednicy: <strong>-${fmtPLN(activeRec.totalInter)}</strong></div>
               <div class="muted" style="margin-top:4px;">Koszty techniczne (odjęte od 45%): <strong>-${fmtPLN(activeRec.totalTech)}</strong></div>
@@ -3341,7 +3400,13 @@
         </div>
 
         <div class="card section-card" style="margin-bottom:0;">
-          <h3>Zestawienie rozliczenia po pacjencie (${escapeHtml(activeRec.clinicName)} • ${escapeHtml(activeRec.periodLabel)})</h3>
+          <div class="filter-bar" style="margin-bottom:10px;">
+            <h3 style="margin:0;">Zestawienie rozliczenia po pacjencie — Klinika: ${escapeHtml(activeRec.clinicName)} • Okres: ${escapeHtml(activeRec.periodLabel)}</h3>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-sm primary" onclick="exportHistoryRecordExcel('${escapeHtml(activeRec.id)}')">Eksport do Excel</button>
+              <button type="button" class="btn-sm" onclick="exportHistoryRecordPdf('${escapeHtml(activeRec.id)}')">Eksport do PDF</button>
+            </div>
+          </div>
           <div class="table-wrap">
             <table>
               <thead>
@@ -3376,6 +3441,20 @@
                   </tr>
                 `).join("")}
               </tbody>
+              <tfoot>
+                <tr class="history-sum-row">
+                  <td colspan="2">SUMA (${activeRec.clinicName} • ${activeRec.periodLabel})</td>
+                  <td class="num">${sumItems}</td>
+                  <td class="num">${fmtPLN(sumGross)}</td>
+                  <td class="num">-${fmtPLN(sumInterCut)}</td>
+                  <td class="num">${fmtPLN(sumPool40)}</td>
+                  <td class="num">${fmtPLN(sumPool45)}</td>
+                  <td class="num">${fmtPLN(sumTech)}</td>
+                  <td class="num">${fmtPLN(sumComm40)}</td>
+                  <td class="num">${fmtPLN(sumComm45)}</td>
+                  <td class="num">${fmtPLN(sumTotalComm)}</td>
+                </tr>
+              </tfoot>
             </table>
           </div>
         </div>
@@ -3385,6 +3464,132 @@
     function onSelectHistIdx(idx) {
       const id = (window.__histIds || [])[idx];
       if (id) selectHistoryRecord(id);
+    }
+
+    function exportHistoryRecordExcel(recId) {
+      const h = appState.history.find((x) => x.id === recId);
+      if (!h) return;
+      let sumItems = 0, sumGross = 0, sumInterCut = 0, sumPool40 = 0, sumPool45 = 0, sumTech = 0, sumComm40 = 0, sumComm45 = 0, sumTotal = 0;
+      const rows = [
+        ["Klinika", h.clinicName],
+        ["Okres rozliczeniowy", h.periodLabel],
+        ["Data zapisu", h.savedAt],
+        ["Kwota końcowa na fakturę", fmtNumPlain(h.invoiceAmount)],
+        [],
+        ["Lp.", "Pacjent", "Zab.", "Brutto", "Potrącenie pośrednika", "Pula 40%", "Pula 45%", "Technika", "Prowizja 40%", "Prowizja 45%", "Razem"]
+      ];
+      h.patients.forEach((p, idx) => {
+        sumItems += Number(p.itemsCount || 0);
+        sumGross = round2(sumGross + Number(p.gross || 0));
+        sumInterCut = round2(sumInterCut + Number(p.interCut || 0));
+        sumPool40 = round2(sumPool40 + Number(p.pool40 || 0));
+        sumPool45 = round2(sumPool45 + Number(p.pool45 || 0));
+        sumTech = round2(sumTech + Number(p.appliedTech || 0));
+        sumComm40 = round2(sumComm40 + Number(p.comm40 || 0));
+        sumComm45 = round2(sumComm45 + Number(p.comm45 || 0));
+        sumTotal = round2(sumTotal + Number(p.totalComm || 0));
+        rows.push([
+          idx + 1, p.name, p.itemsCount, fmtNumPlain(p.gross), fmtNumPlain(p.interCut),
+          fmtNumPlain(p.pool40), fmtNumPlain(p.pool45), fmtNumPlain(p.appliedTech),
+          fmtNumPlain(p.comm40), fmtNumPlain(p.comm45), fmtNumPlain(p.totalComm)
+        ]);
+      });
+      rows.push([
+        "SUMA", h.clinicName + " (" + h.periodLabel + ")", sumItems, fmtNumPlain(sumGross), fmtNumPlain(sumInterCut),
+        fmtNumPlain(sumPool40), fmtNumPlain(sumPool45), fmtNumPlain(sumTech),
+        fmtNumPlain(sumComm40), fmtNumPlain(sumComm45), fmtNumPlain(sumTotal)
+      ]);
+      const xmlTable = "<html><head><meta charset="UTF-8"/></head><body><table border="1">" +
+        rows.map((r) => "<tr>" + r.map((c) => "<td>" + escapeHtml(c) + "</td>").join("") + "</tr>").join("") +
+        "</table></body></html>";
+      const safeClinic = String(h.clinicName || "klinika").replace(/[^a-zA-Z0-9_-]+/g, "_");
+      triggerDownloadBlob("PS-FLOW-Historia-" + h.period + "-" + safeClinic + ".xls", "application/vnd.ms-excel;charset=utf-8;", xmlTable);
+      showToast("Wyeksportowano rozliczenie z Historii do Excel.");
+    }
+
+    function exportHistoryRecordPdf(recId) {
+      const h = appState.history.find((x) => x.id === recId);
+      if (!h) return;
+      const win = window.open("", "_blank");
+      if (!win) {
+        showToast("Zezwól na otwarcie okna podglądu wydruku PDF.");
+        return;
+      }
+      let sumItems = 0, sumGross = 0, sumInterCut = 0, sumPool40 = 0, sumPool45 = 0, sumTech = 0, sumComm40 = 0, sumComm45 = 0, sumTotal = 0;
+      const bodyRows = h.patients.map((p, idx) => {
+        sumItems += Number(p.itemsCount || 0);
+        sumGross = round2(sumGross + Number(p.gross || 0));
+        sumInterCut = round2(sumInterCut + Number(p.interCut || 0));
+        sumPool40 = round2(sumPool40 + Number(p.pool40 || 0));
+        sumPool45 = round2(sumPool45 + Number(p.pool45 || 0));
+        sumTech = round2(sumTech + Number(p.appliedTech || 0));
+        sumComm40 = round2(sumComm40 + Number(p.comm40 || 0));
+        sumComm45 = round2(sumComm45 + Number(p.comm45 || 0));
+        sumTotal = round2(sumTotal + Number(p.totalComm || 0));
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${escapeHtml(p.name)}</td>
+            <td class="num">${p.itemsCount}</td>
+            <td class="num">${fmtPLN(p.gross)}</td>
+            <td class="num">${p.interPct > 0 ? p.interPct + "% (-" + fmtPLN(p.interCut) + ")" : "-"}</td>
+            <td class="num">${fmtPLN(p.pool40)}</td>
+            <td class="num">${fmtPLN(p.pool45)}</td>
+            <td class="num">${fmtPLN(p.appliedTech)}</td>
+            <td class="num">${fmtPLN(p.comm40)}</td>
+            <td class="num">${fmtPLN(p.comm45)}</td>
+            <td class="num"><strong>${fmtPLN(p.totalComm)}</strong></td>
+          </tr>
+        `;
+      }).join("");
+
+      win.document.write(`
+        <!DOCTYPE html><html lang="pl"><head><meta charset="UTF-8"/><title>PS FLOW - Historia PDF</title>
+        <style>
+          body { font-family: Arial, sans-serif; padding: 20px; color: #0f172a; }
+          h1 { font-size: 19px; margin-bottom: 4px; }
+          .meta { color: #334155; font-size: 13px; margin-bottom: 14px; }
+          table { width: 100%; border-collapse: collapse; font-size: 12px; }
+          th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; }
+          th { background: #f1f5f9; }
+          .num { text-align: right; white-space: nowrap; }
+          tfoot td { font-weight: bold; background: #e2e8f0; border-top: 2px solid #0f172a; }
+        </style></head><body>
+          <h1>PS FLOW — Zestawienie rozliczenia (Historia)</h1>
+          <div class="meta">
+            <strong>Klinika:</strong> ${escapeHtml(h.clinicName)} &nbsp;|&nbsp;
+            <strong>Okres:</strong> ${escapeHtml(h.periodLabel)} &nbsp;|&nbsp;
+            <strong>Kwota końcowa na fakturę:</strong> <strong>${fmtPLN(h.invoiceAmount)}</strong>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Lp.</th><th>Pacjent</th><th class="num">Zab.</th><th class="num">Brutto</th>
+                <th class="num">Pośrednik</th><th class="num">Pula 40%</th><th class="num">Pula 45%</th>
+                <th class="num">Technika</th><th class="num">Prowizja 40%</th><th class="num">Prowizja 45%</th><th class="num">Razem</th>
+              </tr>
+            </thead>
+            <tbody>${bodyRows}</tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2">SUMA (${escapeHtml(h.clinicName)} • ${escapeHtml(h.periodLabel)})</td>
+                <td class="num">${sumItems}</td>
+                <td class="num">${fmtPLN(sumGross)}</td>
+                <td class="num">-${fmtPLN(sumInterCut)}</td>
+                <td class="num">${fmtPLN(sumPool40)}</td>
+                <td class="num">${fmtPLN(sumPool45)}</td>
+                <td class="num">${fmtPLN(sumTech)}</td>
+                <td class="num">${fmtPLN(sumComm40)}</td>
+                <td class="num">${fmtPLN(sumComm45)}</td>
+                <td class="num">${fmtPLN(sumTotal)}</td>
+              </tr>
+            </tfoot>
+          </table>
+          <script>window.onload = function(){ window.print(); };<\/script>
+        </body></html>
+      `);
+      win.document.close();
+      showToast("Otwarto podgląd PDF dla wybranego rozliczenia.");
     }
 
     function copyHistoryInvoice(txt) {
