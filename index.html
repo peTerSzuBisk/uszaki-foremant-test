@@ -388,6 +388,14 @@
       margin-top: 10px;
     }
 
+    .patient-edit-box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--primary);
+    }
+
     .p-metrics {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -606,7 +614,7 @@
     <nav class="workflow-nav" id="workflowNav">
       <button type="button" class="wf-tab active" data-tab="slownik" onclick="switchTab('slownik')">
         <span class="wf-step-num">KROK 1</span>
-        <span class="wf-tab-title">Słownik procedur</span>
+        <span class="wf-tab-title">Baza procedur</span>
         <span class="wf-badge pending" id="badge-slownik">Do zatwierdzenia</span>
       </button>
       <button type="button" class="wf-tab" data-tab="import" onclick="switchTab('import')">
@@ -616,7 +624,7 @@
       </button>
       <button type="button" class="wf-tab" data-tab="pacjenci" onclick="switchTab('pacjenci')">
         <span class="wf-step-num">KROK 3</span>
-        <span class="wf-tab-title">Analiza i pośrednik</span>
+        <span class="wf-tab-title">Analiza &amp; pośrednik</span>
         <span class="wf-badge pending" id="badge-pacjenci">Do zatwierdzenia</span>
       </button>
       <button type="button" class="wf-tab" data-tab="technika" onclick="switchTab('technika')">
@@ -631,7 +639,7 @@
       </button>
       <button type="button" class="wf-tab" data-tab="analiza" onclick="switchTab('analiza')">
         <span class="wf-step-num">KROK 6</span>
-        <span class="wf-tab-title">Analiza danych</span>
+        <span class="wf-tab-title">Analiza danych &amp; Wyliczenia</span>
         <span class="wf-badge pending" id="badge-analiza">Do zatwierdzenia</span>
       </button>
     </nav>
@@ -647,17 +655,16 @@
       </div>
     </div>
 
-    <!-- 1. SLOWNIK PROCEDUR -->
+    <!-- 1. BAZA PROCEDUR -->
     <section class="panel active" id="tab-slownik">
       <div id="newProcBlockingAlert"></div>
 
       <div class="card section-card">
-        <h2>Dodaj lub edytuj procedurę w słowniku</h2>
+        <h2>Dodaj nową procedurę do bazy procedur</h2>
         <p class="muted" style="margin-bottom:12px;">
-          Nowe procedury wykryte w miesięcznym imporcie pojawiają się na czerwono i wymagają ręcznego przypisania do <strong>Protetyczne (45%)</strong> lub <strong>Nieprotetyczne (40%)</strong> przed przejściem dalej.
+          Nowe procedury wykryte w miesięcznym imporcie pojawiają się na czerwono i wymagają ręcznego przypisania do <strong>Protetyczne (45%)</strong> lub <strong>Nieprotetyczne (40%)</strong> przed przejściem dalej. Przypisanie grupy jest stałe (bez zmiany z 40% na 45% lub odwrotnie).
         </p>
         <form class="grid-form" onsubmit="saveCatalogForm(event)">
-          <input type="hidden" id="catEditIndex" value="-1" />
           <label style="grid-column: span 2;">
             Nazwa procedury
             <input type="text" id="catFormName" placeholder="Wpisz lub wklej nazwę procedury" required />
@@ -669,9 +676,8 @@
               <option value="0.45">Protetyczne (45%)</option>
             </select>
           </label>
-          <div style="display:flex; gap:6px;">
-            <button type="submit" class="primary" id="catFormSubmit" style="flex:1;">Zapisz w słowniku</button>
-            <button type="button" onclick="resetCatalogForm()" id="catFormCancel" style="display:none;">Anuluj</button>
+          <div>
+            <button type="submit" class="primary" id="catFormSubmit" style="width:100%;">Dodaj do bazy</button>
           </div>
         </form>
       </div>
@@ -679,7 +685,7 @@
       <div class="card section-card">
         <div class="filter-bar">
           <div>
-            <h2 style="margin:0;">Słownik procedur (<span id="catalogVisibleCount">0</span>)</h2>
+            <h2 style="margin:0;">Baza procedur (<span id="catalogVisibleCount">0</span>)</h2>
           </div>
           <div class="filter-pills">
             <button type="button" class="pill-btn active" data-cat-filter="all" onclick="setCatFilter('all')">Wszystkie</button>
@@ -755,7 +761,7 @@
       </div>
     </section>
 
-    <!-- 3. ANALIZA DANYCH I PRZYPISANIE POSREDNIKA -->
+    <!-- 3. ANALIZA & POSREDNIK -->
     <section class="panel" id="tab-pacjenci">
       <div class="card section-card" style="margin-bottom:12px;">
         <div class="filter-bar" style="margin-bottom:0;">
@@ -790,7 +796,7 @@
         <div class="filter-bar" style="margin-bottom:8px;">
           <div>
             <h2 style="margin:0;">Koszty techniczne (odliczane od protetyki 45%)</h2>
-            <p class="muted">Kontrola po pacjencie z parowaniem pozycji po opisie i wartości oraz wykrywaniem sumowań i odchyleń, albo szybka suma globalna.</p>
+            <p class="muted">Przypisywanie po pacjencie, opisie i ilości z możliwością edycji opisu i ilości oraz wykrywaniem sumowań i odchyleń, albo szybka suma globalna.</p>
           </div>
           <div class="segmented">
             <button type="button" class="seg-btn" id="techModePatientTabBtn" onclick="switchTechMode('patient')">Kontrola po pacjencie</button>
@@ -805,7 +811,7 @@
               <input type="number" step="0.01" min="0" id="techGlobalAmountInput" onchange="handleGlobalTechChange(this.value)" />
             </label>
             <div>
-              <button type="button" onclick="exportTechCsv()">Eksport tabeli tech. (CSV)</button>
+              <button type="button" onclick="exportTechCsv()">Eksport tabela koszty techniczne (CSV)</button>
             </div>
           </form>
         </div>
@@ -815,7 +821,7 @@
             <label class="file-btn primary" for="techExcelInput">Import kosztów technicznych z Excela (.xlsx / .csv)</label>
             <input type="file" id="techExcelInput" accept=".xlsx,.csv,.txt" onchange="handleTechFileImport(event)" />
             <button type="button" onclick="toggleTechPaste()">Wklej wiersze technika</button>
-            <button type="button" onclick="exportTechCsv()">Eksport tabeli tech. (CSV)</button>
+            <button type="button" onclick="exportTechCsv()">Eksport tabela koszty techniczne (CSV)</button>
           </div>
 
           <div id="techPastePanel" style="display:none; margin-bottom:12px;">
@@ -839,13 +845,13 @@
       <div class="card section-card">
         <h2>Pełna kontrola spójności danych i rozbieżności</h2>
         <p class="muted" style="margin-bottom:12px;">
-          Dla każdego wpisu możesz wykonać akcję: <strong>Akceptuj</strong>, <strong>Odrzuć</strong> lub <strong>Edytuj</strong> (przenosi do zakładki z daną pozycją).
+          Dla każdego wpisu możesz wykonać akcję: <strong>Akceptuj</strong>, <strong>Odrzuć</strong> lub <strong>Edytuj</strong> (przenosi do kroku 3 Analiza &amp; pośrednik).
         </p>
         <div id="controlIssuesContainer"></div>
       </div>
     </section>
 
-    <!-- 6. ANALIZA DANYCH -->
+    <!-- 6. ANALIZA DANYCH & WYLICZENIA -->
     <section class="panel" id="tab-analiza">
       <div class="summary-top-grid" id="summaryTopGrid"></div>
       <div class="summary-bottom-grid" id="summaryBottomGrid"></div>
@@ -853,13 +859,13 @@
       <div class="card section-card" style="margin-top:14px;">
         <div class="filter-bar" style="margin-bottom:0;">
           <div>
-            <h2 style="margin:0;">Eksport zestawienia rozliczeniowego</h2>
-            <p class="muted">Pobierz zestawienie do pliku Excel (.xlsx / .csv) lub wydrukuj / zapisz jako PDF (formatka do dalszego ustalenia).</p>
+            <h2 style="margin:0;">Eksport zestawienia i tabeli kosztów technicznych</h2>
+            <p class="muted" id="techApprovalExportHint">Pobierz rozliczenie do Excela lub PDF oraz wyeksportuj tabelę kosztów technicznych.</p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             <button type="button" class="primary" onclick="exportSummaryExcel()">Eksport do Excela</button>
             <button type="button" onclick="exportSummaryPdf()">Eksport do PDF</button>
-            <button type="button" onclick="exportTechCsv()">Tabela techniczna (CSV)</button>
+            <button type="button" class="btn-ok" onclick="exportApprovedTechTable()">Eksport tabela koszty techniczne</button>
           </div>
         </div>
       </div>
@@ -869,7 +875,7 @@
   <div class="toast" id="toastEl"></div>
 
   <script>
-    const STORAGE_KEY = "ps_flow_uszaki_v6_state";
+    const STORAGE_KEY = "ps_flow_uszaki_v7_state";
 
     const DEFAULT_CATALOG = [{"name": "Badanie stomatologiczne (Dental check-up)", "rate": 0.4}, {"name": "konsultacja", "rate": 0.4}, {"name": "Zdjęcie panoramiczne (Panoramic X-Ray)", "rate": 0.4}, {"name": "Tomografia Komputerowa (Częściowa) Computer Tomography (Partial)", "rate": 0.4}, {"name": "Tomografia Komputerowa (mała) Computer Tomography (small)", "rate": 0.4}, {"name": "Znieczulenie komputerowe (Computer anaesthesia)", "rate": 0.4}, {"name": "Wypełnienie kompozytowe duże-komputerowe znieczulenie, usuniecie prochnicy,opracowanie ubytku, odtworzenie ksztaltu,koloru i funkcji zęba(Large composite restoration - computer-assisted anesthesia, caries removal, cavity preparation, restoration of the tooth's shape, color, and function.)", "rate": 0.4}, {"name": "Wypełnienie kompozytowe średnie -komputerowe znieczulenie, usuniecie prochnicy,opracowanie ubytku, odtworzenie ksztaltu,koloru i funkcji zęba(composite restoration)", "rate": 0.4}, {"name": "Leczenie kanałowe pod mikroskopem 1 kanał (Root canal treatment 1 canal)", "rate": 0.4}, {"name": "Leczenie kanałowe 3 kanały (Molar root canal treatment 3 canals)", "rate": 0.4}, {"name": "Leczenie kanałowe 4 kanały (Root canal treatment 4 canals)", "rate": 0.4}, {"name": "Secondary root canal treatment of a molar tooth ,with microscope", "rate": 0.4}, {"name": "Wzmocnienie zeba wkladem z Włókna szklanego (Glass fiber post tooth reinforcement after root canal treatment)", "rate": 0.4}, {"name": "Korona Pełnoceramiczna/Licowka Ceramiczna (FULL CERAMIC CROWN / CERAMIC VENEER)", "rate": 0.45}, {"name": "Korona na implancie (łącznik tytanowy, korona pełnoceramiczna) - CROWN ON IMPLANT (TITANIUM ABUTMENT/ALL CERAMIC CROWN )", "rate": 0.45}, {"name": "Korona Tymczasowa dlugoczasowa na implancie plus lacznik tymczasowy ( LONG TERM TEMPORARY CROWN ON IMPLANT + TEMPORARY IMPLANT ABUTMENT)", "rate": 0.45}, {"name": "Korona/licowka tymczasowa laboratoryjna ( LONG TERM TEMPORARY CROWN/VENEER MADE BY DENTAL LOBARATORY)", "rate": 0.45}, {"name": "Korona tymczasowa ochronna wykonana w gabinecie (CHAIRSIDE TEMPORARY PROTECTION CROWN )", "rate": 0.45}, {"name": "Szyna relaksacyjna twardo-miękka (Relaxing Splint - mixed)", "rate": 0.45}, {"name": "Zdjęcie starej koron (Taking-off the old crowns)", "rate": 0.45}, {"name": "Odbudowa kompozytowa powierzchni okluzyjnej ( do prawidlowego zgryzu) OCCLUSAL SURFACE COMPOSITE RESTORATION", "rate": 0.45}];
 
@@ -893,12 +899,12 @@
     ];
 
     const TAB_TITLES = {
-      slownik: "Słownik procedur",
+      slownik: "Baza procedur",
       import: "Import danych",
-      pacjenci: "Analiza i pośrednik",
+      pacjenci: "Analiza & pośrednik",
       technika: "Koszty techniczne",
       kontrola: "Kontrola",
-      analiza: "Analiza danych"
+      analiza: "Analiza danych & Wyliczenia"
     };
 
     function cloneVal(v) {
@@ -909,7 +915,6 @@
       return Math.round((Number(n || 0) + Number.EPSILON) * 100) / 100;
     }
 
-    // Formatowanie z kropkami przy tysiącach i przecinkiem groszowym: np. 1.500,00 zł
     function fmtPLN(n) {
       const val = round2(n);
       const neg = val < 0;
@@ -981,8 +986,7 @@
           id: "d-" + (i + 1),
           patient: r.patient,
           procedure: r.procedure,
-          amount: r.amount,
-          rateOverride: null
+          amount: r.amount
         })),
         patientMeta: cloneVal(DEMO_META),
         techMode: "patient",
@@ -1033,6 +1037,7 @@
     let catFilter = "all";
     let pFilter = "all";
     let expandedPatients = new Set();
+    let editingPatientName = null;
 
     function getCurrentPeriodData() {
       const ym = appState.currentPeriod || "2026-10";
@@ -1057,11 +1062,6 @@
         }
       }
       return null;
-    }
-
-    function getRowEffectiveRate(row) {
-      if (row.rateOverride === 0.40 || row.rateOverride === 0.45) return row.rateOverride;
-      return lookupCatalogRate(row.procedure);
     }
 
     function computeEngine() {
@@ -1092,7 +1092,7 @@
           });
         }
         const p = patientMap.get(pName);
-        const rate = getRowEffectiveRate(row);
+        const rate = lookupCatalogRate(row.procedure);
         const gross = round2(row.amount);
         const cut = round2(gross * (p.interPct / 100));
         const net = round2(gross - cut);
@@ -1124,37 +1124,32 @@
               id: "dup-name-" + i + "-" + j,
               severity: "warn",
               category: "Nazwisko pacjenta",
-              targetTab: "import",
-              message: "Podobne nazwy pacjentów w imporcie: „" + pNames[i] + "” oraz „" + pNames[j] + "” (sprawdź czy to nie literówka)."
+              targetTab: "pacjenci",
+              targetPatient: pNames[i],
+              message: "Podobne nazwy pacjentów: „" + pNames[i] + "” oraz „" + pNames[j] + "” (sprawdź czy to nie literówka)."
             });
           }
         }
       }
 
-      // Tech items audit & aggregation
       let techFileSum = 0;
       let techApprovedSum = 0;
       let techRejectedSum = 0;
       const techItemAudits = [];
       const seenTechSignatures = new Map();
-      const techCountByPatient = new Map();
 
       rec.techItems.forEach((ti) => {
         const amt = round2(ti.amount);
         techFileSum = round2(techFileSum + amt);
         if (ti.status === "rejected") techRejectedSum = round2(techRejectedSum + amt);
         else if (ti.status === "approved") techApprovedSum = round2(techApprovedSum + amt);
-
-        const tName = String(ti.patient || "").trim();
-        if (tName && ti.status !== "rejected") {
-          techCountByPatient.set(tName, (techCountByPatient.get(tName) || 0) + 1);
-        }
       });
 
       if (rec.techMode === "patient") {
         rec.techItems.forEach((ti) => {
           const tName = String(ti.patient || "").trim();
           const amt = round2(ti.amount);
+          const qty = Math.max(1, Number(ti.qty || 1));
           const matchedPatient = patientMap.get(tName);
           const errors = [];
           const infoTags = [];
@@ -1165,7 +1160,7 @@
           if (samePatientTechList.length >= 2 && matchedPatient && samePatientFelgPr.length === 1) {
             errors.push("Odchylenie / sumowanie: u pacjenta „" + tName + "” w kosztach technicznych są " + samePatientTechList.length + " pozycje (" + fmtPLN(samePatientTechList.reduce((s, x) => round2(s + round2(x.amount)), 0)) + "), a w FelgDent tylko 1 pozycja protetyczna (" + fmtPLN(matchedPatient.pool45) + ").");
           } else if (samePatientTechList.length >= 2) {
-            infoTags.push("Kilka pozycji technika u pacjenta (" + samePatientTechList.length + ") - przyporządkowane osobno po opisie i wartości");
+            infoTags.push("Kilka pozycji technika u pacjenta (" + samePatientTechList.length + ") - przyporządkowane po opisie i ilości");
           }
 
           if (matchedPatient && samePatientFelgPr.length >= 2 && samePatientTechList.length === 1) {
@@ -1178,14 +1173,14 @@
             if (matchedPatient.prCount === 0) {
               errors.push("Pacjent „" + tName + "” nie ma żadnych procedur protetycznych (45%) w FelgDent w tym miesiącu.");
             }
-            if (matchedPatient.prCount > 0 && Number(ti.qty || 1) > matchedPatient.prCount && samePatientTechList.length <= matchedPatient.prCount) {
-              errors.push("Ilość u technika (" + Number(ti.qty || 1) + ") przekracza liczbę pozycji protetycznych w FelgDent (" + matchedPatient.prCount + ").");
+            if (matchedPatient.prCount > 0 && qty > matchedPatient.prCount && samePatientTechList.length <= matchedPatient.prCount) {
+              errors.push("Ilość u technika (" + qty + ") przekracza liczbę pozycji protetycznych w FelgDent (" + matchedPatient.prCount + ").");
             }
           }
 
-          const sig = normalizeProc(tName) + "|" + normalizeProc(ti.desc) + "|" + amt;
+          const sig = normalizeProc(tName) + "|" + normalizeProc(ti.desc) + "|" + qty + "|" + amt;
           if (seenTechSignatures.has(sig) && ti.status !== "approved") {
-            errors.push("Powtarzająca się pozycja techniczna (ten sam pacjent, opis i kwota).");
+            errors.push("Powtarzająca się pozycja techniczna (ten sam pacjent, opis, ilość i kwota).");
           } else {
             seenTechSignatures.set(sig, true);
           }
@@ -1200,6 +1195,7 @@
           techItemAudits.push({
             item: ti,
             amount: amt,
+            qty,
             matchedPatient: Boolean(matchedPatient),
             errors,
             infoTags,
@@ -1211,8 +1207,9 @@
               id: "tech-" + ti.id,
               severity: "err",
               category: "Koszt techniczny",
-              targetTab: "technika",
-              message: "Pozycja technika („" + (tName || "brak") + "”, „" + (ti.desc || "brak opisu") + "”, " + fmtPLN(amt) + "): " + errors.join(" ")
+              targetTab: "pacjenci",
+              targetPatient: tName,
+              message: "Pozycja technika („" + (tName || "brak") + "”, „" + (ti.desc || "brak opisu") + "”, ilość: " + qty + ", " + fmtPLN(amt) + "): " + errors.join(" ")
             });
           }
         });
@@ -1238,7 +1235,8 @@
               id: "overtech-" + p.name,
               severity: "err",
               category: "Rozbieżność techniki",
-              targetTab: "technika",
+              targetTab: "pacjenci",
+              targetPatient: p.name,
               message: "U pacjenta „" + p.name + "” suma kosztów technicznych (" + fmtPLN(appliedTech) + ") przekracza wartość jego protetyki 45% (" + fmtPLN(p.pool45) + ")."
             });
           }
@@ -1264,7 +1262,8 @@
           id: "global-overtech",
           severity: "err",
           category: "Koszty techniczne",
-          targetTab: "technika",
+          targetTab: "pacjenci",
+          targetPatient: "",
           message: "Łączne koszty techniczne (" + fmtPLN(totalTech) + ") przekraczają całą pulę protetyczną 45% (" + fmtPLN(totalPool45) + ")."
         });
       }
@@ -1312,6 +1311,7 @@
       if (!appState.periods[ym]) {
         appState.periods[ym] = createEmptyPeriodRecord();
       }
+      editingPatientName = null;
       saveAppState();
       renderAll();
       showToast("Zmieniono okres analizy na: " + formatPeriodBadge(ym));
@@ -1320,6 +1320,16 @@
     function switchTab(tabKey) {
       if (!TAB_TITLES[tabKey]) return;
       appState.activeTab = tabKey;
+      saveAppState();
+      renderAll();
+    }
+
+    function jumpToPatientEdit(pName) {
+      if (pName) {
+        editingPatientName = pName;
+        expandedPatients.add(pName);
+      }
+      appState.activeTab = "pacjenci";
       saveAppState();
       renderAll();
     }
@@ -1373,7 +1383,7 @@
 
         const badge = document.getElementById("badge-" + key);
         const appVal = rec.approvedTabs ? rec.approvedTabs[key] : false;
-        const isApproved = key === "technika" ? Boolean(appVal) : Boolean(appVal);
+        const isApproved = Boolean(appVal);
 
         if (key === "slownik" && eng.unassignedProcedures.length > 0) {
           badge.className = "wf-badge alert-b";
@@ -1392,7 +1402,7 @@
 
       const cur = appState.activeTab;
       const appVal = rec.approvedTabs ? rec.approvedTabs[cur] : false;
-      const isApproved = cur === "technika" ? Boolean(appVal) : Boolean(appVal);
+      const isApproved = Boolean(appVal);
       const bar = document.getElementById("tabApprovalBar");
       const info = document.getElementById("tabApprovalInfo");
       const appBtn = document.getElementById("approveTabBtn");
@@ -1432,7 +1442,7 @@
       }
     }
 
-    /* ================= 1. SLOWNIK PROCEDUR ================= */
+    /* ================= 1. BAZA PROCEDUR ================= */
     function setCatFilter(f) {
       catFilter = f;
       document.querySelectorAll(".pill-btn[data-cat-filter]").forEach((b) =>
@@ -1456,40 +1466,23 @@
       if (arr[idx]) assignNewProcedureRate(arr[idx], rate);
     }
 
-    function editCatalogByIdx(idx) {
-      const item = appState.catalog[idx];
-      if (!item) return;
-      document.getElementById("catEditIndex").value = String(idx);
-      document.getElementById("catFormName").value = item.name;
-      document.getElementById("catFormRate").value = Number(item.rate) === 0.45 ? "0.45" : "0.40";
-      document.getElementById("catFormSubmit").textContent = "Zapisz zmiany";
-      document.getElementById("catFormCancel").style.display = "inline-flex";
-    }
-
-    function resetCatalogForm() {
-      document.getElementById("catEditIndex").value = "-1";
-      document.getElementById("catFormName").value = "";
-      document.getElementById("catFormRate").value = "0.40";
-      document.getElementById("catFormSubmit").textContent = "Zapisz w słowniku";
-      document.getElementById("catFormCancel").style.display = "none";
-    }
-
     function saveCatalogForm(e) {
       e.preventDefault();
-      const idx = Number(document.getElementById("catEditIndex").value);
       const name = document.getElementById("catFormName").value.trim();
       const rate = Number(document.getElementById("catFormRate").value);
       if (!name) return;
 
-      if (idx >= 0 && appState.catalog[idx]) {
-        appState.catalog[idx] = { name, rate };
-      } else {
-        appState.catalog.push({ name, rate });
+      const existing = appState.catalog.find((c) => normalizeProc(c.name) === normalizeProc(name));
+      if (existing) {
+        showToast("Ta procedura jest już zapisana w bazie procedur.");
+        return;
       }
-      resetCatalogForm();
+
+      appState.catalog.push({ name, rate });
+      document.getElementById("catFormName").value = "";
       saveAppState();
       renderAll();
-      showToast("Zapisano procedurę w słowniku.");
+      showToast("Dodano procedurę do bazy.");
     }
 
     function deleteCatalogByIdx(idx) {
@@ -1545,11 +1538,10 @@
           <td>${escapeHtml(c.name)}</td>
           <td>${Number(c.rate) === 0.45 ? `<span class="tag tag-pr">Protetyczne (45%)</span>` : `<span class="tag tag-np">Nieprotetyczne (40%)</span>`}</td>
           <td style="white-space:nowrap;">
-            <button type="button" class="btn-sm" onclick="editCatalogByIdx(${idx})">Edytuj</button>
             <button type="button" class="btn-sm btn-danger" onclick="deleteCatalogByIdx(${idx})">Usuń</button>
           </td>
         </tr>
-      `).join("") || `<tr><td colspan="3" class="muted" style="text-align:center;">Brak pozycji w słowniku.</td></tr>`;
+      `).join("") || `<tr><td colspan="3" class="muted" style="text-align:center;">Brak pozycji w bazie procedur.</td></tr>`;
     }
 
     /* ================= XLSX & DELIMITED PARSER ================= */
@@ -1674,8 +1666,7 @@
               id: "fd-" + Date.now() + "-" + idx,
               patient: a || ("Pozycja bez nazwiska " + (++uIdx)),
               procedure: b,
-              amount: round2(amount),
-              rateOverride: null
+              amount: round2(amount)
             });
           });
         } else {
@@ -1692,6 +1683,7 @@
         rec.approvedTabs.import = false;
         rec.approvedTabs.analiza = false;
         expandedPatients.clear();
+        editingPatientName = null;
         saveAppState();
         renderAll();
         showToast("Zaimportowano " + parsed.length + " pozycji z pliku " + file.name);
@@ -1717,7 +1709,7 @@
         let amount = parseMoney(parts[2]);
         if (isNaN(amount) && parts.length >= 5) amount = parseMoney(parts[4]);
         if (!procedure || isNaN(amount)) return;
-        out.push({ id: "fd-" + Date.now() + "-" + idx, patient, procedure, amount: round2(amount), rateOverride: null });
+        out.push({ id: "fd-" + Date.now() + "-" + idx, patient, procedure, amount: round2(amount) });
       });
       return out;
     }
@@ -1750,6 +1742,7 @@
       const ym = appState.currentPeriod || "2026-10";
       appState.periods[ym] = createDemoPeriodRecord();
       expandedPatients.clear();
+      editingPatientName = null;
       saveAppState();
       renderAll();
       showToast("Załadowano przykładowy miesiąc (14 pacjentów, 46 zabiegów).");
@@ -1759,6 +1752,7 @@
       const ym = appState.currentPeriod || "2026-10";
       appState.periods[ym] = createEmptyPeriodRecord();
       expandedPatients.clear();
+      editingPatientName = null;
       saveAppState();
       renderAll();
       showToast("Wyczyszczono dane dla okresu " + formatPeriodBadge(ym));
@@ -1789,7 +1783,7 @@
       document.getElementById("importRowsCount").textContent = String(filtered.length);
 
       document.getElementById("importRowsBody").innerHTML = filtered.map((r, i) => {
-        const rate = getRowEffectiveRate(r);
+        const rate = lookupCatalogRate(r.procedure);
         const isUnassigned = rate === null;
         const badge = rate === 0.45
           ? `<span class="tag tag-pr">Protetyczne (45%)</span>`
@@ -1809,7 +1803,7 @@
       }).join("") || `<tr><td colspan="6" class="muted" style="text-align:center; padding:16px;">Brak zaimportowanych danych w wybranym miesiącu.</td></tr>`;
     }
 
-    /* ================= 3. ANALIZA DANYCH I PRZYPISANIE POSREDNIKA ================= */
+    /* ================= 3. ANALIZA & POSREDNIK + EDYCJA DANYCH PACJENTA ================= */
     function addNewIntermediary() {
       const nameEl = document.getElementById("newInterNameInput");
       const pctEl = document.getElementById("newInterPctInput");
@@ -1845,11 +1839,77 @@
       const pct = Math.max(0, Math.min(100, parseFloat(String(val || "0").replace(",", ".")) || 0));
       const curMeta = rec.patientMeta[pName] || {};
       rec.patientMeta[pName] = Object.assign({}, curMeta, { interPct: pct });
-      // Aktualizacja domyślnego % przypisanego pośrednika na podstawie ostatnich danych
       if (curMeta.intermediaryId) {
         const interObj = appState.intermediaries.find((x) => x.id === curMeta.intermediaryId);
         if (interObj) interObj.defaultPct = pct;
       }
+      saveAppState();
+      renderAll();
+    }
+
+    function togglePatientEditMode(pName) {
+      editingPatientName = editingPatientName === pName ? null : pName;
+      expandedPatients.add(pName);
+      renderPatientsPanel(computeEngine());
+    }
+
+    function renamePatientRecord(oldName, newNameRaw) {
+      const newName = String(newNameRaw || "").trim();
+      if (!newName || newName === oldName) return;
+      const rec = getCurrentPeriodData();
+      rec.rows.forEach((r) => {
+        if (r.patient === oldName) r.patient = newName;
+      });
+      if (rec.patientMeta[oldName]) {
+        rec.patientMeta[newName] = Object.assign({}, rec.patientMeta[oldName]);
+        delete rec.patientMeta[oldName];
+      }
+      rec.techItems.forEach((ti) => {
+        if (ti.patient === oldName) ti.patient = newName;
+      });
+      if (expandedPatients.has(oldName)) {
+        expandedPatients.delete(oldName);
+        expandedPatients.add(newName);
+      }
+      editingPatientName = newName;
+      saveAppState();
+      renderAll();
+      showToast("Zmieniono nazwę pacjenta na: " + newName);
+    }
+
+    function updatePatientProcedureRow(rowId, procName, amountRaw) {
+      const rec = getCurrentPeriodData();
+      const amt = Math.max(0, parseFloat(String(amountRaw || "0").replace(",", ".")) || 0);
+      rec.rows = rec.rows.map((r) => {
+        if (r.id !== rowId) return r;
+        return Object.assign({}, r, {
+          procedure: String(procName || r.procedure).trim(),
+          amount: round2(amt)
+        });
+      });
+      saveAppState();
+      renderAll();
+    }
+
+    function addProcedureToPatient(pName, procName, amountRaw) {
+      const rec = getCurrentPeriodData();
+      const cleanProc = String(procName || "").trim();
+      const amt = Math.max(0, parseFloat(String(amountRaw || "0").replace(",", ".")) || 0);
+      if (!cleanProc) return;
+      rec.rows.push({
+        id: "addp-" + Date.now() + "-" + Math.random().toString(36).slice(2, 5),
+        patient: pName,
+        procedure: cleanProc,
+        amount: round2(amt)
+      });
+      saveAppState();
+      renderAll();
+      showToast("Dodano zabieg dla pacjenta: " + pName);
+    }
+
+    function deletePatientProcedureRow(rowId) {
+      const rec = getCurrentPeriodData();
+      rec.rows = rec.rows.filter((r) => r.id !== rowId);
       saveAppState();
       renderAll();
     }
@@ -1873,17 +1933,6 @@
       if (expandedPatients.size >= eng.patients.length && eng.patients.length > 0) expandedPatients.clear();
       else eng.patients.forEach((p) => expandedPatients.add(p.name));
       renderPatientsPanel(eng);
-    }
-
-    function switchRowRateInPatient(rowId) {
-      const rec = getCurrentPeriodData();
-      rec.rows = rec.rows.map((r) => {
-        if (r.id !== rowId) return r;
-        const cur = getRowEffectiveRate(r);
-        return Object.assign({}, r, { rateOverride: cur === 0.45 ? 0.40 : 0.45 });
-      });
-      saveAppState();
-      renderAll();
     }
 
     function renderPatientsPanel(eng) {
@@ -1915,8 +1964,11 @@
         return;
       }
 
+      window.__patNameByIdx = list.map((p) => p.name);
+
       container.innerHTML = list.map((p, idx) => {
-        const isOpen = expandedPatients.has(p.name);
+        const isOpen = expandedPatients.has(p.name) || editingPatientName === p.name;
+        const isEditing = editingPatientName === p.name;
         const hasUn = p.unassignedCount > 0;
         const interObj = appState.intermediaries.find((x) => x.id === p.intermediaryId);
         const interDisplay = interObj ? interObj.name : (p.interPct > 0 ? "Pośrednik ręczny" : "Brak");
@@ -1936,16 +1988,17 @@
               </div>
 
               <div class="inter-row">
-                <select style="min-width:165px;" data-pn="${escapeHtml(p.name)}" onchange="onSelectInterChange(this)" aria-label="Wybierz pośrednika">
+                <select style="min-width:165px;" data-pidx="${idx}" onchange="onSelectInterIdx(this)" aria-label="Wybierz pośrednika">
                   <option value="">-- Bez pośrednika --</option>
                   ${appState.intermediaries.map((im) => `
                     <option value="${escapeHtml(im.id)}" ${im.id === p.intermediaryId ? "selected" : ""}>${escapeHtml(im.name)} (${im.defaultPct}%)</option>
                   `).join("")}
                 </select>
                 ${presets.map((val) => `
-                  <button type="button" class="pct-chip ${p.interPct === val ? "active" : ""}" data-pn="${escapeHtml(p.name)}" onclick="onPctBtnClick(this, ${val})">${val}%</button>
+                  <button type="button" class="pct-chip ${p.interPct === val ? "active" : ""}" data-pidx="${idx}" onclick="onPctBtnIdx(this, ${val})">${val}%</button>
                 `).join("")}
-                <input type="number" step="0.5" min="0" max="100" class="num-input-sm" value="${p.interPct}" data-pn="${escapeHtml(p.name)}" onchange="onPctInputChange(this)" aria-label="Procent pośrednika" />
+                <input type="number" step="0.5" min="0" max="100" class="num-input-sm" value="${p.interPct}" data-pidx="${idx}" onchange="onPctInputIdx(this)" aria-label="Procent pośrednika" />
+                <button type="button" class="btn-sm primary" data-pidx="${idx}" onclick="onToggleEditIdx(this)">${isEditing ? "Zakończ edycję" : "Edytuj"}</button>
               </div>
             </div>
 
@@ -1972,8 +2025,32 @@
               </div>
             </div>
 
+            ${isEditing ? `
+              <div class="patient-edit-box">
+                <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:flex-end; margin-bottom:10px;">
+                  <label style="flex:1 1 220px; display:flex; flex-direction:column; gap:4px; font-size:12px; font-weight:700; color:var(--muted);">
+                    Imię i nazwisko pacjenta
+                    <input type="text" id="editPatNameInput_${idx}" value="${escapeHtml(p.name)}" />
+                  </label>
+                  <button type="button" class="btn-sm primary" onclick="applyRenameByIdx(${idx})">Zapisz imię i nazwisko</button>
+                </div>
+
+                <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:flex-end; padding-top:8px; border-top:1px solid var(--border);">
+                  <label style="flex:2 1 240px; display:flex; flex-direction:column; gap:4px; font-size:12px; font-weight:700; color:var(--muted);">
+                    Nowy zabieg / procedura dla pacjenta
+                    <input type="text" id="newPatProcInput_${idx}" list="catalogDatalist" placeholder="Wpisz lub wybierz z bazy procedur" />
+                  </label>
+                  <label style="width:130px; display:flex; flex-direction:column; gap:4px; font-size:12px; font-weight:700; color:var(--muted);">
+                    Kwota (PLN)
+                    <input type="number" step="0.01" min="0" id="newPatAmtInput_${idx}" value="0" />
+                  </label>
+                  <button type="button" class="btn-sm btn-ok" onclick="applyAddProcByIdx(${idx})">Dodaj zabieg</button>
+                </div>
+              </div>
+            ` : ""}
+
             <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-              <button type="button" class="btn-sm" data-pn="${escapeHtml(p.name)}" onclick="onExpandPatientBtn(this)">
+              <button type="button" class="btn-sm" data-pidx="${idx}" onclick="onExpandIdx(this)">
                 ${isOpen ? "Ukryj zabiegi (" + p.items.length + ")" : "Pokaż zabiegi (" + p.items.length + ")"}
               </button>
             </div>
@@ -1986,6 +2063,20 @@
                     : (it.rate === 0.40
                       ? `<span class="tag tag-np">Nieprotetyczne (40%)</span>`
                       : `<span class="tag tag-err">Nieprzypisana</span>`);
+                  if (isEditing) {
+                    return `
+                      <div class="proc-row">
+                        <div style="flex:2 1 260px; display:flex; flex-direction:column; gap:4px;">
+                          <input type="text" list="catalogDatalist" value="${escapeHtml(it.row.procedure)}" onchange="updatePatientProcedureRow('${it.row.id}', this.value, this.closest('.proc-row').querySelector('.edit-amt-inp').value)" aria-label="Procedura zabiegu" />
+                          <div>${b}</div>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                          <input type="number" step="0.01" min="0" class="num-input-sm edit-amt-inp" style="width:100px;" value="${it.gross}" onchange="updatePatientProcedureRow('${it.row.id}', this.closest('.proc-row').querySelector('input[type=text]').value, this.value)" aria-label="Kwota zabiegu" />
+                          <button type="button" class="btn-sm btn-danger" onclick="deletePatientProcedureRow('${it.row.id}')">Usuń</button>
+                        </div>
+                      </div>
+                    `;
+                  }
                   return `
                     <div class="proc-row">
                       <div style="flex:1 1 260px;">
@@ -1995,7 +2086,6 @@
                       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                         <span style="font-weight:700;">${fmtPLN(it.gross)}</span>
                         ${it.cut > 0 ? `<span class="muted">(po pośr.: ${fmtPLN(it.net)})</span>` : ""}
-                        <button type="button" class="btn-sm" onclick="switchRowRateInPatient('${it.row.id}')">${it.rate === 0.45 ? "Na 40%" : "Na 45%"}</button>
                       </div>
                     </div>
                   `;
@@ -2004,13 +2094,48 @@
             ` : ""}
           </article>
         `;
-      }).join("");
+      }).join("") + `
+        <datalist id="catalogDatalist">
+          ${appState.catalog.map((c) => `<option value="${escapeHtml(c.name)}"></option>`).join("")}
+        </datalist>
+      `;
     }
 
-    function onSelectInterChange(sel) { selectPatientIntermediary(sel.getAttribute("data-pn"), sel.value); }
-    function onPctBtnClick(btn, val) { updatePatientInterPct(btn.getAttribute("data-pn"), val); }
-    function onPctInputChange(inp) { updatePatientInterPct(inp.getAttribute("data-pn"), inp.value); }
-    function onExpandPatientBtn(btn) { togglePatientRowExpand(btn.getAttribute("data-pn")); }
+    function getPatNameByEl(el) {
+      const idx = Number(el.getAttribute("data-pidx"));
+      return (window.__patNameByIdx || [])[idx] || "";
+    }
+    function onSelectInterIdx(sel) {
+      const pn = getPatNameByEl(sel);
+      if (pn) selectPatientIntermediary(pn, sel.value);
+    }
+    function onPctBtnIdx(btn, val) {
+      const pn = getPatNameByEl(btn);
+      if (pn) updatePatientInterPct(pn, val);
+    }
+    function onPctInputIdx(inp) {
+      const pn = getPatNameByEl(inp);
+      if (pn) updatePatientInterPct(pn, inp.value);
+    }
+    function onToggleEditIdx(btn) {
+      const pn = getPatNameByEl(btn);
+      if (pn) togglePatientEditMode(pn);
+    }
+    function onExpandIdx(btn) {
+      const pn = getPatNameByEl(btn);
+      if (pn) togglePatientRowExpand(pn);
+    }
+    function applyRenameByIdx(idx) {
+      const oldName = (window.__patNameByIdx || [])[idx];
+      const inp = document.getElementById("editPatNameInput_" + idx);
+      if (oldName && inp) renamePatientRecord(oldName, inp.value);
+    }
+    function applyAddProcByIdx(idx) {
+      const pName = (window.__patNameByIdx || [])[idx];
+      const procInp = document.getElementById("newPatProcInput_" + idx);
+      const amtInp = document.getElementById("newPatAmtInput_" + idx);
+      if (pName && procInp && amtInp) addProcedureToPatient(pName, procInp.value, amtInp.value);
+    }
 
     /* ================= 4. KOSZTY TECHNICZNE ================= */
     function switchTechMode(mode) {
@@ -2106,17 +2231,20 @@
       showToast("Dodano " + items.length + " pozycji technicznych.");
     }
 
-    function updateTechItemPatient(tiId, newPatient) {
+    function updateTechItemDetails(tiId, newPatient, newDesc, newQtyRaw, newAmtRaw) {
       const rec = getCurrentPeriodData();
-      rec.techItems = rec.techItems.map((it) => it.id === tiId ? Object.assign({}, it, { patient: newPatient, status: "pending" }) : it);
-      saveAppState();
-      renderAll();
-    }
-
-    function updateTechItemAmount(tiId, val) {
-      const rec = getCurrentPeriodData();
-      const amt = Math.max(0, parseFloat(String(val || "0").replace(",", ".")) || 0);
-      rec.techItems = rec.techItems.map((it) => it.id === tiId ? Object.assign({}, it, { amount: round2(amt) }) : it);
+      const qty = Math.max(1, parseInt(String(newQtyRaw || "1"), 10) || 1);
+      const amt = Math.max(0, parseFloat(String(newAmtRaw || "0").replace(",", ".")) || 0);
+      rec.techItems = rec.techItems.map((it) => {
+        if (it.id !== tiId) return it;
+        return Object.assign({}, it, {
+          patient: String(newPatient || "").trim(),
+          desc: String(newDesc || it.desc || "Praca techniczna").trim(),
+          qty,
+          amount: round2(amt),
+          status: "pending"
+        });
+      });
       saveAppState();
       renderAll();
     }
@@ -2150,7 +2278,6 @@
       if (!curEng.techItemAudits.length) {
         cont.innerHTML = `<p class="muted">Brak pozycji technicznych w tym miesiącu. Wgraj plik z Excela lub wklej wiersze.</p>`;
       } else {
-        // Grupujemy pozycje techniczne per pacjent, aby każda pozycja była osobno przyporządkowana po opisie i wartości
         const byPatient = new Map();
         curEng.techItemAudits.forEach((a) => {
           const key = a.item.patient || "Brak nazwiska";
@@ -2185,21 +2312,34 @@
                 const ti = a.item;
                 const isRejected = ti.status === "rejected";
                 const isApproved = ti.status === "approved";
+                const rowId = "tcard_" + ti.id;
                 return `
-                  <div class="tech-sub-item">
-                    <div style="flex:1 1 260px;">
-                      <div><strong>#${idx + 1} Opis:</strong> ${escapeHtml(ti.desc || "Praca techniczna")} • <strong>Wartość:</strong> ${fmtPLN(ti.amount)} • Ilość: ${Number(ti.qty || 1)}</div>
-                      ${a.infoTags.length ? `<div class="muted" style="margin-top:2px;">${a.infoTags.map((t) => escapeHtml(t)).join(" • ")}</div>` : ""}
-                      ${a.errors.length ? `<div style="margin-top:3px; font-weight:700; color:var(--err-text);">${a.errors.map((e) => escapeHtml(e)).join(" ")}</div>` : ""}
-                      ${isRejected ? `<span class="tag tag-err" style="margin-top:4px;">Odrzucona</span>` : ""}
-                      ${isApproved ? `<span class="tag tag-ok" style="margin-top:4px;">Zatwierdzona</span>` : ""}
+                  <div class="tech-sub-item" id="${rowId}">
+                    <div style="flex:1 1 280px; display:flex; flex-direction:column; gap:6px;">
+                      <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                        <span class="tag">#${idx + 1}</span>
+                        <select style="min-width:145px;" class="t-pat-sel" onchange="onTechRowEdit('${ti.id}', '${rowId}')">
+                          <option value="">-- Pacjent --</option>
+                          ${patientOptions.map((pn) => `<option value="${escapeHtml(pn)}" ${pn === ti.patient ? "selected" : ""}>${escapeHtml(pn)}</option>`).join("")}
+                        </select>
+                        <input type="text" class="t-desc-inp" style="flex:1 1 180px; min-height:32px; padding:4px 8px; font-size:12.5px;" value="${escapeHtml(ti.desc || "")}" placeholder="Opis pracy" onchange="onTechRowEdit('${ti.id}', '${rowId}')" />
+                        <label style="flex-direction:row; align-items:center; gap:4px; font-size:11.5px; font-weight:700; color:var(--muted);">
+                          Ilość:
+                          <input type="number" step="1" min="1" class="num-input-sm t-qty-inp" style="width:62px;" value="${a.qty}" onchange="onTechRowEdit('${ti.id}', '${rowId}')" />
+                        </label>
+                        <label style="flex-direction:row; align-items:center; gap:4px; font-size:11.5px; font-weight:700; color:var(--muted);">
+                          Kwota:
+                          <input type="number" step="0.01" min="0" class="num-input-sm t-amt-inp" style="width:96px;" value="${ti.amount}" onchange="onTechRowEdit('${ti.id}', '${rowId}')" />
+                        </label>
+                      </div>
+                      ${a.infoTags.length ? `<div class="muted">${a.infoTags.map((t) => escapeHtml(t)).join(" • ")}</div>` : ""}
+                      ${a.errors.length ? `<div style="font-weight:700; color:var(--err-text);">${a.errors.map((e) => escapeHtml(e)).join(" ")}</div>` : ""}
+                      <div>
+                        ${isRejected ? `<span class="tag tag-err">Odrzucona</span>` : ""}
+                        ${isApproved ? `<span class="tag tag-ok">Zatwierdzona</span>` : ""}
+                      </div>
                     </div>
                     <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
-                      <select style="min-width:150px;" onchange="updateTechItemPatient('${ti.id}', this.value)">
-                        <option value="">-- Pacjent --</option>
-                        ${patientOptions.map((pn) => `<option value="${escapeHtml(pn)}" ${pn === ti.patient ? "selected" : ""}>${escapeHtml(pn)}</option>`).join("")}
-                      </select>
-                      <input type="number" step="0.01" min="0" class="num-input-sm" style="width:98px;" value="${ti.amount}" onchange="updateTechItemAmount('${ti.id}', this.value)" />
                       ${!isApproved ? `<button type="button" class="btn-sm" onclick="setTechItemStatus('${ti.id}', 'approved')">Zatwierdź</button>` : `<button type="button" class="btn-sm" onclick="setTechItemStatus('${ti.id}', 'pending')">Cofnij</button>`}
                       ${!isRejected ? `<button type="button" class="btn-sm btn-danger" onclick="setTechItemStatus('${ti.id}', 'rejected')">Odrzuć</button>` : `<button type="button" class="btn-sm" onclick="setTechItemStatus('${ti.id}', 'pending')">Przywróć</button>`}
                       <button type="button" class="btn-sm btn-danger" onclick="removeTechItem('${ti.id}')">Usuń</button>
@@ -2232,6 +2372,16 @@
       `;
     }
 
+    function onTechRowEdit(tiId, rowId) {
+      const el = document.getElementById(rowId);
+      if (!el) return;
+      const pat = el.querySelector(".t-pat-sel").value;
+      const desc = el.querySelector(".t-desc-inp").value;
+      const qty = el.querySelector(".t-qty-inp").value;
+      const amt = el.querySelector(".t-amt-inp").value;
+      updateTechItemDetails(tiId, pat, desc, qty, amt);
+    }
+
     /* ================= 5. KONTROLA ================= */
     function decideIssue(issueId, decision) {
       const rec = getCurrentPeriodData();
@@ -2256,11 +2406,13 @@
           severity: "err",
           category: "Nowa procedura",
           targetTab: "slownik",
+          targetPatient: "",
           message: "Nieprzypisana procedura ze słownika: „" + procName + "”."
         });
       });
 
       curEng.issues.forEach((iss) => allNotes.push(iss));
+      window.__controlNotes = allNotes;
 
       if (!allNotes.length) {
         box.innerHTML = `
@@ -2271,7 +2423,7 @@
         return;
       }
 
-      box.innerHTML = allNotes.map((n) => {
+      box.innerHTML = allNotes.map((n, idx) => {
         const dec = rec.issueDecisions[n.id] || "";
         const cls = dec === "accepted"
           ? "control-issue-item accepted-item"
@@ -2286,17 +2438,32 @@
               <div style="margin-top:6px; font-weight:700; font-size:13px;">${escapeHtml(n.message)}</div>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-              <button type="button" class="btn-sm btn-ok" onclick="decideIssue('${escapeHtml(n.id)}', 'accepted')">Akceptuj</button>
-              <button type="button" class="btn-sm btn-danger" onclick="decideIssue('${escapeHtml(n.id)}', 'rejected')">Odrzuć</button>
-              <button type="button" class="btn-sm primary" onclick="switchTab('${n.targetTab}')">Edytuj</button>
-              ${dec ? `<button type="button" class="btn-sm" onclick="decideIssue('${escapeHtml(n.id)}', 'reset')">Cofnij</button>` : ""}
+              <button type="button" class="btn-sm btn-ok" onclick="onControlDecideIdx(${idx}, 'accepted')">Akceptuj</button>
+              <button type="button" class="btn-sm btn-danger" onclick="onControlDecideIdx(${idx}, 'rejected')">Odrzuć</button>
+              <button type="button" class="btn-sm primary" onclick="onControlEditIdx(${idx})">Edytuj</button>
+              ${dec ? `<button type="button" class="btn-sm" onclick="onControlDecideIdx(${idx}, 'reset')">Cofnij</button>` : ""}
             </div>
           </div>
         `;
       }).join("");
     }
 
-    /* ================= 6. ANALIZA DANYCH ================= */
+    function onControlDecideIdx(idx, dec) {
+      const note = (window.__controlNotes || [])[idx];
+      if (note) decideIssue(note.id, dec);
+    }
+
+    function onControlEditIdx(idx) {
+      const note = (window.__controlNotes || [])[idx];
+      if (!note) return;
+      if (note.targetTab === "slownik") {
+        switchTab("slownik");
+      } else {
+        jumpToPatientEdit(note.targetPatient || "");
+      }
+    }
+
+    /* ================= 6. ANALIZA DANYCH & WYLICZENIA ================= */
     function copyInvoiceFinal() {
       const eng = computeEngine();
       const val = fmtNumPlain(eng.invoiceAmount);
@@ -2311,6 +2478,14 @@
       const curEng = eng || computeEngine();
       const rec = getCurrentPeriodData();
       const alertTotal = curEng.issues.length + curEng.unassignedProcedures.length;
+      const techApp = rec.approvedTabs ? rec.approvedTabs.technika : null;
+
+      const hintEl = document.getElementById("techApprovalExportHint");
+      if (techApp) {
+        hintEl.textContent = "Zatwierdzono w kroku 4 tryb: " + (techApp === "global" ? "Suma globalna" : "Kontrola po pacjencie") + ". Eksport tabeli kosztów technicznych gotowy.";
+      } else {
+        hintEl.textContent = "Krok 4 (Koszty techniczne) nie został jeszcze zatwierdzony - eksport tabeli kosztów technicznych pobierze bieżący stan.";
+      }
 
       document.getElementById("summaryTopGrid").innerHTML = `
         <div class="kpi-hero">
@@ -2353,7 +2528,7 @@
       `;
     }
 
-    /* ================= EXPORTS: EXCEL, PDF, CSV ================= */
+    /* ================= EXPORTS ================= */
     function triggerDownloadBlob(filename, mime, content) {
       const blob = new Blob([content], { type: mime });
       const url = URL.createObjectURL(blob);
@@ -2434,25 +2609,34 @@
       showToast("Otwarto formatkę eksportu PDF.");
     }
 
-    function exportTechCsv() {
+    function exportApprovedTechTable() {
       const rec = getCurrentPeriodData();
       const eng = computeEngine();
-      const rows = [["Okres", formatPeriodBadge(appState.currentPeriod)], []];
+      const appMode = rec.approvedTabs && rec.approvedTabs.technika ? rec.approvedTabs.technika : rec.techMode;
+      const rows = [
+        ["Okres", formatPeriodBadge(appState.currentPeriod)],
+        ["Tryb zatwierdzenia kroku 4", appMode === "global" ? "Suma globalna" : "Kontrola po pacjencie"],
+        []
+      ];
       if (rec.techMode === "global") {
         rows.push(["Pozycja", "Kwota"]);
         rows.push(["Łączny koszt techniczny (tryb globalny)", fmtNumPlain(eng.totalTech)]);
       } else {
         rows.push(["Pacjent", "Opis", "Ilość", "Kwota", "Status"]);
-        eng.techItemAudits.forEach((a) => {
-          rows.push([a.item.patient, a.item.desc, a.item.qty || 1, fmtNumPlain(a.amount), a.item.status]);
+        eng.techItemAudits.filter((a) => a.item.status !== "rejected").forEach((a) => {
+          rows.push([a.item.patient, a.item.desc, a.qty, fmtNumPlain(a.amount), a.item.status]);
         });
         rows.push(["SUMA Z PLIKU", "", "", fmtNumPlain(eng.techFileSum), ""]);
         rows.push(["SUMA ZATWIERDZONA", "", "", fmtNumPlain(eng.techApprovedSum), ""]);
         rows.push(["SUMA ODRZUCONA", "", "", fmtNumPlain(eng.techRejectedSum), ""]);
       }
       const csvStr = "\uFEFF" + rows.map((r) => r.map((c) => '"' + String(c === null || c === undefined ? "" : c).replace(/"/g, '""') + '"').join(";")).join("\n");
-      triggerDownloadBlob("PS-FLOW-USZAKI-" + appState.currentPeriod + "-technika.csv", "text/csv;charset=utf-8;", csvStr);
-      showToast("Wyeksportowano CSV kosztów technicznych.");
+      triggerDownloadBlob("PS-FLOW-USZAKI-" + appState.currentPeriod + "-tabela-koszty-techniczne.csv", "text/csv;charset=utf-8;", csvStr);
+      showToast("Wyeksportowano tabelę kosztów technicznych.");
+    }
+
+    function exportTechCsv() {
+      exportApprovedTechTable();
     }
 
     function renderAll() {
