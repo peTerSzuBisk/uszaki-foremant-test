@@ -658,6 +658,27 @@
       .kpi-hero .h-val { font-size: 24px; }
       .p-metrics { grid-template-columns: 1fr; }
     }
+      .kpi-hero.status-red {
+      background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
+      border: 2px solid #fca5a5;
+    }
+    .kpi-hero.status-green {
+      background: linear-gradient(135deg, #14532d 0%, #15803d 100%);
+      border: 2px solid #86efac;
+    }
+    .hero-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(0, 0, 0, 0.24);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      margin-bottom: 6px;
+    }
   </style>
 </head>
 <body>
@@ -961,7 +982,7 @@
   <div class="toast" id="toastEl"></div>
 
   <script>
-    const STORAGE_KEY = "ps_flow_uszaki_v10_state";
+    const STORAGE_KEY = "ps_flow_uszaki_v11_state";
 
     const DEFAULT_CATALOG = [{"name": "Badanie stomatologiczne (Dental check-up)", "rate": 0.4}, {"name": "konsultacja", "rate": 0.4}, {"name": "Zdjęcie panoramiczne (Panoramic X-Ray)", "rate": 0.4}, {"name": "Tomografia Komputerowa (Częściowa) Computer Tomography (Partial)", "rate": 0.4}, {"name": "Tomografia Komputerowa (mała) Computer Tomography (small)", "rate": 0.4}, {"name": "Znieczulenie komputerowe (Computer anaesthesia)", "rate": 0.4}, {"name": "Wypełnienie kompozytowe duże-komputerowe znieczulenie, usuniecie prochnicy,opracowanie ubytku, odtworzenie ksztaltu,koloru i funkcji zęba(Large composite restoration - computer-assisted anesthesia, caries removal, cavity preparation, restoration of the tooth's shape, color, and function.)", "rate": 0.4}, {"name": "Wypełnienie kompozytowe średnie -komputerowe znieczulenie, usuniecie prochnicy,opracowanie ubytku, odtworzenie ksztaltu,koloru i funkcji zęba(composite restoration)", "rate": 0.4}, {"name": "Leczenie kanałowe pod mikroskopem 1 kanał (Root canal treatment 1 canal)", "rate": 0.4}, {"name": "Leczenie kanałowe 3 kanały (Molar root canal treatment 3 canals)", "rate": 0.4}, {"name": "Leczenie kanałowe 4 kanały (Root canal treatment 4 canals)", "rate": 0.4}, {"name": "Secondary root canal treatment of a molar tooth ,with microscope", "rate": 0.4}, {"name": "Wzmocnienie zeba wkladem z Włókna szklanego (Glass fiber post tooth reinforcement after root canal treatment)", "rate": 0.4}, {"name": "Korona Pełnoceramiczna/Licowka Ceramiczna (FULL CERAMIC CROWN / CERAMIC VENEER)", "rate": 0.45}, {"name": "Korona na implancie (łącznik tytanowy, korona pełnoceramiczna) - CROWN ON IMPLANT (TITANIUM ABUTMENT/ALL CERAMIC CROWN )", "rate": 0.45}, {"name": "Korona Tymczasowa dlugoczasowa na implancie plus lacznik tymczasowy ( LONG TERM TEMPORARY CROWN ON IMPLANT + TEMPORARY IMPLANT ABUTMENT)", "rate": 0.45}, {"name": "Korona/licowka tymczasowa laboratoryjna ( LONG TERM TEMPORARY CROWN/VENEER MADE BY DENTAL LOBARATORY)", "rate": 0.45}, {"name": "Korona tymczasowa ochronna wykonana w gabinecie (CHAIRSIDE TEMPORARY PROTECTION CROWN )", "rate": 0.45}, {"name": "Szyna relaksacyjna twardo-miękka (Relaxing Splint - mixed)", "rate": 0.45}, {"name": "Zdjęcie starej koron (Taking-off the old crowns)", "rate": 0.45}, {"name": "Odbudowa kompozytowa powierzchni okluzyjnej ( do prawidlowego zgryzu) OCCLUSAL SURFACE COMPOSITE RESTORATION", "rate": 0.45}];
 
@@ -2826,11 +2847,27 @@
       }
     }
 
-    function renderSummaryPanel(eng) {
+        function renderSummaryPanel(eng) {
       const curEng = eng || computeEngine();
       const rec = getCurrentPeriodData();
       const alertTotal = curEng.issues.length + curEng.unassignedProcedures.length;
       const techApp = rec.approvedTabs ? rec.approvedTabs.technika : null;
+
+      const requiredTabs = ["slownik", "import", "pacjenci", "technika", "kontrola"];
+      const unapprovedTabs = requiredTabs.filter((t) => {
+        if (!rec.approvedTabs) return true;
+        return t === "technika" ? !rec.approvedTabs.technika : !rec.approvedTabs[t];
+      });
+
+      const isAllReady = unapprovedTabs.length === 0 && alertTotal === 0;
+      const heroStateClass = isAllReady ? "status-green" : "status-red";
+      const statusIconSvg = isAllReady
+        ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#86efac" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+        : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fecaca" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+
+      const statusText = isAllReady
+        ? "Wszystko zatwierdzone - gotowe do faktury"
+        : ("Brak zatwierdzenia zakładek (" + unapprovedTabs.length + " z 5)" + (alertTotal > 0 ? " • uwagi: " + alertTotal : ""));
 
       const hintEl = document.getElementById("techApprovalExportHint");
       if (techApp) {
@@ -2840,8 +2877,9 @@
       }
 
       document.getElementById("summaryTopGrid").innerHTML = `
-        <div class="kpi-hero">
+        <div class="kpi-hero ${heroStateClass}">
           <div>
+            <div class="hero-status-pill">${statusIconSvg}<span>${escapeHtml(statusText)}</span></div>
             <div class="h-lbl">Kwota końcowa na fakturę (Ania) • ${escapeHtml(formatPeriodBadge(appState.currentPeriod))}</div>
             <div class="h-val">${fmtPLN(curEng.invoiceAmount)}</div>
             <div class="h-desc">40% Nieprotetyczne (${fmtPLN(curEng.comm40Total)}) + 45% Protetyczne po technice (${fmtPLN(curEng.comm45Total)})</div>
