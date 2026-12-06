@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="pl" data-theme="marta-blue">
+<html lang="pl" data-user="marta">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>USZAKI - PS FLOW Rozliczenia Stomatologiczne</title>
   <style>
-    :root[data-theme="marta-blue"] {
+    /* Motyw: Marta (niebieski) */
+    :root[data-user="marta"] {
       --bg: #eef4fb;
       --bg-grad: radial-gradient(circle at top right, #dbeafe 0%, #eef4fb 48%, #f8fafc 100%);
       --surface: #ffffff;
@@ -48,7 +49,8 @@
       --ok-border: #22c55e;
     }
 
-    :root[data-theme="ania-black"] {
+    /* Motyw: Ania (ciemny / czarny) */
+    :root[data-user="ania"] {
       --bg: #07090d;
       --bg-grad: radial-gradient(circle at top right, #172033 0%, #07090d 55%, #050608 100%);
       --surface: #111622;
@@ -91,6 +93,50 @@
       --ok-border: #22c55e;
     }
 
+    /* Motyw: Peter (szlachetna szałwia) */
+    :root[data-user="peter"] {
+      --bg: #eef4f0;
+      --bg-grad: radial-gradient(circle at top right, #d7e5dc 0%, #eef4f0 48%, #f8faf9 100%);
+      --surface: #ffffff;
+      --surface-2: #f1f6f3;
+      --surface-3: #e3ece7;
+      --text: #0f1f18;
+      --text-secondary: #273e34;
+      --muted: #476155;
+      --primary: #2f5d46;
+      --primary-hover: #234735;
+      --primary-soft: #dcebe3;
+      --primary-on: #ffffff;
+      --border: #c1d3c9;
+      --shadow: 0 6px 20px rgba(20, 46, 33, 0.06);
+
+      --hero-bg: linear-gradient(135deg, #234735 0%, #3b6e54 100%);
+      --hero-fg: #ffffff;
+      --hero-sub: #e2efe8;
+      --hero-pill-bg: rgba(255, 255, 255, 0.18);
+      --hero-pill-border: rgba(255, 255, 255, 0.42);
+
+      --np-bg: #dcf2ea;
+      --np-text: #14533b;
+      --np-border: #34d399;
+
+      --pr-bg: #ede9fe;
+      --pr-text: #5b21b6;
+      --pr-border: #a78bfa;
+
+      --warn-bg: #fef3c7;
+      --warn-text: #78350f;
+      --warn-border: #f59e0b;
+
+      --err-bg: #fee2e2;
+      --err-text: #7f1d1d;
+      --err-border: #ef4444;
+
+      --ok-bg: #dcfce7;
+      --ok-text: #14532d;
+      --ok-border: #22c55e;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
@@ -116,11 +162,11 @@
 
     .topbar {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
-      padding: 14px 18px;
+      gap: 10px;
+      padding: 12px 16px;
       margin-bottom: 12px;
     }
 
@@ -129,17 +175,40 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
+      min-width: 0;
+      flex: 1 1 auto;
     }
 
-    .period-box, .user-box {
+    .user-box {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 11px;
       padding: 5px 10px;
-      min-height: 40px;
+      min-height: 38px;
+    }
+    .user-box select {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 2px 4px;
+      min-height: auto;
+      cursor: pointer;
+    }
+
+    .period-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 5px 10px;
+      min-height: 38px;
     }
     .period-box input[type="month"] {
       border: none;
@@ -151,15 +220,6 @@
       min-height: auto;
       cursor: pointer;
     }
-    .user-box select, .user-box input[type="text"] {
-      border: none;
-      background: transparent;
-      color: var(--text);
-      font-weight: 700;
-      font-size: 13px;
-      padding: 2px 4px;
-      min-height: auto;
-    }
 
     .ps-flow-logo-img {
       display: inline-flex;
@@ -170,18 +230,21 @@
       background: #ffffff;
       border: 1px solid var(--border);
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
-      max-height: 54px;
+      max-height: 50px;
+      flex-shrink: 0;
     }
     .ps-flow-logo-img img {
       display: block;
-      height: 44px;
+      height: 38px;
       width: auto;
-      max-width: 260px;
+      max-width: 195px;
       object-fit: contain;
     }
-    @media (max-width: 640px) {
-      .ps-flow-logo-img { max-height: 46px; padding: 3px 8px; }
-      .ps-flow-logo-img img { height: 36px; max-width: 210px; }
+
+    @media (max-width: 820px) {
+      .topbar { flex-wrap: wrap; }
+      .ps-flow-logo-img { max-height: 44px; padding: 3px 8px; }
+      .ps-flow-logo-img img { height: 32px; max-width: 155px; }
     }
 
     .workflow-nav {
@@ -284,7 +347,7 @@
     }
     button.primary:hover:not(:disabled), .file-btn.primary:hover { background: var(--primary-hover); }
     button.btn-ok { background: #15803d; border-color: #15803d; color: #ffffff; }
-    :root[data-theme="ania-black"] button.btn-ok { background: #22c55e; border-color: #22c55e; color: #052e16; }
+    :root[data-user="ania"] button.btn-ok { background: #22c55e; border-color: #22c55e; color: #052e16; }
     button.btn-np { background: var(--np-bg); color: var(--np-text); border-color: var(--np-border); }
     button.btn-pr { background: var(--pr-bg); color: var(--pr-text); border-color: var(--pr-border); }
     button.btn-danger { background: var(--err-bg); color: var(--err-text); border-color: var(--err-border); }
@@ -564,36 +627,6 @@
     }
     .grid-form label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: var(--muted); }
 
-    /* Approval Report Box */
-    .approval-report-panel {
-      display: none;
-      margin-top: 14px;
-      padding: 18px;
-      border-radius: 16px;
-      background: var(--surface);
-      border: 2px solid var(--primary);
-      box-shadow: var(--shadow);
-    }
-    .approval-report-panel.open { display: block; }
-    .report-step-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      margin-bottom: 8px;
-    }
-    .report-step-row.is-ok {
-      border-left: 4px solid var(--ok-border);
-    }
-    .report-step-row.is-wait {
-      border-left: 4px solid var(--warn-border);
-    }
-
     .toast {
       position: fixed;
       bottom: 20px;
@@ -631,9 +664,21 @@
   <div class="wrap">
     <header class="card topbar">
       <div class="topbar-left">
-        <button type="button" id="themeBtn" onclick="toggleTheme()"></button>
+        <div class="user-box">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span style="font-size:12px; font-weight:800; color:var(--muted);">Użytkownik:</span>
+          <select id="userSelect" onchange="handleUserChange(this.value)" aria-label="Wybierz użytkownika i motyw">
+            <option value="marta">Marta (Motyw Marta)</option>
+            <option value="ania">Ania (Motyw Ania)</option>
+            <option value="peter">Peter (Szlachetna szałwia)</option>
+          </select>
+        </div>
+
         <div class="period-box">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
             <line x1="16" y1="2" x2="16" y2="6"></line>
             <line x1="8" y1="2" x2="8" y2="6"></line>
@@ -642,18 +687,6 @@
           <span style="font-size:12px; font-weight:800; color:var(--muted);">Okres analizy:</span>
           <input type="month" id="periodMonthInput" value="2026-10" onchange="handlePeriodChange(this.value)" aria-label="Wybierz miesiąc i rok analizy" />
           <span id="periodLabelBadge" class="tag"></span>
-        </div>
-        <div class="user-box" title="Aktywny użytkownik zapisywany w raporcie zatwierdzeń">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-            <circle cx="12" cy="7" r="4"></circle>
-          </svg>
-          <span style="font-size:12px; font-weight:800; color:var(--muted);">Użytkownik:</span>
-          <select id="activeUserSelect" onchange="handleUserChange(this.value)" aria-label="Wybierz użytkownika">
-            <option value="Marta">Marta</option>
-            <option value="Ania">Ania</option>
-            <option value="Peter">Peter</option>
-          </select>
         </div>
       </div>
 
@@ -711,12 +744,12 @@
       <div id="newProcBlockingAlert"></div>
 
       <div class="card section-card">
-        <h2 id="catFormHeading">Dodaj nową procedurę do bazy procedur</h2>
+        <h2 id="catCardTitle">Dodaj nową procedurę do bazy procedur</h2>
         <p class="muted" style="margin-bottom:12px;">
-          Nowe procedury wykryte w miesięcznym imporcie pojawiają się na czerwono i wymagają ręcznego przypisania do <strong>Protetyczne (45%)</strong> lub <strong>Nieprotetyczne (40%)</strong> przed przejściem dalej. Przypisana stawka jest chroniona przed zmianą z 40% na 45% lub odwrotnie.
+          Nowe procedury wykryte w miesięcznym imporcie pojawiają się na czerwono i wymagają ręcznego przypisania do <strong>Protetyczne (45%)</strong> lub <strong>Nieprotetyczne (40%)</strong> przed przejściem dalej. Zarówno nazwa, jak i przypisana grupa / stawka są edytowalne.
         </p>
         <form class="grid-form" onsubmit="saveCatalogForm(event)">
-          <input type="hidden" id="catEditIdx" value="-1" />
+          <input type="hidden" id="catEditIndex" value="-1" />
           <label style="grid-column: span 2;">
             Nazwa procedury
             <input type="text" id="catFormName" placeholder="Wpisz lub wklej nazwę procedury" required />
@@ -730,7 +763,7 @@
           </label>
           <div style="display:flex; gap:6px;">
             <button type="submit" class="primary" id="catFormSubmit" style="flex:1;">Dodaj do bazy</button>
-            <button type="button" id="catFormCancel" onclick="cancelCatalogEdit()" style="display:none;">Anuluj</button>
+            <button type="button" onclick="resetCatalogForm()" id="catFormCancel" style="display:none;">Anuluj</button>
           </div>
         </form>
       </div>
@@ -912,35 +945,23 @@
       <div class="card section-card" style="margin-top:14px;">
         <div class="filter-bar" style="margin-bottom:0;">
           <div>
-            <h2 style="margin:0;">Eksport zestawienia, tabeli kosztów technicznych i raportu zatwierdzeń</h2>
-            <p class="muted" id="techApprovalExportHint">Pobierz rozliczenie do Excela lub PDF, wyeksportuj tabelę kosztów technicznych lub podejrzyj pełny raport zatwierdzeń kroków 1-5.</p>
+            <h2 style="margin:0;">Eksport zestawienia i tabeli kosztów technicznych</h2>
+            <p class="muted" id="techApprovalExportHint">Pobierz rozliczenie do Excela lub PDF oraz wyeksportuj tabelę kosztów technicznych.</p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             <button type="button" class="primary" onclick="exportSummaryExcel()">Eksport do Excela</button>
-            <button type="button" class="primary" onclick="exportSummaryPdf()">Eksport do PDF</button>
+            <button type="button" onclick="exportSummaryPdf()">Eksport do PDF</button>
             <button type="button" class="btn-ok" onclick="exportApprovedTechTable()">Eksport tabela koszty techniczne</button>
-            <button type="button" id="toggleReportBtn" onclick="toggleApprovalReport()">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-                <polyline points="10 9 9 9 8 9"></polyline>
-              </svg>
-              <span>Pokaż raport zatwierdzeń</span>
-            </button>
           </div>
         </div>
       </div>
-
-      <div class="approval-report-panel" id="approvalReportPanel"></div>
     </section>
   </div>
 
   <div class="toast" id="toastEl"></div>
 
   <script>
-    const STORAGE_KEY = "ps_flow_uszaki_v8_state";
+    const STORAGE_KEY = "ps_flow_uszaki_v10_state";
 
     const DEFAULT_CATALOG = [{"name": "Badanie stomatologiczne (Dental check-up)", "rate": 0.4}, {"name": "konsultacja", "rate": 0.4}, {"name": "Zdjęcie panoramiczne (Panoramic X-Ray)", "rate": 0.4}, {"name": "Tomografia Komputerowa (Częściowa) Computer Tomography (Partial)", "rate": 0.4}, {"name": "Tomografia Komputerowa (mała) Computer Tomography (small)", "rate": 0.4}, {"name": "Znieczulenie komputerowe (Computer anaesthesia)", "rate": 0.4}, {"name": "Wypełnienie kompozytowe duże-komputerowe znieczulenie, usuniecie prochnicy,opracowanie ubytku, odtworzenie ksztaltu,koloru i funkcji zęba(Large composite restoration - computer-assisted anesthesia, caries removal, cavity preparation, restoration of the tooth's shape, color, and function.)", "rate": 0.4}, {"name": "Wypełnienie kompozytowe średnie -komputerowe znieczulenie, usuniecie prochnicy,opracowanie ubytku, odtworzenie ksztaltu,koloru i funkcji zęba(composite restoration)", "rate": 0.4}, {"name": "Leczenie kanałowe pod mikroskopem 1 kanał (Root canal treatment 1 canal)", "rate": 0.4}, {"name": "Leczenie kanałowe 3 kanały (Molar root canal treatment 3 canals)", "rate": 0.4}, {"name": "Leczenie kanałowe 4 kanały (Root canal treatment 4 canals)", "rate": 0.4}, {"name": "Secondary root canal treatment of a molar tooth ,with microscope", "rate": 0.4}, {"name": "Wzmocnienie zeba wkladem z Włókna szklanego (Glass fiber post tooth reinforcement after root canal treatment)", "rate": 0.4}, {"name": "Korona Pełnoceramiczna/Licowka Ceramiczna (FULL CERAMIC CROWN / CERAMIC VENEER)", "rate": 0.45}, {"name": "Korona na implancie (łącznik tytanowy, korona pełnoceramiczna) - CROWN ON IMPLANT (TITANIUM ABUTMENT/ALL CERAMIC CROWN )", "rate": 0.45}, {"name": "Korona Tymczasowa dlugoczasowa na implancie plus lacznik tymczasowy ( LONG TERM TEMPORARY CROWN ON IMPLANT + TEMPORARY IMPLANT ABUTMENT)", "rate": 0.45}, {"name": "Korona/licowka tymczasowa laboratoryjna ( LONG TERM TEMPORARY CROWN/VENEER MADE BY DENTAL LOBARATORY)", "rate": 0.45}, {"name": "Korona tymczasowa ochronna wykonana w gabinecie (CHAIRSIDE TEMPORARY PROTECTION CROWN )", "rate": 0.45}, {"name": "Szyna relaksacyjna twardo-miękka (Relaxing Splint - mixed)", "rate": 0.45}, {"name": "Zdjęcie starej koron (Taking-off the old crowns)", "rate": 0.45}, {"name": "Odbudowa kompozytowa powierzchni okluzyjnej ( do prawidlowego zgryzu) OCCLUSAL SURFACE COMPOSITE RESTORATION", "rate": 0.45}];
 
@@ -1009,12 +1030,6 @@
       window.__toastT = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
-    function formatNowTimestamp() {
-      const d = new Date();
-      const pad = (x) => String(x).padStart(2, "0");
-      return pad(d.getDate()) + "." + pad(d.getMonth() + 1) + "." + d.getFullYear() + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
-    }
-
     function normalizeProc(str) {
       let s = String(str || "").toLowerCase().trim();
       const map = { "ą": "a", "ć": "c", "ę": "e", "ł": "l", "ń": "n", "ó": "o", "ś": "s", "ź": "z", "ż": "z" };
@@ -1022,6 +1037,175 @@
       s = s.replace(/ceramicnza/g, "ceramiczna").replace(/lobaratory/g, "laboratory");
       s = s.replace(/[^a-z0-9]+/g, " ").trim();
       return s;
+    }
+
+    function levenshteinDist(a, b) {
+      const m = a.length;
+      const n = b.length;
+      if (m === 0) return n;
+      if (n === 0) return m;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(
+            dp[i - 1][j] + 1,
+            dp[i][j - 1] + 1,
+            dp[i - 1][j - 1] + cost
+          );
+        }
+      }
+      return dp[m][n];
+    }
+
+    function normalizePersonKey(str) {
+      let s = String(str || "").toLowerCase().trim();
+      const map = { "ą": "a", "ć": "c", "ę": "e", "ł": "l", "ń": "n", "ó": "o", "ś": "s", "ź": "z", "ż": "z" };
+      s = s.replace(/[ąćęłńóśźż]/g, (c) => map[c] || c);
+      s = s.replace(/[^a-z0-9\s]+/g, " ").replace(/\s+/g, " ").trim();
+      return s;
+    }
+
+    function detectPersonSimilarity(nameA, nameB) {
+      const rawA = String(nameA || "").trim();
+      const rawB = String(nameB || "").trim();
+      if (!rawA || !rawB || rawA === rawB) return null;
+
+      const normA = normalizePersonKey(rawA);
+      const normB = normalizePersonKey(rawB);
+      if (!normA || !normB) return null;
+
+      if (normA === normB) {
+        return "Różnica w wielkości liter lub polskich znakach („" + rawA + "” vs „" + rawB + "”)";
+      }
+
+      const tokensA = normA.split(" ");
+      const tokensB = normB.split(" ");
+
+      if (tokensA.length >= 2 && tokensA.length === tokensB.length) {
+        const sortedA = [...tokensA].sort().join(" ");
+        const sortedB = [...tokensB].sort().join(" ");
+        if (sortedA === sortedB) {
+          return "Przestawiona kolejność imienia i nazwiska („" + rawA + "” vs „" + rawB + "”)";
+        }
+      }
+
+      const isGenericNumA = /^pacjent\s+\d+$/.test(normA);
+      const isGenericNumB = /^pacjent\s+\d+$/.test(normB);
+      if (isGenericNumA && isGenericNumB) return null;
+
+      if (tokensA.length === tokensB.length && tokensA.length >= 1) {
+        let totalDist = 0;
+        let diffTokens = 0;
+        let maxTokenDist = 0;
+        for (let i = 0; i < tokensA.length; i++) {
+          const t1 = tokensA[i];
+          const t2 = tokensB[i];
+          if (t1 === t2) continue;
+          if (/^\d+$/.test(t1) && /^\d+$/.test(t2)) return null;
+          const d = levenshteinDist(t1, t2);
+          totalDist += d;
+          diffTokens++;
+          if (d > maxTokenDist) maxTokenDist = d;
+        }
+        if (diffTokens > 0 && maxTokenDist <= 2 && totalDist <= 3 && Math.min(normA.length, normB.length) >= 5) {
+          return "Możliwa literówka w imieniu lub nazwisku („" + rawA + "” vs „" + rawB + "”)";
+        }
+      }
+
+      const compactA = normA.replace(/\s+/g, "");
+      const compactB = normB.replace(/\s+/g, "");
+      if (compactA === compactB) {
+        return "Różnica w spacjach w imieniu i nazwisku („" + rawA + "” vs „" + rawB + "”)";
+      }
+      if (Math.min(compactA.length, compactB.length) >= 6 && !/\d/.test(compactA) && !/\d/.test(compactB)) {
+        const dFull = levenshteinDist(compactA, compactB);
+        if (dFull >= 1 && dFull <= 2) {
+          return "Możliwa literówka w imieniu lub nazwisku („" + rawA + "” vs „" + rawB + "”)";
+        }
+      }
+
+      return null;
+    }
+
+    function findCatalogMatchInfo(procName) {
+      const raw = String(procName || "").trim();
+      if (!raw) return { status: "empty", rate: null, matchedName: null, typoNote: null };
+
+      for (let i = 0; i < appState.catalog.length; i++) {
+        if (appState.catalog[i].name.trim() === raw) {
+          return { status: "exact", rate: Number(appState.catalog[i].rate), matchedName: appState.catalog[i].name, typoNote: null };
+        }
+      }
+
+      const norm = normalizeProc(raw);
+      for (let i = 0; i < appState.catalog.length; i++) {
+        const catItem = appState.catalog[i];
+        if (normalizeProc(catItem.name) === norm) {
+          const hasKnownTypo = /ceramicnza|lobaratory/i.test(raw);
+          const note = hasKnownTypo
+            ? "Wykryto literówkę w nazwie z FelgDent (dopasowano do: „" + catItem.name + "”)"
+            : "Różnica w pisowni / spacjach względem bazy procedur („" + catItem.name + "”)";
+          return { status: "typo", rate: Number(catItem.rate), matchedName: catItem.name, typoNote: note };
+        }
+      }
+
+      let bestItem = null;
+      let bestDist = 999;
+      for (let i = 0; i < appState.catalog.length; i++) {
+        const catItem = appState.catalog[i];
+        const catNorm = normalizeProc(catItem.name);
+        const maxAllowed = Math.min(4, Math.max(1, Math.floor(Math.min(norm.length, catNorm.length) * 0.12)));
+        if (Math.abs(norm.length - catNorm.length) > maxAllowed) continue;
+        const d = levenshteinDist(norm, catNorm);
+        if (d >= 1 && d <= maxAllowed && d < bestDist) {
+          bestDist = d;
+          bestItem = catItem;
+        }
+      }
+      if (bestItem) {
+        return {
+          status: "typo",
+          rate: Number(bestItem.rate),
+          matchedName: bestItem.name,
+          typoNote: "Wykryto literówkę w opisie z FelgDent (najbliższa procedura w bazie: „" + bestItem.name + "”)"
+        };
+      }
+
+      return { status: "unassigned", rate: null, matchedName: null, typoNote: null };
+    }
+
+    function detectTechDescAnomaly(desc, patientObj) {
+      const raw = String(desc || "").trim();
+      if (!raw) return "Brak opisu pracy technicznej.";
+      if (raw.length < 3) return "Zbyt krótki lub niepełny opis pracy technicznej („" + raw + "”).";
+
+      const normDesc = normalizeProc(raw);
+      const knownLabKeywords = [
+        "korona", "licowka", "implant", "lacznik", "szyna", "proteza", "most", "wkład", "wklad",
+        "tymczasowa", "pelnoceramiczna", "cyrkonowa", "relaksacyjna", "laboratoryjna", "przymiarka", "model"
+      ];
+      const words = normDesc.split(" ").filter((w) => w.length >= 5);
+      for (let w of words) {
+        if (knownLabKeywords.includes(w)) continue;
+        for (let kw of knownLabKeywords) {
+          if (Math.abs(w.length - kw.length) <= 1 && levenshteinDist(w, kw) === 1) {
+            return "Możliwa literówka w opisie kosztów technicznych: słowo „" + w + "” (prawdopodobnie chodzi o „" + kw + "”).";
+          }
+        }
+      }
+
+      if (patientObj && patientObj.prCount > 0) {
+        const prProcs = patientObj.items.filter((it) => it.rate === 0.45).map((it) => normalizeProc(it.row.procedure));
+        const descTokens = normDesc.split(" ").filter((t) => t.length >= 4);
+        const anyOverlap = prProcs.some((pp) => descTokens.some((dt) => pp.includes(dt) || pp.split(" ").some((pw) => pw.length >= 5 && levenshteinDist(dt, pw) <= 1)));
+        if (!anyOverlap && descTokens.length > 0) {
+          return "Opis w kosztach technicznych („" + raw + "”) nie pokrywa się z żadnym zabiegiem protetycznym pacjenta w FelgDent.";
+        }
+      }
+      return null;
     }
 
     function formatPeriodBadge(ym) {
@@ -1040,15 +1224,14 @@
         globalTech: 0,
         techItems: [],
         approvedTabs: {
-          slownik: null,
-          import: null,
-          pacjenci: null,
+          slownik: false,
+          import: false,
+          pacjenci: false,
           technika: null,
-          kontrola: null,
-          analiza: null
+          kontrola: false,
+          analiza: false
         },
-        issueDecisions: {},
-        correctionCount: 0
+        issueDecisions: {}
       };
     }
 
@@ -1065,22 +1248,20 @@
         globalTech: 6250,
         techItems: cloneVal(DEMO_TECH_ITEMS),
         approvedTabs: {
-          slownik: null,
-          import: null,
-          pacjenci: null,
+          slownik: false,
+          import: false,
+          pacjenci: false,
           technika: null,
-          kontrola: null,
-          analiza: null
+          kontrola: false,
+          analiza: false
         },
-        issueDecisions: {},
-        correctionCount: 0
+        issueDecisions: {}
       };
     }
 
     function createInitialAppState() {
       return {
-        theme: "marta-blue",
-        currentUser: "Marta",
+        user: "marta",
         currentPeriod: "2026-10",
         activeTab: "slownik",
         catalog: cloneVal(DEFAULT_CATALOG),
@@ -1097,7 +1278,9 @@
         if (!raw) return createInitialAppState();
         const parsed = JSON.parse(raw);
         const base = createInitialAppState();
+        const inferredUser = parsed.user || (parsed.theme === "ania-black" ? "ania" : "marta");
         return Object.assign(base, parsed, {
+          user: ["marta", "ania", "peter"].includes(inferredUser) ? inferredUser : "marta",
           catalog: Array.isArray(parsed.catalog) && parsed.catalog.length ? parsed.catalog : base.catalog,
           intermediaries: Array.isArray(parsed.intermediaries) ? parsed.intermediaries : base.intermediaries,
           periods: parsed.periods && typeof parsed.periods === "object" ? parsed.periods : base.periods
@@ -1112,7 +1295,6 @@
     let pFilter = "all";
     let expandedPatients = new Set();
     let editingPatientName = null;
-    let isReportOpen = false;
 
     function getCurrentPeriodData() {
       const ym = appState.currentPeriod || "2026-10";
@@ -1120,15 +1302,9 @@
         appState.periods[ym] = createEmptyPeriodRecord();
       }
       const rec = appState.periods[ym];
-      if (!rec.approvedTabs) rec.approvedTabs = { slownik: null, import: null, pacjenci: null, technika: null, kontrola: null, analiza: null };
+      if (!rec.approvedTabs) rec.approvedTabs = { slownik: false, import: false, pacjenci: false, technika: null, kontrola: false, analiza: false };
       if (!rec.issueDecisions) rec.issueDecisions = {};
-      if (typeof rec.correctionCount !== "number") rec.correctionCount = 0;
       return rec;
-    }
-
-    function bumpCorrection() {
-      const rec = getCurrentPeriodData();
-      rec.correctionCount = (rec.correctionCount || 0) + 1;
     }
 
     function saveAppState() {
@@ -1136,13 +1312,7 @@
     }
 
     function lookupCatalogRate(procName) {
-      const norm = normalizeProc(procName);
-      for (let i = 0; i < appState.catalog.length; i++) {
-        if (normalizeProc(appState.catalog[i].name) === norm) {
-          return Number(appState.catalog[i].rate);
-        }
-      }
-      return null;
+      return findCatalogMatchInfo(procName).rate;
     }
 
     function computeEngine() {
@@ -1195,19 +1365,37 @@
         p.items.push({ row, rate, gross, cut, net });
       });
 
+      const seenFelgTypos = new Set();
+      rec.rows.forEach((row) => {
+        const matchInfo = findCatalogMatchInfo(row.procedure);
+        if (matchInfo.status === "typo") {
+          const typoKey = (row.patient || "") + "|" + row.procedure;
+          if (!seenFelgTypos.has(typoKey)) {
+            seenFelgTypos.add(typoKey);
+            issues.push({
+              id: "felg-typo-" + row.id,
+              severity: "err",
+              category: "Literówka w opisie (FelgDent)",
+              targetTab: "pacjenci",
+              targetPatient: row.patient || "",
+              message: "Pacjent „" + (row.patient || "brak") + "”: " + matchInfo.typoNote + "."
+            });
+          }
+        }
+      });
+
       const pNames = Array.from(patientMap.keys());
       for (let i = 0; i < pNames.length; i++) {
         for (let j = i + 1; j < pNames.length; j++) {
-          const a = pNames[i].toLowerCase().trim();
-          const b = pNames[j].toLowerCase().trim();
-          if (a !== b && a.length > 3 && b.length > 3 && (a.includes(b) || b.includes(a))) {
+          const simMsg = detectPersonSimilarity(pNames[i], pNames[j]);
+          if (simMsg) {
             issues.push({
               id: "dup-name-" + i + "-" + j,
-              severity: "warn",
-              category: "Nazwisko pacjenta",
+              severity: "err",
+              category: "Literówka / rozbieżność imienia i nazwiska",
               targetTab: "pacjenci",
               targetPatient: pNames[i],
-              message: "Podobne nazwy pacjentów: „" + pNames[i] + "” oraz „" + pNames[j] + "” (sprawdź czy to nie literówka)."
+              message: simMsg + " w liście FelgDent."
             });
           }
         }
@@ -1248,8 +1436,19 @@
             infoTags.push("Pozycja zbiorcza technika (" + samePatientTechList.length + ") wobec " + samePatientFelgPr.length + " pozycji PR w FelgDent");
           }
 
+          let suggestedFelgPatient = "";
           if (!matchedPatient) {
-            errors.push("Brak pacjenta „" + (tName || "bez nazwy") + "” na liście z FelgDent w tym miesiącu.");
+            for (let k = 0; k < pNames.length; k++) {
+              const sim = detectPersonSimilarity(tName, pNames[k]);
+              if (sim) {
+                suggestedFelgPatient = pNames[k];
+                errors.push("Rozbieżność / literówka w imieniu i nazwisku: w kosztach technicznych jest „" + (tName || "brak") + "”, a w FelgDent „" + pNames[k] + "”.");
+                break;
+              }
+            }
+            if (!suggestedFelgPatient) {
+              errors.push("Brak pacjenta „" + (tName || "bez nazwy") + "” na liście z FelgDent w tym miesiącu (inne imię/nazwisko lub brak zabiegu).");
+            }
           } else {
             if (matchedPatient.prCount === 0) {
               errors.push("Pacjent „" + tName + "” nie ma żadnych procedur protetycznych (45%) w FelgDent w tym miesiącu.");
@@ -1257,6 +1456,11 @@
             if (matchedPatient.prCount > 0 && qty > matchedPatient.prCount && samePatientTechList.length <= matchedPatient.prCount) {
               errors.push("Ilość u technika (" + qty + ") przekracza liczbę pozycji protetycznych w FelgDent (" + matchedPatient.prCount + ").");
             }
+          }
+
+          const descErr = detectTechDescAnomaly(ti.desc, matchedPatient || (suggestedFelgPatient ? patientMap.get(suggestedFelgPatient) : null));
+          if (descErr) {
+            errors.push(descErr);
           }
 
           const sig = normalizeProc(tName) + "|" + normalizeProc(ti.desc) + "|" + qty + "|" + amt;
@@ -1278,6 +1482,7 @@
             amount: amt,
             qty,
             matchedPatient: Boolean(matchedPatient),
+            suggestedFelgPatient,
             errors,
             infoTags,
             needsAttention
@@ -1287,10 +1492,10 @@
             issues.push({
               id: "tech-" + ti.id,
               severity: "err",
-              category: "Koszt techniczny",
+              category: suggestedFelgPatient ? "Literówka w nazwisku (Technika)" : "Rozbieżność (Koszty techniczne)",
               targetTab: "pacjenci",
-              targetPatient: tName,
-              message: "Pozycja technika („" + (tName || "brak") + "”, „" + (ti.desc || "brak opisu") + "”, ilość: " + qty + ", " + fmtPLN(amt) + "): " + errors.join(" ")
+              targetPatient: matchedPatient ? tName : suggestedFelgPatient,
+              message: "Koszty techniczne („" + (tName || "brak") + "”, „" + (ti.desc || "brak opisu") + "”, ilość: " + qty + ", " + fmtPLN(amt) + "): " + errors.join(" ")
             });
           }
         });
@@ -1374,23 +1579,24 @@
       };
     }
 
-    function applyTheme() {
-      document.documentElement.setAttribute("data-theme", appState.theme);
-      document.getElementById("themeBtn").textContent =
-        appState.theme === "marta-blue" ? "Motyw: Marta (Niebieski)" : "Motyw: Ania (Czarny)";
-      document.getElementById("activeUserSelect").value = appState.currentUser || "Marta";
+    function applyUserTheme() {
+      const u = ["marta", "ania", "peter"].includes(appState.user) ? appState.user : "marta";
+      document.documentElement.setAttribute("data-user", u);
+      const sel = document.getElementById("userSelect");
+      if (sel) sel.value = u;
     }
 
-    function toggleTheme() {
-      appState.theme = appState.theme === "marta-blue" ? "ania-black" : "marta-blue";
+    function handleUserChange(userKey) {
+      if (!["marta", "ania", "peter"].includes(userKey)) return;
+      appState.user = userKey;
       saveAppState();
-      applyTheme();
-    }
-
-    function handleUserChange(userVal) {
-      appState.currentUser = userVal || "Marta";
-      saveAppState();
-      showToast("Aktywny użytkownik: " + appState.currentUser);
+      applyUserTheme();
+      const labels = {
+        marta: "Marta (Motyw Marta)",
+        ania: "Ania (Motyw Ania)",
+        peter: "Peter (Szlachetna szałwia)"
+      };
+      showToast("Aktywny użytkownik: " + labels[userKey]);
     }
 
     function handlePeriodChange(ym) {
@@ -1422,39 +1628,6 @@
       renderAll();
     }
 
-    function buildStepApprovalSummary(stepKey, rec, eng) {
-      const npCount = appState.catalog.filter((c) => Number(c.rate) === 0.40).length;
-      const prCount = appState.catalog.filter((c) => Number(c.rate) === 0.45).length;
-
-      if (stepKey === "slownik") {
-        return "Baza procedur: " + appState.catalog.length + " pozycji (Nieprotetyczne 40%: " + npCount + ", Protetyczne 45%: " + prCount + ").";
-      }
-      if (stepKey === "import") {
-        return "Zaimportowano " + rec.rows.length + " zabiegów dla " + eng.patients.length + " pacjentów (suma brutto: " + fmtPLN(eng.totalGross) + ").";
-      }
-      if (stepKey === "pacjenci") {
-        const interPatients = eng.patients.filter((p) => p.interPct > 0).length;
-        return "Przeanalizowano " + eng.patients.length + " pacjentów; pośrednik przypisany u " + interPatients + " pacjentów (potrącenie: -" + fmtPLN(eng.totalInter) + ").";
-      }
-      if (stepKey === "technika") {
-        if (rec.techMode === "global") {
-          return "Tryb: Kontrola globalna (suma globalna) • Łączna kwota techniki: " + fmtPLN(eng.totalTech) + ".";
-        }
-        return "Tryb: Kontrola po pacjencie • Pozycji z pliku: " + rec.techItems.length + " (" + fmtPLN(eng.techFileSum) + "), zatwierdzone: " + fmtPLN(eng.techApprovedSum) + ", odrzucone: " + fmtPLN(eng.techRejectedSum) + ".";
-      }
-      if (stepKey === "kontrola") {
-        const decKeys = Object.keys(rec.issueDecisions || {});
-        const acceptedCnt = decKeys.filter((k) => rec.issueDecisions[k] === "accepted").length;
-        const rejectedCnt = decKeys.filter((k) => rec.issueDecisions[k] === "rejected").length;
-        const correctedTotal = (rec.correctionCount || 0) + acceptedCnt + rejectedCnt;
-        return "Skorygowano / rozstrzygnięto pozycji: " + correctedTotal + " (edycje ręczne: " + (rec.correctionCount || 0) + ", zaakceptowano uwag: " + acceptedCnt + ", odrzucono: " + rejectedCnt + ").";
-      }
-      if (stepKey === "analiza") {
-        return "Kwota końcowa na fakturę: " + fmtPLN(eng.invoiceAmount) + " (40%: " + fmtPLN(eng.comm40Total) + " + 45%: " + fmtPLN(eng.comm45Total) + ").";
-      }
-      return "";
-    }
-
     function approveCurrentTab() {
       const rec = getCurrentPeriodData();
       const eng = computeEngine();
@@ -1471,13 +1644,11 @@
         return;
       }
 
-      rec.approvedTabs[cur] = {
-        approved: true,
-        timestamp: formatNowTimestamp(),
-        user: appState.currentUser || "Marta",
-        techMode: cur === "technika" ? rec.techMode : null,
-        summary: buildStepApprovalSummary(cur, rec, eng)
-      };
+      if (cur === "technika") {
+        rec.approvedTabs.technika = rec.techMode === "global" ? "global" : "patient";
+      } else {
+        rec.approvedTabs[cur] = true;
+      }
 
       saveAppState();
       renderAll();
@@ -1486,22 +1657,10 @@
 
     function reopenCurrentTab() {
       const rec = getCurrentPeriodData();
-      rec.approvedTabs[appState.activeTab] = null;
+      const cur = appState.activeTab;
+      rec.approvedTabs[cur] = cur === "technika" ? null : false;
       saveAppState();
       renderAll();
-    }
-
-    function getApprovalEntry(rec, key) {
-      const raw = rec.approvedTabs ? rec.approvedTabs[key] : null;
-      if (!raw) return null;
-      if (typeof raw === "object" && raw.approved) return raw;
-      return {
-        approved: true,
-        timestamp: "Zatwierdzono",
-        user: appState.currentUser || "Marta",
-        techMode: raw === "global" ? "global" : (raw === "patient" ? "patient" : null),
-        summary: ""
-      };
     }
 
     function renderNavigationAndApproval(eng) {
@@ -1517,7 +1676,8 @@
         document.getElementById("tab-" + key).classList.toggle("active", key === appState.activeTab);
 
         const badge = document.getElementById("badge-" + key);
-        const appEntry = getApprovalEntry(rec, key);
+        const appVal = rec.approvedTabs ? rec.approvedTabs[key] : false;
+        const isApproved = Boolean(appVal);
 
         if (key === "slownik" && eng.unassignedProcedures.length > 0) {
           badge.className = "wf-badge alert-b";
@@ -1525,11 +1685,9 @@
         } else if (key === "kontrola" && unresolvedCount > 0) {
           badge.className = "wf-badge alert-b";
           badge.textContent = "Uwagi (" + unresolvedCount + ")";
-        } else if (appEntry) {
+        } else if (isApproved) {
           badge.className = "wf-badge";
-          badge.textContent = key === "technika"
-            ? (appEntry.techMode === "global" ? "Zatw. (Globalna)" : "Zatw. (Po pacjencie)")
-            : "Zatwierdzona";
+          badge.textContent = key === "technika" ? (appVal === "global" ? "Zatw. (Globalna)" : "Zatw. (Po pacjencie)") : "Zatwierdzona";
         } else {
           badge.className = "wf-badge pending";
           badge.textContent = "Do zatwierdzenia";
@@ -1537,7 +1695,8 @@
       });
 
       const cur = appState.activeTab;
-      const appEntry = getApprovalEntry(rec, cur);
+      const appVal = rec.approvedTabs ? rec.approvedTabs[cur] : false;
+      const isApproved = Boolean(appVal);
       const bar = document.getElementById("tabApprovalBar");
       const info = document.getElementById("tabApprovalInfo");
       const appBtn = document.getElementById("approveTabBtn");
@@ -1560,12 +1719,12 @@
         appBtn.style.display = "inline-flex";
         appBtn.disabled = true;
         reopenBtn.style.display = "none";
-      } else if (appEntry) {
+      } else if (isApproved) {
         bar.className = "tab-approval-bar approved";
         const modeNote = cur === "technika"
-          ? " • tryb: " + (appEntry.techMode === "global" ? "Kontrola globalna" : "Kontrola po pacjencie")
+          ? " • tryb: " + (appVal === "global" ? "Suma globalna" : "Kontrola po pacjencie")
           : "";
-        info.innerHTML = `<span class="tag tag-ok">ZATWIERDZONA</span> <span>Zakładka „${escapeHtml(TAB_TITLES[cur])}” zatwierdzona${escapeHtml(modeNote)} • ${escapeHtml(appEntry.timestamp)} (${escapeHtml(appEntry.user)}).</span>`;
+        info.innerHTML = `<span class="tag tag-ok">ZATWIERDZONA</span> <span>Zakładka „${escapeHtml(TAB_TITLES[cur])}” zatwierdzona${escapeHtml(modeNote)} (${escapeHtml(formatPeriodBadge(appState.currentPeriod))}).</span>`;
         appBtn.style.display = "none";
         reopenBtn.style.display = "inline-flex";
       } else {
@@ -1591,7 +1750,6 @@
       const found = appState.catalog.find((c) => normalizeProc(c.name) === norm);
       if (found) found.rate = Number(rate);
       else appState.catalog.push({ name: procName, rate: Number(rate) });
-      bumpCorrection();
       saveAppState();
       renderAll();
       showToast("Przypisano procedurę do grupy " + (rate === 0.45 ? "Protetyczne 45%" : "Nieprotetyczne 40%"));
@@ -1605,69 +1763,70 @@
     function editCatalogByIdx(idx) {
       const item = appState.catalog[idx];
       if (!item) return;
-      document.getElementById("catEditIdx").value = String(idx);
-      document.getElementById("catFormHeading").textContent = "Edytuj nazwę procedury (grupa zablokowana)";
+      document.getElementById("catEditIndex").value = String(idx);
       document.getElementById("catFormName").value = item.name;
-      const rateSel = document.getElementById("catFormRate");
-      rateSel.value = Number(item.rate) === 0.45 ? "0.45" : "0.40";
-      rateSel.disabled = true; // Nie można zmieniać stawki między 40% a 45% podczas edycji
-      document.getElementById("catFormSubmit").textContent = "Zapisz nazwę";
+      document.getElementById("catFormRate").value = Number(item.rate) === 0.45 ? "0.45" : "0.40";
+      document.getElementById("catCardTitle").textContent = "Edytuj procedurę w bazie procedur";
+      document.getElementById("catFormSubmit").textContent = "Zapisz zmiany";
       document.getElementById("catFormCancel").style.display = "inline-flex";
       document.getElementById("catFormName").focus();
     }
 
-    function cancelCatalogEdit() {
-      document.getElementById("catEditIdx").value = "-1";
-      document.getElementById("catFormHeading").textContent = "Dodaj nową procedurę do bazy procedur";
+    function resetCatalogForm() {
+      document.getElementById("catEditIndex").value = "-1";
       document.getElementById("catFormName").value = "";
-      const rateSel = document.getElementById("catFormRate");
-      rateSel.value = "0.40";
-      rateSel.disabled = false;
+      document.getElementById("catFormRate").value = "0.40";
+      document.getElementById("catCardTitle").textContent = "Dodaj nową procedurę do bazy procedur";
       document.getElementById("catFormSubmit").textContent = "Dodaj do bazy";
       document.getElementById("catFormCancel").style.display = "none";
     }
 
     function saveCatalogForm(e) {
       e.preventDefault();
-      const editIdx = Number(document.getElementById("catEditIdx").value);
+      const idx = Number(document.getElementById("catEditIndex").value);
       const name = document.getElementById("catFormName").value.trim();
-      const rate = Number(document.getElementById("catFormRate").value);
+      const rate = Number(document.getElementById("catFormRate").value) === 0.45 ? 0.45 : 0.40;
       if (!name) return;
 
-      if (editIdx >= 0 && appState.catalog[editIdx]) {
-        const lockedRate = Number(appState.catalog[editIdx].rate);
-        appState.catalog[editIdx] = { name, rate: lockedRate };
-        cancelCatalogEdit();
-        bumpCorrection();
+      if (idx >= 0 && appState.catalog[idx]) {
+        appState.catalog[idx] = { name, rate };
+        resetCatalogForm();
         saveAppState();
         renderAll();
-        showToast("Zaktualizowano nazwę procedury (stawka " + Math.round(lockedRate * 100) + "% bez zmian).");
+        showToast("Zaktualizowano procedurę (grupa: " + (rate === 0.45 ? "45%" : "40%") + ").");
         return;
       }
 
       const existing = appState.catalog.find((c) => normalizeProc(c.name) === normalizeProc(name));
       if (existing) {
-        showToast("Ta procedura jest już zapisana w bazie procedur.");
+        existing.rate = rate;
+        existing.name = name;
+        resetCatalogForm();
+        saveAppState();
+        renderAll();
+        showToast("Zaktualizowano istniejącą procedurę w bazie.");
         return;
       }
 
       appState.catalog.push({ name, rate });
-      document.getElementById("catFormName").value = "";
+      resetCatalogForm();
       saveAppState();
       renderAll();
       showToast("Dodano procedurę do bazy.");
     }
 
     function deleteCatalogByIdx(idx) {
-      if (Number(document.getElementById("catEditIdx").value) === idx) cancelCatalogEdit();
+      if (Number(document.getElementById("catEditIndex").value) === idx) {
+        resetCatalogForm();
+      }
       appState.catalog.splice(idx, 1);
       saveAppState();
       renderAll();
     }
 
     function restoreDefaultCatalog() {
-      cancelCatalogEdit();
       appState.catalog = cloneVal(DEFAULT_CATALOG);
+      resetCatalogForm();
       saveAppState();
       renderAll();
       showToast("Przywrócono domyślne 21 procedur.");
@@ -1856,8 +2015,8 @@
         }
         const rec = getCurrentPeriodData();
         rec.rows = parsed;
-        rec.approvedTabs.import = null;
-        rec.approvedTabs.analiza = null;
+        rec.approvedTabs.import = false;
+        rec.approvedTabs.analiza = false;
         expandedPatients.clear();
         editingPatientName = null;
         saveAppState();
@@ -1905,8 +2064,8 @@
       }
       const rec = getCurrentPeriodData();
       rec.rows = parsed;
-      rec.approvedTabs.import = null;
-      rec.approvedTabs.analiza = null;
+      rec.approvedTabs.import = false;
+      rec.approvedTabs.analiza = false;
       document.getElementById("importPasteText").value = "";
       document.getElementById("importPastePanel").style.display = "none";
       saveAppState();
@@ -1937,7 +2096,6 @@
     function deleteFelgdentRow(rowId) {
       const rec = getCurrentPeriodData();
       rec.rows = rec.rows.filter((r) => r.id !== rowId);
-      bumpCorrection();
       saveAppState();
       renderAll();
     }
@@ -1960,19 +2118,24 @@
       document.getElementById("importRowsCount").textContent = String(filtered.length);
 
       document.getElementById("importRowsBody").innerHTML = filtered.map((r, i) => {
-        const rate = lookupCatalogRate(r.procedure);
+        const info = findCatalogMatchInfo(r.procedure);
+        const rate = info.rate;
         const isUnassigned = rate === null;
+        const isTypo = info.status === "typo";
         const badge = rate === 0.45
           ? `<span class="tag tag-pr">Protetyczne (45%)</span>`
           : (rate === 0.40
             ? `<span class="tag tag-np">Nieprotetyczne (40%)</span>`
             : `<span class="tag tag-err">Nowa procedura (nieprzypisana)</span>`);
         return `
-          <tr class="${isUnassigned ? "row-unassigned" : ""}">
+          <tr class="${(isUnassigned || isTypo) ? "row-unassigned" : ""}">
             <td>${i + 1}</td>
             <td><strong>${escapeHtml(r.patient)}</strong></td>
-            <td>${escapeHtml(r.procedure)}</td>
-            <td>${badge}</td>
+            <td>
+              <div>${escapeHtml(r.procedure)}</div>
+              ${isTypo ? `<div style="margin-top:4px; font-size:11.5px; font-weight:700; color:var(--err-text);">${escapeHtml(info.typoNote)}</div>` : ""}
+            </td>
+            <td>${badge} ${isTypo ? `<span class="tag tag-err">Literówka w opisie</span>` : ""}</td>
             <td class="num">${fmtPLN(r.amount)}</td>
             <td><button type="button" class="btn-sm btn-danger" onclick="deleteFelgdentRow('${r.id}')">Usuń</button></td>
           </tr>
@@ -2007,7 +2170,6 @@
       const found = appState.intermediaries.find((x) => x.id === interId);
       const pct = found ? Number(found.defaultPct || 0) : 0;
       rec.patientMeta[pName] = Object.assign({}, rec.patientMeta[pName] || {}, { intermediaryId: interId, interPct: pct });
-      bumpCorrection();
       saveAppState();
       renderAll();
     }
@@ -2021,7 +2183,6 @@
         const interObj = appState.intermediaries.find((x) => x.id === curMeta.intermediaryId);
         if (interObj) interObj.defaultPct = pct;
       }
-      bumpCorrection();
       saveAppState();
       renderAll();
     }
@@ -2051,7 +2212,6 @@
         expandedPatients.add(newName);
       }
       editingPatientName = newName;
-      bumpCorrection();
       saveAppState();
       renderAll();
       showToast("Zmieniono nazwę pacjenta na: " + newName);
@@ -2067,7 +2227,6 @@
           amount: round2(amt)
         });
       });
-      bumpCorrection();
       saveAppState();
       renderAll();
     }
@@ -2083,7 +2242,6 @@
         procedure: cleanProc,
         amount: round2(amt)
       });
-      bumpCorrection();
       saveAppState();
       renderAll();
       showToast("Dodano zabieg dla pacjenta: " + pName);
@@ -2092,7 +2250,6 @@
     function deletePatientProcedureRow(rowId) {
       const rec = getCurrentPeriodData();
       rec.rows = rec.rows.filter((r) => r.id !== rowId);
-      bumpCorrection();
       saveAppState();
       renderAll();
     }
@@ -2241,17 +2398,24 @@
             ${isOpen ? `
               <div class="proc-list">
                 ${p.items.map((it) => {
+                  const mInfo = findCatalogMatchInfo(it.row.procedure);
+                  const isTypo = mInfo.status === "typo";
                   const b = it.rate === 0.45
                     ? `<span class="tag tag-pr">Protetyczne (45%)</span>`
                     : (it.rate === 0.40
                       ? `<span class="tag tag-np">Nieprotetyczne (40%)</span>`
                       : `<span class="tag tag-err">Nieprzypisana</span>`);
+                  const rowAlertStyle = (isTypo || it.rate === null) ? 'style="background:var(--err-bg); border-color:var(--err-border); color:var(--err-text);"' : "";
                   if (isEditing) {
                     return `
-                      <div class="proc-row">
+                      <div class="proc-row" ${rowAlertStyle}>
                         <div style="flex:2 1 260px; display:flex; flex-direction:column; gap:4px;">
                           <input type="text" list="catalogDatalist" value="${escapeHtml(it.row.procedure)}" onchange="updatePatientProcedureRow('${it.row.id}', this.value, this.closest('.proc-row').querySelector('.edit-amt-inp').value)" aria-label="Procedura zabiegu" />
-                          <div>${b}</div>
+                          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                            ${b}
+                            ${isTypo ? `<span class="tag tag-err">Literówka w opisie</span>` : ""}
+                          </div>
+                          ${isTypo ? `<div style="font-size:11.5px; font-weight:700;">${escapeHtml(mInfo.typoNote)}</div>` : ""}
                         </div>
                         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                           <input type="number" step="0.01" min="0" class="num-input-sm edit-amt-inp" style="width:100px;" value="${it.gross}" onchange="updatePatientProcedureRow('${it.row.id}', this.closest('.proc-row').querySelector('input[type=text]').value, this.value)" aria-label="Kwota zabiegu" />
@@ -2261,10 +2425,14 @@
                     `;
                   }
                   return `
-                    <div class="proc-row">
+                    <div class="proc-row" ${rowAlertStyle}>
                       <div style="flex:1 1 260px;">
                         <div style="font-size:13px; font-weight:600;">${escapeHtml(it.row.procedure)}</div>
-                        <div style="margin-top:4px;">${b}</div>
+                        <div style="margin-top:4px; display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                          ${b}
+                          ${isTypo ? `<span class="tag tag-err">Literówka w opisie</span>` : ""}
+                        </div>
+                        ${isTypo ? `<div style="margin-top:3px; font-size:11.5px; font-weight:700;">${escapeHtml(mInfo.typoNote)}</div>` : ""}
                       </div>
                       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                         <span style="font-weight:700;">${fmtPLN(it.gross)}</span>
@@ -2332,7 +2500,6 @@
     function handleGlobalTechChange(val) {
       const rec = getCurrentPeriodData();
       rec.globalTech = Math.max(0, parseFloat(String(val || "0").replace(",", ".")) || 0);
-      bumpCorrection();
       saveAppState();
       renderAll();
     }
@@ -2429,7 +2596,6 @@
           status: "pending"
         });
       });
-      bumpCorrection();
       saveAppState();
       renderAll();
     }
@@ -2437,7 +2603,6 @@
     function setTechItemStatus(tiId, st) {
       const rec = getCurrentPeriodData();
       rec.techItems = rec.techItems.map((it) => it.id === tiId ? Object.assign({}, it, { status: st }) : it);
-      bumpCorrection();
       saveAppState();
       renderAll();
     }
@@ -2445,7 +2610,6 @@
     function removeTechItem(tiId) {
       const rec = getCurrentPeriodData();
       rec.techItems = rec.techItems.filter((it) => it.id !== tiId);
-      bumpCorrection();
       saveAppState();
       renderAll();
     }
@@ -2500,8 +2664,9 @@
                 const isRejected = ti.status === "rejected";
                 const isApproved = ti.status === "approved";
                 const rowId = "tcard_" + ti.id;
+                const subErrStyle = a.needsAttention ? 'style="background:var(--err-bg); border-color:var(--err-border); color:var(--err-text);"' : "";
                 return `
-                  <div class="tech-sub-item" id="${rowId}">
+                  <div class="tech-sub-item" id="${rowId}" ${subErrStyle}>
                     <div style="flex:1 1 280px; display:flex; flex-direction:column; gap:6px;">
                       <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
                         <span class="tag">#${idx + 1}</span>
@@ -2650,7 +2815,7 @@
       }
     }
 
-    /* ================= 6. ANALIZA DANYCH & WYLICZENIA + RAPORT ZATWIERDZEN ================= */
+    /* ================= 6. ANALIZA DANYCH & WYLICZENIA ================= */
     function copyInvoiceFinal() {
       const eng = computeEngine();
       const val = fmtNumPlain(eng.invoiceAmount);
@@ -2661,123 +2826,15 @@
       }
     }
 
-    function toggleApprovalReport() {
-      isReportOpen = !isReportOpen;
-      renderApprovalReport(computeEngine());
-    }
-
-    function renderApprovalReport(eng) {
-      const curEng = eng || computeEngine();
-      const rec = getCurrentPeriodData();
-      const panel = document.getElementById("approvalReportPanel");
-      const btn = document.getElementById("toggleReportBtn");
-
-      if (!isReportOpen) {
-        panel.classList.remove("open");
-        btn.querySelector("span").textContent = "Pokaż raport zatwierdzeń";
-        return;
-      }
-
-      btn.querySelector("span").textContent = "Ukryj raport zatwierdzeń";
-      panel.classList.add("open");
-
-      const steps = [
-        { num: "Krok 1", key: "slownik", title: "Baza procedur" },
-        { num: "Krok 2", key: "import", title: "Import danych" },
-        { num: "Krok 3", key: "pacjenci", title: "Analiza & pośrednik" },
-        { num: "Krok 4", key: "technika", title: "Koszty techniczne" },
-        { num: "Krok 5", key: "kontrola", title: "Kontrola" }
-      ];
-
-      panel.innerHTML = `
-        <div class="filter-bar" style="margin-bottom:12px;">
-          <div>
-            <h2 style="margin:0;">Raport zatwierdzeń kroków 1-5 • ${escapeHtml(formatPeriodBadge(appState.currentPeriod))}</h2>
-            <p class="muted">Pełny rejestr kontrolny zatwierdzeń wraz z opisem zakresu, trybem kontroli i licznikiem korekt.</p>
-          </div>
-          <button type="button" class="btn-sm" onclick="exportApprovalReportCsv()">Eksport raportu (CSV)</button>
-        </div>
-
-        ${steps.map((st) => {
-          const entry = getApprovalEntry(rec, st.key);
-          const liveDesc = entry && entry.summary ? entry.summary : buildStepApprovalSummary(st.key, rec, curEng);
-          let extraBadge = "";
-          if (st.key === "technika") {
-            const mode = entry && entry.techMode ? entry.techMode : rec.techMode;
-            extraBadge = mode === "global"
-              ? `<span class="tag tag-warn">Kontrola globalna</span>`
-              : `<span class="tag tag-np">Kontrola po pacjencie</span>`;
-          }
-          if (st.key === "kontrola") {
-            const decKeys = Object.keys(rec.issueDecisions || {});
-            const corrCnt = (rec.correctionCount || 0) + decKeys.length;
-            extraBadge = `<span class="tag">Skorygowano: ${corrCnt}</span>`;
-          }
-
-          return `
-            <div class="report-step-row ${entry ? "is-ok" : "is-wait"}">
-              <div style="flex:1 1 320px;">
-                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:4px;">
-                  <span class="tag">${escapeHtml(st.num)}</span>
-                  <strong>${escapeHtml(st.title)}</strong>
-                  ${extraBadge}
-                  ${entry ? `<span class="tag tag-ok">Zatwierdzony</span>` : `<span class="tag tag-warn">Oczekuje na zatwierdzenie</span>`}
-                </div>
-                <div class="muted">${escapeHtml(liveDesc)}</div>
-              </div>
-              <div style="text-align:right; font-size:12px;">
-                ${entry
-                  ? `<div><strong>Data i godzina:</strong> ${escapeHtml(entry.timestamp)}</div><div><strong>Użytkownik:</strong> ${escapeHtml(entry.user)}</div>`
-                  : `<div class="muted">Brak podpisu zatwierdzenia</div>`
-                }
-              </div>
-            </div>
-          `;
-        }).join("")}
-      `;
-    }
-
-    function exportApprovalReportCsv() {
-      const rec = getCurrentPeriodData();
-      const eng = computeEngine();
-      const steps = [
-        { num: "Krok 1", key: "slownik", title: "Baza procedur" },
-        { num: "Krok 2", key: "import", title: "Import danych" },
-        { num: "Krok 3", key: "pacjenci", title: "Analiza & pośrednik" },
-        { num: "Krok 4", key: "technika", title: "Koszty techniczne" },
-        { num: "Krok 5", key: "kontrola", title: "Kontrola" }
-      ];
-      const rows = [
-        ["Raport zatwierdzeń", formatPeriodBadge(appState.currentPeriod)],
-        [],
-        ["Krok", "Nazwa", "Status", "Opis", "Data i godzina", "Użytkownik"]
-      ];
-      steps.forEach((st) => {
-        const entry = getApprovalEntry(rec, st.key);
-        const desc = entry && entry.summary ? entry.summary : buildStepApprovalSummary(st.key, rec, eng);
-        rows.push([
-          st.num,
-          st.title,
-          entry ? "Zatwierdzony" : "Oczekuje",
-          desc,
-          entry ? entry.timestamp : "-",
-          entry ? entry.user : "-"
-        ]);
-      });
-      const csvStr = "\uFEFF" + rows.map((r) => r.map((c) => '"' + String(c === null || c === undefined ? "" : c).replace(/"/g, '""') + '"').join(";")).join("\n");
-      triggerDownloadBlob("PS-FLOW-USZAKI-" + appState.currentPeriod + "-raport-zatwierdzen.csv", "text/csv;charset=utf-8;", csvStr);
-      showToast("Wyeksportowano raport zatwierdzeń (CSV).");
-    }
-
     function renderSummaryPanel(eng) {
       const curEng = eng || computeEngine();
       const rec = getCurrentPeriodData();
       const alertTotal = curEng.issues.length + curEng.unassignedProcedures.length;
-      const techApp = getApprovalEntry(rec, "technika");
+      const techApp = rec.approvedTabs ? rec.approvedTabs.technika : null;
 
       const hintEl = document.getElementById("techApprovalExportHint");
       if (techApp) {
-        hintEl.textContent = "Zatwierdzono w kroku 4 tryb: " + (techApp.techMode === "global" ? "Kontrola globalna" : "Kontrola po pacjencie") + " (" + techApp.timestamp + ", " + techApp.user + ").";
+        hintEl.textContent = "Zatwierdzono w kroku 4 tryb: " + (techApp === "global" ? "Suma globalna" : "Kontrola po pacjencie") + ". Eksport tabeli kosztów technicznych gotowy.";
       } else {
         hintEl.textContent = "Krok 4 (Koszty techniczne) nie został jeszcze zatwierdzony - eksport tabeli kosztów technicznych pobierze bieżący stan.";
       }
@@ -2821,8 +2878,6 @@
           <div class="muted">Pula po pośrednikach <strong>${fmtPLN(curEng.totalPool45)}</strong> minus technika <strong>${fmtPLN(curEng.totalTech)}</strong> = podstawa <strong>${fmtPLN(curEng.netPool45)}</strong> × 45%</div>
         </div>
       `;
-
-      renderApprovalReport(curEng);
     }
 
     /* ================= EXPORTS ================= */
@@ -2909,12 +2964,10 @@
     function exportApprovedTechTable() {
       const rec = getCurrentPeriodData();
       const eng = computeEngine();
-      const appEntry = getApprovalEntry(rec, "technika");
-      const appMode = appEntry && appEntry.techMode ? appEntry.techMode : rec.techMode;
+      const appMode = rec.approvedTabs && rec.approvedTabs.technika ? rec.approvedTabs.technika : rec.techMode;
       const rows = [
         ["Okres", formatPeriodBadge(appState.currentPeriod)],
-        ["Tryb zatwierdzenia kroku 4", appMode === "global" ? "Kontrola globalna" : "Kontrola po pacjencie"],
-        ["Zatwierdzono", appEntry ? appEntry.timestamp + " (" + appEntry.user + ")" : "Nie zatwierdzono"],
+        ["Tryb zatwierdzenia kroku 4", appMode === "global" ? "Suma globalna" : "Kontrola po pacjencie"],
         []
       ];
       if (rec.techMode === "global") {
@@ -2949,7 +3002,7 @@
       renderSummaryPanel(eng);
     }
 
-    applyTheme();
+    applyUserTheme();
     renderAll();
   </script>
 </body>
