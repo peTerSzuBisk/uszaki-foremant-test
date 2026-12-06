@@ -760,6 +760,10 @@
       width: 20px;
       height: 20px;
     }
+      tr.row-warn { background: var(--warn-bg); color: var(--warn-text); }
+    tr.row-warn td { border-bottom-color: var(--warn-border); }
+    .p-card.has-warn { border-color: var(--warn-border); box-shadow: inset 4px 0 0 var(--warn-border), var(--shadow); }
+    .tech-row-card.status-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
   </style>
 </head>
 <body>
@@ -1155,7 +1159,7 @@
   <div class="toast" id="toastEl"></div>
 
   <script>
-    const STORAGE_KEY = "ps_flow_uszaki_v19_state";
+    const STORAGE_KEY = "ps_flow_uszaki_v20_state";
 
     const DEFAULT_CATALOG = [{"name": "Badanie stomatologiczne (Dental check-up)", "rate": 0.4}, {"name": "konsultacja", "rate": 0.4}, {"name": "Zdjęcie panoramiczne (Panoramic X-Ray)", "rate": 0.4}, {"name": "Tomografia Komputerowa (Częściowa) Computer Tomography (Partial)", "rate": 0.4}, {"name": "Tomografia Komputerowa (mała) Computer Tomography (small)", "rate": 0.4}, {"name": "Znieczulenie komputerowe (Computer anaesthesia)", "rate": 0.4}, {"name": "Wypełnienie kompozytowe duże-komputerowe znieczulenie, usuniecie prochnicy,opracowanie ubytku, odtworzenie ksztaltu,koloru i funkcji zęba(Large composite restoration - computer-assisted anesthesia, caries removal, cavity preparation, restoration of the tooth's shape, color, and function.)", "rate": 0.4}, {"name": "Wypełnienie kompozytowe średnie -komputerowe znieczulenie, usuniecie prochnicy,opracowanie ubytku, odtworzenie ksztaltu,koloru i funkcji zęba(composite restoration)", "rate": 0.4}, {"name": "Leczenie kanałowe pod mikroskopem 1 kanał (Root canal treatment 1 canal)", "rate": 0.4}, {"name": "Leczenie kanałowe 3 kanały (Molar root canal treatment 3 canals)", "rate": 0.4}, {"name": "Leczenie kanałowe 4 kanały (Root canal treatment 4 canals)", "rate": 0.4}, {"name": "Secondary root canal treatment of a molar tooth ,with microscope", "rate": 0.4}, {"name": "Wzmocnienie zeba wkladem z Włókna szklanego (Glass fiber post tooth reinforcement after root canal treatment)", "rate": 0.4}, {"name": "Korona Pełnoceramiczna/Licowka Ceramiczna (FULL CERAMIC CROWN / CERAMIC VENEER)", "rate": 0.45}, {"name": "Korona na implancie (łącznik tytanowy, korona pełnoceramiczna) - CROWN ON IMPLANT (TITANIUM ABUTMENT/ALL CERAMIC CROWN )", "rate": 0.45}, {"name": "Korona Tymczasowa dlugoczasowa na implancie plus lacznik tymczasowy ( LONG TERM TEMPORARY CROWN ON IMPLANT + TEMPORARY IMPLANT ABUTMENT)", "rate": 0.45}, {"name": "Korona/licowka tymczasowa laboratoryjna ( LONG TERM TEMPORARY CROWN/VENEER MADE BY DENTAL LOBARATORY)", "rate": 0.45}, {"name": "Korona tymczasowa ochronna wykonana w gabinecie (CHAIRSIDE TEMPORARY PROTECTION CROWN )", "rate": 0.45}, {"name": "Szyna relaksacyjna twardo-miękka (Relaxing Splint - mixed)", "rate": 0.45}, {"name": "Zdjęcie starej koron (Taking-off the old crowns)", "rate": 0.45}, {"name": "Odbudowa kompozytowa powierzchni okluzyjnej ( do prawidlowego zgryzu) OCCLUSAL SURFACE COMPOSITE RESTORATION", "rate": 0.45}];
 
@@ -1264,6 +1268,33 @@
       return s;
     }
 
+    function isDistinctPolishFirstNamePair(t1, t2) {
+      if (!t1 || !t2 || t1 === t2) return false;
+      // Male vs female Polish pairs ending in -a (e.g., zdzislaw vs zdzislawa, karol vs karolina, jan vs janina, pawel vs paula, miroslaw vs miroslawa, stanislaw vs stanislawa, slawomir vs slawomira)
+      if ((t1 + "a" === t2) || (t2 + "a" === t1)) return true;
+      if ((t1 + "ina" === t2) || (t2 + "ina" === t1)) return true;
+      if ((t1 + "yna" === t2) || (t2 + "yna" === t1)) return true;
+
+      // Distinct Polish given names that happen to be 2-3 edits apart (e.g. alicja vs aldona, alicja vs alina, alina vs aldona, justyna vs julian, ania vs hanna, marta vs maria)
+      const distinctSets = [
+        ["alicja", "aldona", "alina", "aniela", "amelia", "agata", "agatha", "anna", "ania", "hanna"],
+        ["karol", "karolina", "kamil", "kamila", "krystian", "krystyna"],
+        ["justyna", "julian", "julianna", "julia", "joanna", "jolanta"],
+        ["marta", "maria", "marzena", "martyna", "monika", "magda", "magdalena"],
+        ["pawel", "piotr", "patryk", "paulina", "paula"],
+        ["marek", "marcin", "maciej", "mateusz", "michal", "milosz"],
+        ["zdzislaw", "zdzislawa", "stanislaw", "stanislawa", "wladyslaw", "wladyslawa", "miroslaw", "miroslawa", "slawomir", "slawomira"]
+      ];
+      for (let grp of distinctSets) {
+        if (grp.includes(t1) && grp.includes(t2)) return true;
+      }
+
+      // If both end in 'a' (feminine given names) and differ in >= 2 letters (like alicja vs aldona), they are different people
+      if (t1.endsWith("a") && t2.endsWith("a") && levenshteinDist(t1, t2) >= 2) return true;
+
+      return false;
+    }
+
     function detectPersonSimilarity(nameA, nameB) {
       const rawA = String(nameA || "").trim();
       const rawB = String(nameB || "").trim();
@@ -1273,13 +1304,15 @@
       const normB = normalizePersonKey(rawB);
       if (!normA || !normB) return null;
 
+      // 1. Exact match after stripping Polish diacritics, case, and extra spaces (e.g., "Pawel" vs "Paweł", "Zdzislaw" vs "Zdzisław", "Pacjent  Hans" vs "Pacjent Hans")
       if (normA === normB) {
-        return "Różnica w wielkości liter lub polskich znakach („" + rawA + "” vs „" + rawB + "”)";
+        return "Różnica w pisowni / polskich znakach lub spacjach („" + rawA + "” vs „" + rawB + "”)";
       }
 
       const tokensA = normA.split(" ");
       const tokensB = normB.split(" ");
 
+      // 2. Transposed tokens (e.g., "Jan Kowalski" vs "Kowalski Jan")
       if (tokensA.length >= 2 && tokensA.length === tokensB.length) {
         const sortedA = [...tokensA].sort().join(" ");
         const sortedB = [...tokensB].sort().join(" ");
@@ -1292,22 +1325,25 @@
       const isGenericNumB = /^pacjent\s+\d+$/.test(normB);
       if (isGenericNumA && isGenericNumB) return null;
 
+      // 3. Token-by-token comparison (strict: only 1-edit clear typo on a token, and NEVER distinct Polish names like Alicja vs Aldona)
       if (tokensA.length === tokensB.length && tokensA.length >= 1) {
-        let totalDist = 0;
         let diffTokens = 0;
-        let maxTokenDist = 0;
         for (let i = 0; i < tokensA.length; i++) {
           const t1 = tokensA[i];
           const t2 = tokensB[i];
           if (t1 === t2) continue;
           if (/^\d+$/.test(t1) && /^\d+$/.test(t2)) return null;
+          if (isDistinctPolishFirstNamePair(t1, t2)) return null;
+
           const d = levenshteinDist(t1, t2);
-          totalDist += d;
+          // Require very close single-character typo (e.g. "adamm" vs "adam", "volkr" vs "volker", "pachent" vs "pacjent")
+          if (d !== 1 || Math.min(t1.length, t2.length) < 4) {
+            return null;
+          }
           diffTokens++;
-          if (d > maxTokenDist) maxTokenDist = d;
         }
-        if (diffTokens > 0 && maxTokenDist <= 2 && totalDist <= 3 && Math.min(normA.length, normB.length) >= 5) {
-          return "Możliwa literówka w imieniu lub nazwisku („" + rawA + "” vs „" + rawB + "”)";
+        if (diffTokens === 1) {
+          return "Błąd / literówka w imieniu lub nazwisku pacjenta („" + rawA + "” vs „" + rawB + "”)";
         }
       }
 
@@ -1316,38 +1352,99 @@
       if (compactA === compactB) {
         return "Różnica w spacjach w imieniu i nazwisku („" + rawA + "” vs „" + rawB + "”)";
       }
-      if (Math.min(compactA.length, compactB.length) >= 6 && !/\d/.test(compactA) && !/\d/.test(compactB)) {
-        const dFull = levenshteinDist(compactA, compactB);
-        if (dFull >= 1 && dFull <= 2) {
-          return "Możliwa literówka w imieniu lub nazwisku („" + rawA + "” vs „" + rawB + "”)";
-        }
-      }
 
       return null;
     }
 
-    function findCatalogMatchInfo(procName) {
-      const raw = String(procName || "").trim();
-      if (!raw) return { status: "empty", rate: null, matchedName: null, typoNote: null };
+    function collapseSpaces(str) {
+      return String(str || "").trim().replace(/\s+/g, " ");
+    }
 
+    function applySavedProcCorrection(procName) {
+      const raw = String(procName || "");
+      if (!raw.trim()) return raw;
+      const map = (appState && appState.procCorrections) ? appState.procCorrections : {};
+      if (Object.prototype.hasOwnProperty.call(map, raw)) return map[raw];
+      const collapsed = collapseSpaces(raw);
+      if (Object.prototype.hasOwnProperty.call(map, collapsed)) return map[collapsed];
+      return raw;
+    }
+
+    function rememberProcedureCorrection(badText, canonicalText) {
+      const badRaw = String(badText || "");
+      const cleanTarget = collapseSpaces(canonicalText || "");
+      if (!badRaw.trim() || !cleanTarget) return;
+      if (!appState.procCorrections || typeof appState.procCorrections !== "object") {
+        appState.procCorrections = {};
+      }
+      if (badRaw !== cleanTarget) {
+        appState.procCorrections[badRaw] = cleanTarget;
+      }
+      const badCollapsed = collapseSpaces(badRaw);
+      if (badCollapsed !== cleanTarget) {
+        appState.procCorrections[badCollapsed] = cleanTarget;
+      }
+
+      // Automatically apply this fix across all rows in all stored periods
+      Object.keys(appState.periods || {}).forEach((ym) => {
+        const pRec = appState.periods[ym];
+        if (!pRec || !Array.isArray(pRec.rows)) return;
+        pRec.rows.forEach((r) => {
+          if (r.procedure === badRaw || collapseSpaces(r.procedure) === badCollapsed || normalizeProc(r.procedure) === normalizeProc(cleanTarget)) {
+            if (r.procedure !== cleanTarget) {
+              r.procedure = cleanTarget;
+            }
+          }
+        });
+      });
+    }
+
+    function findCatalogMatchInfo(procName) {
+      const raw = String(procName || "");
+      const trimmed = raw.trim();
+      if (!trimmed) return { status: "empty", rate: null, matchedName: null, typoNote: null, issueKind: null };
+
+      const hasExtraSpaces = raw !== trimmed || /\s{2,}/.test(trimmed);
+
+      // 1. Exact match in catalog
       for (let i = 0; i < appState.catalog.length; i++) {
-        if (appState.catalog[i].name.trim() === raw) {
-          return { status: "exact", rate: Number(appState.catalog[i].rate), matchedName: appState.catalog[i].name, typoNote: null };
+        if (appState.catalog[i].name.trim() === trimmed) {
+          if (hasExtraSpaces) {
+            return {
+              status: "typo",
+              issueKind: "spaces",
+              rate: Number(appState.catalog[i].rate),
+              matchedName: appState.catalog[i].name.trim(),
+              typoNote: "Za dużo spacji w opisie procedury (wzorzec: „" + appState.catalog[i].name.trim() + "”)"
+            };
+          }
+          return { status: "exact", issueKind: null, rate: Number(appState.catalog[i].rate), matchedName: appState.catalog[i].name.trim(), typoNote: null };
         }
       }
 
-      const norm = normalizeProc(raw);
+      // 2. Normalized match (extra spaces, punctuation, or known typos like Ceramicnza / Lobaratory)
+      const norm = normalizeProc(trimmed);
       for (let i = 0; i < appState.catalog.length; i++) {
         const catItem = appState.catalog[i];
         if (normalizeProc(catItem.name) === norm) {
-          const hasKnownTypo = /ceramicnza|lobaratory/i.test(raw);
-          const note = hasKnownTypo
-            ? "Wykryto literówkę w nazwie z FelgDent (dopasowano do: „" + catItem.name + "”)"
-            : "Różnica w pisowni / spacjach względem bazy procedur („" + catItem.name + "”)";
-          return { status: "typo", rate: Number(catItem.rate), matchedName: catItem.name, typoNote: note };
+          const hasKnownTypo = /ceramicnza|lobaratory/i.test(trimmed);
+          let note = "Różnica w pisowni lub za dużo spacji względem bazy procedur („" + catItem.name.trim() + "”)";
+          if (hasKnownTypo) {
+            note = "Literówka w słowie w opisie procedury (dopasowano do: „" + catItem.name.trim() + "”)";
+          } else if (hasExtraSpaces) {
+            note = "Za dużo spacji w opisie procedury (dopasowano do: „" + catItem.name.trim() + "”)";
+          }
+          return {
+            status: "typo",
+            issueKind: hasKnownTypo ? "typo" : (hasExtraSpaces ? "spaces" : "typo"),
+            rate: Number(catItem.rate),
+            matchedName: catItem.name.trim(),
+            typoNote: note
+          };
         }
       }
 
+      // 3. Fuzzy 1..maxAllowed Levenshtein typo match against catalog
       let bestItem = null;
       let bestDist = 999;
       for (let i = 0; i < appState.catalog.length; i++) {
@@ -1364,21 +1461,24 @@
       if (bestItem) {
         return {
           status: "typo",
+          issueKind: "typo",
           rate: Number(bestItem.rate),
-          matchedName: bestItem.name,
-          typoNote: "Wykryto literówkę w opisie z FelgDent (najbliższa procedura w bazie: „" + bestItem.name + "”)"
+          matchedName: bestItem.name.trim(),
+          typoNote: "Literówka w słowie w opisie z FelgDent (najbliższa procedura w bazie: „" + bestItem.name.trim() + "”)"
         };
       }
 
-      return { status: "unassigned", rate: null, matchedName: null, typoNote: null };
+      return { status: "unassigned", issueKind: "unassigned", rate: null, matchedName: null, typoNote: null };
     }
 
     function detectTechDescAnomaly(desc, patientObj) {
-      const raw = String(desc || "").trim();
-      if (!raw) return "Brak opisu pracy technicznej.";
-      if (raw.length < 3) return "Zbyt krótki lub niepełny opis pracy technicznej („" + raw + "”).";
+      const raw = String(desc || "");
+      const trimmed = raw.trim();
+      if (!trimmed) return { severity: "err", message: "Brak opisu pracy technicznej." };
+      if (trimmed.length < 3) return { severity: "err", message: "Zbyt krótki lub niepełny opis pracy technicznej („" + trimmed + "”)." };
 
-      const normDesc = normalizeProc(raw);
+      const hasExtraSpaces = raw !== trimmed || /\s{2,}/.test(trimmed);
+      const normDesc = normalizeProc(trimmed);
       const knownLabKeywords = [
         "korona", "licowka", "implant", "lacznik", "szyna", "proteza", "most", "wkład", "wklad",
         "tymczasowa", "pelnoceramiczna", "cyrkonowa", "relaksacyjna", "laboratoryjna", "przymiarka", "model"
@@ -1388,9 +1488,19 @@
         if (knownLabKeywords.includes(w)) continue;
         for (let kw of knownLabKeywords) {
           if (Math.abs(w.length - kw.length) <= 1 && levenshteinDist(w, kw) === 1) {
-            return "Możliwa literówka w opisie kosztów technicznych: słowo „" + w + "” (prawdopodobnie chodzi o „" + kw + "”).";
+            return {
+              severity: "warn",
+              message: "Literówka w opisie kosztów technicznych: słowo „" + w + "” (prawdopodobnie chodzi o „" + kw + "”)."
+            };
           }
         }
+      }
+
+      if (hasExtraSpaces) {
+        return {
+          severity: "warn",
+          message: "Za dużo spacji w opisie kosztów technicznych („" + trimmed + "”)."
+        };
       }
 
       if (patientObj && patientObj.prCount > 0) {
@@ -1398,7 +1508,10 @@
         const descTokens = normDesc.split(" ").filter((t) => t.length >= 4);
         const anyOverlap = prProcs.some((pp) => descTokens.some((dt) => pp.includes(dt) || pp.split(" ").some((pw) => pw.length >= 5 && levenshteinDist(dt, pw) <= 1)));
         if (!anyOverlap && descTokens.length > 0) {
-          return "Opis w kosztach technicznych („" + raw + "”) nie pokrywa się z żadnym zabiegiem protetycznym pacjenta w FelgDent.";
+          return {
+            severity: "err",
+            message: "Opis w kosztach technicznych („" + trimmed + "”) nie pokrywa się z żadnym zabiegiem protetycznym pacjenta w FelgDent."
+          };
         }
       }
       return null;
@@ -1465,6 +1578,7 @@
         catalog: cloneVal(DEFAULT_CATALOG),
         intermediaries: cloneVal(DEFAULT_INTERMEDIARIES),
         clinics: ["Klinika Stomatologiczna Demo"],
+        procCorrections: {},
         history: [],
         selectedHistoryId: "",
         periods: {
@@ -1485,6 +1599,7 @@
           catalog: Array.isArray(parsed.catalog) && parsed.catalog.length ? parsed.catalog : base.catalog,
           intermediaries: Array.isArray(parsed.intermediaries) ? parsed.intermediaries : base.intermediaries,
           clinics: Array.isArray(parsed.clinics) ? parsed.clinics : base.clinics,
+          procCorrections: parsed.procCorrections && typeof parsed.procCorrections === "object" ? parsed.procCorrections : {},
           history: Array.isArray(parsed.history) ? parsed.history : [],
           periods: parsed.periods && typeof parsed.periods === "object" ? parsed.periods : base.periods
         });
@@ -1578,10 +1693,13 @@
             seenFelgTypos.add(typoKey);
             issues.push({
               id: "felg-typo-" + row.id,
-              severity: "err",
-              category: "Literówka w opisie (FelgDent)",
+              severity: "warn",
+              category: matchInfo.issueKind === "spaces" ? "Ostrzeżenie: za dużo spacji (FelgDent)" : "Ostrzeżenie: literówka w opisie (FelgDent)",
               targetTab: "pacjenci",
               targetPatient: row.patient || "",
+              fixType: "proc_typo",
+              fixFrom: row.procedure,
+              fixTo: matchInfo.matchedName,
               message: "Pacjent „" + (row.patient || "brak") + "”: " + matchInfo.typoNote + "."
             });
           }
@@ -1596,7 +1714,7 @@
             issues.push({
               id: "dup-name-" + i + "-" + j,
               severity: "err",
-              category: "Literówka / rozbieżność imienia i nazwiska",
+              category: "Błąd: różnica w imieniu / nazwisku pacjenta",
               targetTab: "pacjenci",
               targetPatient: pNames[i],
               message: simMsg + " w liście FelgDent."
@@ -1625,6 +1743,7 @@
           const qty = Math.max(1, Number(ti.qty || 1));
           const matchedPatient = patientMap.get(tName);
           const errors = [];
+          const warnings = [];
           const infoTags = [];
 
           const samePatientTechList = rec.techItems.filter((x) => x.patient === tName && x.status !== "rejected");
@@ -1662,9 +1781,10 @@
             }
           }
 
-          const descErr = detectTechDescAnomaly(ti.desc, matchedPatient || (suggestedFelgPatient ? patientMap.get(suggestedFelgPatient) : null));
-          if (descErr) {
-            errors.push(descErr);
+          const descAnom = detectTechDescAnomaly(ti.desc, matchedPatient || (suggestedFelgPatient ? patientMap.get(suggestedFelgPatient) : null));
+          if (descAnom) {
+            if (descAnom.severity === "warn") warnings.push(descAnom.message);
+            else errors.push(descAnom.message);
           }
 
           const sig = normalizeProc(tName) + "|" + normalizeProc(ti.desc) + "|" + qty + "|" + amt;
@@ -1680,7 +1800,9 @@
             matchedPatient.techItems.push(ti);
           }
 
-          const needsAttention = errors.length > 0 && ti.status !== "approved" && ti.status !== "rejected";
+          const hasRedErr = errors.length > 0 && ti.status !== "approved" && ti.status !== "rejected";
+          const hasYellowWarn = !hasRedErr && warnings.length > 0 && ti.status !== "approved" && ti.status !== "rejected";
+          const needsAttention = hasRedErr || hasYellowWarn;
           techItemAudits.push({
             item: ti,
             amount: amt,
@@ -1688,18 +1810,32 @@
             matchedPatient: Boolean(matchedPatient),
             suggestedFelgPatient,
             errors,
+            warnings,
             infoTags,
+            hasRedErr,
+            hasYellowWarn,
             needsAttention
           });
 
-          if (needsAttention) {
+          if (hasRedErr) {
             issues.push({
               id: "tech-" + ti.id,
               severity: "err",
-              category: suggestedFelgPatient ? "Literówka w nazwisku (Technika)" : "Rozbieżność (Koszty techniczne)",
+              category: suggestedFelgPatient ? "Błąd: różnica w imieniu / nazwisku (Technika)" : "Błąd: rozbieżność (Koszty techniczne)",
               targetTab: "pacjenci",
               targetPatient: matchedPatient ? tName : suggestedFelgPatient,
-              message: "Koszty techniczne („" + (tName || "brak") + "”, „" + (ti.desc || "brak opisu") + "”, ilość: " + qty + ", " + fmtPLN(amt) + "): " + errors.join(" ")
+              message: "Koszty techniczne („" + (tName || "brak") + "”, „" + (ti.desc || "brak opisu") + "”, ilość: " + qty + ", " + fmtPLN(amt) + "): " + errors.concat(warnings).join(" ")
+            });
+          } else if (hasYellowWarn) {
+            issues.push({
+              id: "tech-warn-" + ti.id,
+              severity: "warn",
+              category: "Ostrzeżenie: literówka / spacje (Technika)",
+              targetTab: "technika",
+              targetPatient: matchedPatient ? tName : suggestedFelgPatient,
+              fixType: "tech_typo",
+              fixTechId: ti.id,
+              message: "Koszty techniczne („" + (tName || "brak") + "”, „" + (ti.desc || "brak opisu") + "”, ilość: " + qty + ", " + fmtPLN(amt) + "): " + warnings.join(" ")
             });
           }
         });
@@ -2344,7 +2480,7 @@
             parsed.push({
               id: "fd-" + Date.now() + "-" + idx,
               patient: a || ("Pozycja bez nazwiska " + (++uIdx)),
-              procedure: b,
+              procedure: applySavedProcCorrection(b),
               amount: round2(amount)
             });
           });
@@ -2388,7 +2524,7 @@
         let amount = parseMoney(parts[2]);
         if (isNaN(amount) && parts.length >= 5) amount = parseMoney(parts[4]);
         if (!procedure || isNaN(amount)) return;
-        out.push({ id: "fd-" + Date.now() + "-" + idx, patient, procedure, amount: round2(amount) });
+        out.push({ id: "fd-" + Date.now() + "-" + idx, patient, procedure: applySavedProcCorrection(procedure), amount: round2(amount) });
       });
       return out;
     }
@@ -2496,15 +2632,17 @@
           : (rate === 0.40
             ? `<span class="tag tag-np">Nieprotetyczne (40%)</span>`
             : `<span class="tag tag-err">Nowa procedura (nieprzypisana)</span>`);
+        const trCls = isUnassigned ? "row-unassigned" : (isTypo ? "row-warn" : "");
+        const warnLabel = info.issueKind === "spaces" ? "Za dużo spacji" : "Literówka w opisie";
         return `
-          <tr class="${(isUnassigned || isTypo) ? "row-unassigned" : ""}">
+          <tr class="${trCls}">
             <td>${i + 1}</td>
             <td><strong>${escapeHtml(r.patient)}</strong></td>
             <td>
               <div>${escapeHtml(r.procedure)}</div>
-              ${isTypo ? `<div style="margin-top:4px; font-size:11.5px; font-weight:700; color:var(--err-text);">${escapeHtml(info.typoNote)}</div>` : ""}
+              ${isTypo ? `<div style="margin-top:4px; font-size:11.5px; font-weight:700; color:var(--warn-text);">${escapeHtml(info.typoNote)}</div>` : ""}
             </td>
-            <td>${badge} ${isTypo ? `<span class="tag tag-err">Literówka w opisie</span>` : ""}</td>
+            <td>${badge} ${isTypo ? `<span class="tag tag-warn">${warnLabel}</span>` : ""}</td>
             <td class="num">${fmtPLN(r.amount)}</td>
             <td><button type="button" class="btn-sm btn-danger" onclick="deleteFelgdentRow('${r.id}')">Usuń</button></td>
           </tr>
@@ -2589,13 +2727,23 @@
     function updatePatientProcedureRow(rowId, procName, amountRaw) {
       const rec = getCurrentPeriodData();
       const amt = Math.max(0, parseFloat(String(amountRaw || "0").replace(",", ".")) || 0);
+      const oldRow = rec.rows.find((r) => r.id === rowId);
+      const oldProc = oldRow ? oldRow.procedure : "";
+      const newProc = collapseSpaces(procName || oldProc);
       rec.rows = rec.rows.map((r) => {
         if (r.id !== rowId) return r;
         return Object.assign({}, r, {
-          procedure: String(procName || r.procedure).trim(),
+          procedure: newProc,
           amount: round2(amt)
         });
       });
+      if (oldProc && newProc && oldProc !== newProc) {
+        const mInfo = findCatalogMatchInfo(newProc);
+        if (mInfo.status === "exact") {
+          rememberProcedureCorrection(oldProc, newProc);
+          showToast("Poprawiono i zapamiętano wzorzec procedury dla przyszłych importów.");
+        }
+      }
       saveAppState();
       renderAll();
     }
@@ -2774,7 +2922,10 @@
                     : (it.rate === 0.40
                       ? `<span class="tag tag-np">Nieprotetyczne (40%)</span>`
                       : `<span class="tag tag-err">Nieprzypisana</span>`);
-                  const rowAlertStyle = (isTypo || it.rate === null) ? 'style="background:var(--err-bg); border-color:var(--err-border); color:var(--err-text);"' : "";
+                  const warnTagTxt = mInfo.issueKind === "spaces" ? "Za dużo spacji" : "Literówka w opisie";
+                  const rowAlertStyle = it.rate === null
+                    ? 'style="background:var(--err-bg); border-color:var(--err-border); color:var(--err-text);"'
+                    : (isTypo ? 'style="background:var(--warn-bg); border-color:var(--warn-border); color:var(--warn-text);"' : "");
                   if (isEditing) {
                     return `
                       <div class="proc-row" ${rowAlertStyle}>
@@ -2782,7 +2933,7 @@
                           <input type="text" list="catalogDatalist" value="${escapeHtml(it.row.procedure)}" onchange="updatePatientProcedureRow('${it.row.id}', this.value, this.closest('.proc-row').querySelector('.edit-amt-inp').value)" aria-label="Procedura zabiegu" />
                           <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
                             ${b}
-                            ${isTypo ? `<span class="tag tag-err">Literówka w opisie</span>` : ""}
+                            ${isTypo ? `<span class="tag tag-warn">${warnTagTxt}</span>` : ""}
                           </div>
                           ${isTypo ? `<div style="font-size:11.5px; font-weight:700;">${escapeHtml(mInfo.typoNote)}</div>` : ""}
                         </div>
@@ -2799,7 +2950,7 @@
                         <div style="font-size:13px; font-weight:600;">${escapeHtml(it.row.procedure)}</div>
                         <div style="margin-top:4px; display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
                           ${b}
-                          ${isTypo ? `<span class="tag tag-err">Literówka w opisie</span>` : ""}
+                          ${isTypo ? `<span class="tag tag-warn">${warnTagTxt}</span>` : ""}
                         </div>
                         ${isTypo ? `<div style="margin-top:3px; font-size:11.5px; font-weight:700;">${escapeHtml(mInfo.typoNote)}</div>` : ""}
                       </div>
@@ -3012,10 +3163,11 @@
           const activeTechList = listForP.filter((x) => x.item.status !== "rejected");
           const activeTechSum = activeTechList.reduce((s, x) => round2(s + x.amount), 0);
           const hasSumMismatch = matchedObj && activeTechList.length >= 2 && felgPrCount === 1;
-          const hasAnyErr = listForP.some((x) => x.needsAttention) || (matchedObj && activeTechSum > felgPrSum);
+          const hasAnyErr = listForP.some((x) => x.hasRedErr) || (matchedObj && activeTechSum > felgPrSum);
+          const hasAnyWarn = !hasAnyErr && listForP.some((x) => x.hasYellowWarn);
 
           return `
-            <div class="tech-row-card ${hasAnyErr ? "status-err" : "status-ok"}">
+            <div class="tech-row-card ${hasAnyErr ? "status-err" : (hasAnyWarn ? "status-warn" : "status-ok")}">
               <div class="tech-row-top">
                 <div>
                   <strong>${escapeHtml(pKey)}</strong>
@@ -3033,7 +3185,9 @@
                 const isRejected = ti.status === "rejected";
                 const isApproved = ti.status === "approved";
                 const rowId = "tcard_" + ti.id;
-                const subErrStyle = a.needsAttention ? 'style="background:var(--err-bg); border-color:var(--err-border); color:var(--err-text);"' : "";
+                const subErrStyle = a.hasRedErr
+                  ? 'style="background:var(--err-bg); border-color:var(--err-border); color:var(--err-text);"'
+                  : (a.hasYellowWarn ? 'style="background:var(--warn-bg); border-color:var(--warn-border); color:var(--warn-text);"' : "");
                 return `
                   <div class="tech-sub-item" id="${rowId}" ${subErrStyle}>
                     <div style="flex:1 1 280px; display:flex; flex-direction:column; gap:6px;">
@@ -3055,6 +3209,7 @@
                       </div>
                       ${a.infoTags.length ? `<div class="muted">${a.infoTags.map((t) => escapeHtml(t)).join(" • ")}</div>` : ""}
                       ${a.errors.length ? `<div style="font-weight:700; color:var(--err-text);">${a.errors.map((e) => escapeHtml(e)).join(" ")}</div>` : ""}
+                      ${a.warnings && a.warnings.length ? `<div style="font-weight:700; color:var(--warn-text);">${a.warnings.map((w) => escapeHtml(w)).join(" ")}</div>` : ""}
                       <div>
                         ${isRejected ? `<span class="tag tag-err">Odrzucona</span>` : ""}
                         ${isApproved ? `<span class="tag tag-ok">Zatwierdzona</span>` : ""}
@@ -3104,12 +3259,44 @@
     }
 
     /* ================= 5. KONTROLA ================= */
+    function applyAutoFixForNote(note) {
+      if (!note) return false;
+      if (note.fixType === "proc_typo" && note.fixFrom && note.fixTo) {
+        rememberProcedureCorrection(note.fixFrom, note.fixTo);
+        return true;
+      }
+      if (note.fixType === "tech_typo" && note.fixTechId) {
+        const rec = getCurrentPeriodData();
+        let changed = false;
+        rec.techItems = rec.techItems.map((it) => {
+          if (it.id !== note.fixTechId) return it;
+          let fixedDesc = collapseSpaces(it.desc || "");
+          fixedDesc = fixedDesc
+            .replace(/ korna /gi, "Korona")
+            .replace(/ licowk /gi, "Licówka")
+            .replace(/ impalnt /gi, "implant")
+            .replace(/ lacznk /gi, "łącznik");
+          if (fixedDesc !== it.desc) changed = true;
+          return Object.assign({}, it, { desc: fixedDesc, status: "approved" });
+        });
+        return changed;
+      }
+      return false;
+    }
+
     function decideIssue(issueId, decision) {
       const rec = getCurrentPeriodData();
+      const note = (window.__controlNotes || []).find((n) => n.id === issueId);
       if (decision === "reset") {
         delete rec.issueDecisions[issueId];
       } else {
         rec.issueDecisions[issueId] = decision;
+        if (decision === "accepted" && note) {
+          const fixed = applyAutoFixForNote(note);
+          if (fixed) {
+            showToast("Zaakceptowano i automatycznie poprawiono literówkę / spacje w bazie.");
+          }
+        }
       }
       saveAppState();
       renderAll();
@@ -3146,14 +3333,27 @@
         return;
       }
       const rec = getCurrentPeriodData();
+      const notes = window.__controlNotes || [];
+      let autoFixedCount = 0;
       sel.forEach((id) => {
-        if (decision === "reset") delete rec.issueDecisions[id];
-        else rec.issueDecisions[id] = decision;
+        if (decision === "reset") {
+          delete rec.issueDecisions[id];
+        } else {
+          rec.issueDecisions[id] = decision;
+          if (decision === "accepted") {
+            const n = notes.find((x) => x.id === id);
+            if (n && applyAutoFixForNote(n)) autoFixedCount++;
+          }
+        }
       });
       sel.clear();
       saveAppState();
       renderAll();
-      showToast(decision === "accepted" ? "Zaakceptowano zaznaczone pozycje." : "Odrzucono zaznaczone pozycje.");
+      if (decision === "accepted" && autoFixedCount > 0) {
+        showToast("Zaakceptowano i automatycznie poprawiono opisy (" + autoFixedCount + ").");
+      } else {
+        showToast(decision === "accepted" ? "Zaakceptowano zaznaczone pozycje." : "Odrzucono zaznaczone pozycje.");
+      }
     }
 
     function renderControlPanel(eng) {
